@@ -1207,7 +1207,7 @@ public final class MainActivity extends Activity {
     }
 
     private String unitTitle(int number) {
-        return "Summit " + unitVolume(number) + " · Unit " + unitChapter(number);
+        return "Unit " + unitChapter(number);
     }
 
     private void showUnit(int number) {
