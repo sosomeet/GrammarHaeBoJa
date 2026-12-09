@@ -1,0 +1,86 @@
+EMPHATIC DO & THE SUBJUNCTIVE (강조 do와 당위 가정법)
+1. Emphatic Do (긍정문에서 동사 강조)
+구조: 주어 + do/does/did + 동사원형
+용도: 긍정 사실을 강하게 확인하거나 상대의 예상과 대조한다.
+예문: I do have a way with words.
+해석: 나는 정말로 말을 잘하는 편이다.
+주의: 의문문·부정문을 만드는 do와 달리 긍정 평서문에 추가해 강조한다.
+
+2. Do / Does / Did: 시제와 주어 일치
+현재(I/you/we/they): do + 동사원형
+현재(he/she/it): does + 동사원형
+과거(모든 주어): did + 동사원형
+예문: She does have an eye for detail.
+해석: 그녀는 정말로 세부 사항을 보는 눈이 있다.
+예문: He did like his colleagues.
+해석: 그는 동료들을 정말 좋아했다.
+주의: does has (X), did liked (X). 강조 조동사 뒤에는 반드시 동사원형을 쓴다.
+
+3. Emphatic Do vs. Ordinary Statements
+일반: She has an eye for detail.
+강조: She does have an eye for detail.
+일반: He liked his job.
+강조: He did like his job.
+설명: 기본 사실은 같지만 강조형은 '정말로/분명히'라는 의미를 더한다.
+주의: 이 단원은 단순현재·단순과거의 일반동사 강조에 초점을 둔다.
+
+4. Subjunctive After Verbs of Urgency (요구·제안 동사 뒤의 가정법)
+구조: 주어 + 동사(suggest/demand/insist 등) + that + 주어 + (should) + 동사원형
+용도: 요청, 요구, 제안, 권고 등 실현해야 할 행동을 표현한다.
+예문: They suggested that my mother not be given an EQ test.
+해석: 그들은 어머니가 EQ 검사를 받지 않도록 해야 한다고 제안했다.
+주의: that절의 주어가 3인칭 단수라도 동사원형을 쓴다. 부정형은 not + 동사원형이다.
+
+5. Verbs That Commonly Trigger the Subjunctive
+주요 동사: demand(요구하다), insist(강하게 요구하다), propose(제안하다), recommend(권고하다), request(요청하다), suggest(제안하다), urge(촉구하다)
+예문: The manager demanded that everyone arrive on time.
+해석: 관리자는 모두가 제시간에 도착할 것을 요구했다.
+예문: I recommend that she apply for the job.
+해석: 나는 그녀가 그 일자리에 지원할 것을 권한다.
+주의: 동사의 의미가 실제로 요구·권고·제안인지 확인한다. insist가 '사실이라고 주장하다'라는 뜻이면 일반적인 시제를 쓸 수 있다.
+
+6. Adjectives That Commonly Trigger the Subjunctive
+주요 형용사: critical, crucial, desirable, essential, important, necessary
+구조: It + be + 형용사 + that + 주어 + (should) + 동사원형
+예문: It is essential that he complete the presentation in thirty minutes.
+해석: 그가 30분 안에 발표를 마치는 것이 필수적이다.
+예문: It is important that she be present.
+해석: 그녀가 참석하는 것이 중요하다.
+주의: is important that she is present가 사실 서술로 쓰이는 문맥도 있으나, 교재의 당위·요구 구조에서는 be를 사용한다.
+
+7. Subjunctive Passive (가정법 현재의 수동태)
+구조: that + 주어 + (should) be + p.p.
+예문: The psychologist recommended that all her patients be given a test.
+해석: 심리학자는 자신의 모든 환자에게 검사를 실시할 것을 권고했다.
+예문: I request that the documents not be shared.
+해석: 나는 그 문서들이 공유되지 않도록 요청한다.
+주의: be given, be admitted처럼 be + p.p.를 쓴다. not은 be 앞에 놓는다.
+
+8. Subjunctive Continuous (가정법 현재의 진행형)
+구조: that + 주어 + (should) be + 동사-ing
+예문: They insisted that no one be talking during the meeting.
+해석: 그들은 회의 중 아무도 말하고 있지 않아야 한다고 강하게 요구했다.
+주의: 진행 의미를 표현할 때 be + -ing를 사용하며, be를 생략하지 않는다.
+
+9. When Not to Use the Subjunctive (가정법 현재를 쓰지 않는 경우)
+예문: It is interesting that Gardner identified other kinds of intelligence.
+해석: 가드너가 다른 종류의 지능을 확인했다는 점은 흥미롭다.
+설명: interesting은 여기서 어떤 행동을 요구하는 형용사가 아니라 사실에 대한 평가를 나타낸다.
+비교: It is crucial that everyone take the test. (모두가 검사를 받는 것이 중요하다: 당위)
+주의: 모든 that절에서 동사원형을 쓰는 것이 아니다.
+
+10. Subjunctive vs. Ordinary Tense
+당위: She insisted that he be at the office at three.
+해석: 그녀는 그가 세 시에 사무실에 있어야 한다고 강하게 요구했다.
+사실 주장: She insisted that he was at the office at three.
+해석: 그녀는 그가 세 시에 사무실에 있었다고 주장했다.
+설명: 같은 insist라도 요구인지 사실 주장인지에 따라 that절 동사 형태가 달라진다.
+주의: 문제에서 단순히 동사 목록만 외우지 말고 문장 의미를 확인한다.
+
+UNIT 8 핵심 판단법
+- 단순현재·단순과거의 긍정 사실을 강조하는가? do/does/did + 동사원형을 쓴다.
+- does/did를 썼는가? 본동사를 3인칭 단수형·과거형으로 중복 변화시키지 않는다.
+- 요구·제안·권고·필요성을 나타내는가? that절의 (should) + 동사원형을 고려한다.
+- that절이 수동태인가? (should) be + p.p.를 확인한다.
+- that절이 진행형인가? (should) be + -ing를 확인한다.
+- 단순 사실 진술인가? 일반 시제와 구분한다.

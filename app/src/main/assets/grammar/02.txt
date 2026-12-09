@@ -1,0 +1,73 @@
+ADJECTIVE CLAUSES (관계절)
+1. 관계절의 기본 개념
+관계절은 앞의 명사(선행사)를 뒤에서 수식한다.
+예문: The woman who lives next door is a doctor.
+해석: 옆집에 사는 그 여성은 의사다.
+분석: The woman(선행사) + who lives next door(관계절, 주어 역할의 who)
+
+2. who / whom / whose
+who: 사람을 선행사로 하며 주격에 주로 사용한다. 목적격으로도 흔히 쓰인다.
+예: The man who called me is my uncle. (나에게 전화한 남자는 삼촌이다.)
+whom: 사람을 선행사로 하는 격식적인 목적격 표현.
+예: The woman whom I met was kind. (내가 만난 여성은 친절했다.)
+whose + 명사: 소유 관계를 나타내며 사람뿐 아니라 사물에도 쓸 수 있다.
+예: I know a student whose father is a pilot. (아버지가 조종사인 학생을 안다.)
+
+3. which / that
+which: 사물·동물을 수식하는 주격 또는 목적격 관계대명사.
+that: 제한적 관계절에서 사람·사물에 널리 사용한다.
+예: This is the book that changed my life. (이것이 내 인생을 바꾼 책이다.)
+예: The laptop which I bought is fast. (내가 산 노트북은 빠르다.)
+주의: 비제한적 관계절(쉼표 뒤)에서는 일반적으로 that을 쓰지 않는다.
+
+4. 주격·목적격·소유격 관계대명사
+주격: 관계절의 주어가 빠져 있다.
+  The girl who sings well is my friend.
+목적격: 관계절의 목적어가 빠져 있다.
+  The girl (who/whom/that) I met is my friend.
+  제한적 관계절에서 목적격 관계대명사는 흔히 생략 가능하다.
+소유격: 관계절에서 누구의 것인지 나타낸다.
+  The girl whose bag was stolen is my friend.
+
+5. when / where
+when: 선행사가 시간인 경우.
+예: I remember the day when we first met. (우리가 처음 만난 날을 기억한다.)
+where: 선행사가 장소인 경우.
+예: This is the town where I grew up. (이곳이 내가 자란 마을이다.)
+비교: This is the house that I bought. (house가 bought의 목적어)
+      This is the house where I lived. (house가 lived의 장소)
+선행사가 장소라고 항상 where를 쓰는 것은 아니다. 관계절 내부에서 선행사가 맡는 역할을 확인해야 한다.
+
+6. 전치사 + 관계대명사
+형식: 전치사 + whom(사람) / which(사물)
+예: The colleague to whom I spoke was helpful.
+해석: 내가 이야기한 동료는 도움이 되었다.
+일상적 표현: The colleague who I spoke to was helpful.
+주의: 전치사 바로 뒤에는 보통 that이나 who를 쓰지 않는다. 전치사가 앞으로 이동하면 whom/which를 사용한다.
+
+7. 제한적 관계절과 비제한적 관계절
+제한적: 어떤 사람·사물인지 구분하는 데 필수적인 정보. 쉼표를 쓰지 않는다.
+예: Students who study regularly often improve.
+해석: 규칙적으로 공부하는 학생들은 흔히 실력이 향상된다.
+비제한적: 이미 특정된 선행사에 부가 정보를 덧붙인다. 쉼표를 쓴다.
+예: My brother, who lives in Seoul, is a teacher.
+해석: 서울에 사는 내 형은 교사다.
+주의: 비제한적 관계절에서 that은 사용하지 않으며, 관계대명사도 일반적으로 생략할 수 없다.
+
+8. Comment Clauses (문장 전체에 대한 논평)
+which가 앞의 특정 명사가 아니라 앞 문장 전체 내용을 받아 추가 설명할 수 있다.
+예: He passed the exam, which surprised everyone.
+해석: 그는 시험에 합격했고, 그것은 모두를 놀라게 했다.
+분석: which는 '그가 합격했다는 사실' 전체를 가리킨다.
+
+9. 두 문장을 관계절로 연결하기
+원문: I met a musician. She writes her own songs.
+결합: I met a musician who writes her own songs.
+원문: I bought a camera. You recommended it.
+결합: I bought the camera (that/which) you recommended.
+
+UNIT 2 핵심 판단법
+- 선행사가 사람인지 사물인지 확인한다.
+- 관계절 내부에서 빠진 부분이 주어, 목적어, 소유격, 시간·장소 부사어 중 무엇인지 확인한다.
+- 쉼표로 구분된 비제한적 관계절인지 확인한다.
+- 전치사와 관계대명사의 결합 및 목적격 생략 가능 여부를 확인한다.

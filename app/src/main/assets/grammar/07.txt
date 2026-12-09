@@ -1,0 +1,104 @@
+NOUNS & PASSIVE REPORTING (명사·관사와 수동 보고 표현)
+1. Indefinite Nouns (불특정 명사)
+구조: a/an + 단수 가산명사 / 무관사 + 불가산명사
+용도: 특정하지 않은 사람·사물·개념을 나타낸다.
+예문: You can buy a smart watch if you want.
+해석: 원한다면 스마트워치 하나를 살 수 있다.
+예문: Music helps me relax.
+해석: 음악은 내가 긴장을 푸는 데 도움이 된다.
+주의: a/an은 단수 가산명사에 쓰며, 발음에 따라 a 또는 an을 선택한다. 불가산명사에 무조건 a/an을 붙이지 않는다.
+
+2. Definite Nouns (특정 명사)
+구조: the + 단수/복수 가산명사 또는 불가산명사
+용도: 화자와 청자가 특정 대상을 식별할 수 있을 때 사용한다.
+예문: I saw a movie last night. The movie was a documentary.
+해석: 어젯밤 영화 한 편을 봤다. 그 영화는 다큐멘터리였다.
+설명: 첫 언급에서는 a movie, 두 번째 언급에서는 the movie를 사용한다.
+주의: the는 단수명사에만 붙는 관사가 아니다.
+
+3. Definite Non-count Nouns (특정 불가산명사)
+구조: the + 불가산명사
+예문: The wool they used to make these sweaters comes from Canada.
+해석: 이 스웨터들을 만드는 데 사용한 양모는 캐나다산이다.
+설명: wool은 불가산명사지만 뒤의 수식어가 특정 양모를 가리키므로 the를 쓴다.
+주의: 불가산명사라고 언제나 무관사를 쓰는 것은 아니다.
+
+4. Unique Nouns (유일한 대상)
+구조: the + 유일하거나 문맥상 하나로 식별되는 명사
+예문: The president has named two new ministers.
+해석: 대통령이 두 명의 새로운 장관을 임명했다.
+예문: The sun rises in the east.
+해석: 태양은 동쪽에서 뜬다.
+주의: 어떤 직책이나 대상이 문맥상 유일하게 식별되는지 확인한다. 모든 직책 명사에 무조건 the가 붙는 것은 아니다.
+
+5. Generic Meaning: Singular Count Nouns (종류 전체의 일반화)
+구조: A/An + 단수 가산명사 / The + 단수 가산명사
+예문: A cat is a popular domestic pet.
+해석: 고양이는 인기 있는 반려동물이다.
+예문: The cat is a popular domestic pet.
+해석: 고양이는 인기 있는 반려동물이다.
+설명: 개별 고양이가 아닌 고양이라는 종류 전체를 대표한다.
+주의: the + 단수형의 일반화는 모든 명사·문맥에서 똑같이 자연스럽지는 않다.
+
+6. Generic Meaning: Plural Count Nouns (복수 일반화)
+구조: 복수 가산명사 + 동사 (관사 없음)
+예문: Cats are popular pets.
+해석: 고양이는 인기 있는 반려동물이다.
+비교: The cats are sleeping. (그 특정 고양이들이 자고 있다.)
+주의: 무관사 복수형은 종류 전체를, the + 복수형은 특정 집단을 가리키는 경우가 많다.
+
+7. Generic Meaning: Non-count Nouns (불가산명사의 일반화)
+구조: 무관사 + 불가산명사
+예문: Water is essential for life.
+해석: 물은 생명에 필수적이다.
+비교: The water in this bottle is cold. (이 병 안의 특정 물은 차갑다.)
+주의: 일반적 개념이면 무관사, 특정 대상을 말하면 the가 가능하다.
+
+8. Count and Non-count Nouns (가산·불가산 구별)
+가산: a book / two books / many books
+불가산: information / advice / furniture / music
+예문: She gave me useful advice.
+해석: 그녀는 나에게 유용한 조언을 해 주었다.
+주의: an advice, many informations처럼 일반적인 불가산 용법에 a/an이나 복수형을 붙이지 않는다. 일부 명사는 뜻에 따라 가산·불가산 용법이 달라진다.
+
+9. It + Passive Reporting Verb (비인칭 수동 보고 표현)
+구조: It + be + 보고동사의 p.p. + that + 주어 + 동사
+용도: 특정 발화자를 밝히지 않고 널리 알려진 주장·믿음·견해를 전달한다.
+예문: It is said that spilling salt brings bad luck.
+해석: 소금을 쏟으면 불운이 온다고들 한다.
+주의: It은 가주어 역할을 하고, that절이 전달되는 내용이다.
+
+10. Common Reporting Verbs (주요 보고동사)
+assert: 주장하다 / believe: 믿다 / claim: 주장하다 / estimate: 추정하다
+feel: 느끼다·생각하다 / hold: 견해를 갖다 / say: 말하다 / think: 생각하다
+예문: It is believed that the story is true.
+해석: 그 이야기가 사실이라고 여겨진다.
+예문: It is estimated that the project will cost a million dollars.
+해석: 그 프로젝트에 백만 달러가 들 것으로 추정된다.
+주의: 각 동사의 뜻과 문맥에 맞게 수동태 형태(is believed, is estimated 등)를 선택한다.
+
+11. Reporting Verb Tense (보고동사의 시제)
+현재: It is said that he lives abroad.
+해석: 그가 해외에 산다고 알려져 있다.
+과거: It was widely believed that the storm would be terrible.
+해석: 폭풍이 끔찍할 것이라고 널리 믿어졌다.
+과거완료: It had been asserted that few people would vote.
+해석: 투표하는 사람이 거의 없을 것이라는 주장이 제기되어 있었다.
+조동사: It might be thought that the offer is a scam.
+해석: 그 제안이 사기라고 생각될 수도 있다.
+주의: that절의 시제는 보고동사의 시점과 전달하려는 사실의 시간 관계에 따라 결정한다.
+
+12. It Is Said That vs. People Say That
+비인칭 수동: It is said that the building is haunted.
+일반 능동: People say that the building is haunted.
+해석: 사람들은 그 건물에 유령이 나온다고 말한다.
+설명: 두 표현은 비슷한 내용을 전달하지만, 수동 표현은 말하는 사람보다 전해지는 주장에 초점을 둔다.
+주의: It is said that 뒤에는 주어와 동사가 있는 완전한 절이 온다.
+
+UNIT 7 핵심 판단법
+- 특정하지 않은 단수 가산명사인가? a/an을 고려한다.
+- 이미 언급했거나 식별 가능한 대상인가? the를 고려한다.
+- 유일한 대상인가? 문맥상 the가 필요한지 확인한다.
+- 종류 전체를 말하는가? a/an + 단수, the + 단수, 무관사 복수를 비교한다.
+- 불가산명사인가? 일반적 의미에서는 무관사, 특정 의미에서는 the가 가능하다.
+- 일반적 주장·믿음을 전달하는가? It + be + p.p. + that절을 고려한다.

@@ -1,0 +1,9 @@
+.gradle/
+**/build/
+local.properties
+.idea/
+/APK_Builder/GrammarHaeBoJa_Project_Path.txt
+/APK_Builder/GrammarHaeBoJa-debug*.apk
+/APK_Builder/GrammarHaeBoJa-build.log
+/APK_Builder/GrammarHaeBoJa-build-info.txt
+/APK_Builder/.build-*.tmp

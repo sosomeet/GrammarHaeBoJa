@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">그래머해보자</string>
+    <string name="day_question_count">%1$s   ·   %2$d문제</string>
+    <string name="available_questions">출제 가능 %1$d문제</string>
+</resources>

@@ -1,0 +1,83 @@
+PASSIVE VOICE IN FUTURE & CONDITIONALS (미래·가정법 수동태)
+1. Passive Voice: Basic Form (수동태 기본)
+구조: 주어 + be동사 + 과거분사(p.p.)
+용도: 행동의 수행자보다 영향을 받는 대상이나 결과에 초점을 둔다.
+능동: Engineers develop new technologies.
+수동: New technologies are developed by engineers.
+해석: 새로운 기술들은 엔지니어들에 의해 개발된다.
+주의: be동사의 시제를 바꾸어 시간을 나타내며, 핵심 수동 구조인 be + p.p.를 유지한다.
+
+2. Simple Future Passive (단순미래 수동태)
+구조: 주어 + will be + p.p.
+용도: 미래에 일어날 것으로 예상되는 수동적 사건을 표현한다.
+예문: In the future, appliances will be linked to the Internet.
+해석: 미래에는 가전제품들이 인터넷에 연결될 것이다.
+주의: will + p.p. (X). will be + p.p. (O).
+
+3. Be Going To Passive (예정·예측 수동태)
+구조: 주어 + am/is/are going to be + p.p.
+예문: Our lives are going to be made easier by new technology.
+해석: 우리의 삶은 새로운 기술로 더 편리해질 것이다.
+비교: Our lives will be made easier. (일반적인 미래 예측)
+주의: going to 뒤의 be를 빠뜨리지 않는다.
+
+4. Future as Seen from the Past (과거 시점에서 본 미래)
+구조: 주어 + would be / was(were) going to be + p.p.
+용도: 과거의 예상·예측 시점에서 나중에 일어날 일을 나타낸다.
+예문: Jobs and Gates predicted that computers would be used by millions of people.
+해석: 잡스와 게이츠는 컴퓨터가 수백만 명의 사람들에게 사용될 것이라고 예측했다.
+예문: Olsen thought computers were never going to be purchased for home use.
+해석: 올슨은 컴퓨터가 가정용으로 구매되는 일은 결코 없을 것이라고 생각했다.
+주의: 여기서 would는 반드시 가정법이 아니라 과거 관점의 미래를 나타낼 수 있다.
+
+5. Future Perfect Passive (미래완료 수동태)
+구조: 주어 + will have been + p.p.
+용도: 미래의 특정 시점까지 어떤 수동적 행동이 완료되어 있을 것을 나타낸다.
+예문: By 2050, commercial airplanes will have been redesigned to be quieter.
+해석: 2050년까지 상업용 비행기들은 더 조용하도록 재설계되어 있을 것이다.
+주의: by + 미래 시점이 완료 기준점을 제시하는 경우가 많다. will have + p.p.는 능동태이므로 수동태에는 been이 필요하다.
+
+6. Be Going To Have Been + p.p.
+구조: 주어 + am/is/are going to have been + p.p.
+용도: 미래 특정 시점까지 완료될 것으로 예상되는 수동적 사건을 나타낸다.
+예문: In a few decades, the TV set is going to have been made obsolete.
+해석: 수십 년 뒤에는 텔레비전 수상기가 구식이 되어 있을 것이다.
+주의: 문법적으로 가능하지만 실제 사용에서는 will have been + p.p. 등이 더 자연스러운 경우가 많다.
+
+7. Passive in Present Unreal Conditionals (현재 가정법 수동태)
+구조: If + 주어 + were + p.p., 주어 + would/could/might be + p.p. / 기타 결과형
+예문: If effective drugs were developed, the technology might be more widely accepted.
+해석: 효과적인 약이 개발된다면 그 기술은 더 널리 받아들여질지도 모른다.
+주의: if절에 수동태가 들어갈 수도 있고 결과절에 들어갈 수도 있으며, 두 절 모두 수동태일 필요는 없다.
+
+8. Passive in Past Unreal Conditionals (과거 가정법 수동태)
+구조: If + 주어 + had been + p.p., 주어 + would/could/might have been + p.p. / 기타 결과형
+예문: If antibiotics had been discovered earlier, the death toll might have been lower.
+해석: 항생제가 더 일찍 발견되었더라면 사망자 수는 더 적었을지도 모른다.
+예문: If the computer chip hadn't been developed, smartphones would never have been invented.
+해석: 컴퓨터 칩이 개발되지 않았더라면 스마트폰은 결코 발명되지 않았을 것이다.
+주의: had been + p.p.는 과거완료 수동태이고, would have been + p.p.는 과거 가상 결과의 수동태이다.
+
+9. Active vs. Passive in Both Clauses (절별 능동·수동 판단)
+if절 수동 / 결과절 능동: If the roads were repaired, people would drive more safely.
+해석: 도로가 수리된다면 사람들이 더 안전하게 운전할 텐데.
+if절 능동 / 결과절 수동: If scientists found a cure, many lives would be saved.
+해석: 과학자들이 치료법을 찾는다면 많은 생명이 구해질 텐데.
+양쪽 수동: If the device were improved, it would be used more often.
+해석: 장치가 개선된다면 더 자주 사용될 텐데.
+주의: 문장 전체를 한꺼번에 수동태로 바꾸지 말고 각 절의 주어가 행동을 하는지 받는지 판단한다.
+
+10. Future Perfect vs. Past Unreal Passive (형태 비교)
+미래완료 수동: The bridge will have been built by 2030.
+해석: 2030년까지 그 다리는 건설되어 있을 것이다.
+과거 가정법 결과 수동: The bridge would have been built if funding had been available.
+해석: 자금이 있었더라면 그 다리는 건설되었을 것이다.
+주의: will have been + p.p.는 미래 기준 완료, would have been + p.p.는 가정법 과거 결과를 나타낸다.
+
+UNIT 9 핵심 판단법
+- 미래에 수동적 사건이 일어나는가? will be + p.p.를 고려한다.
+- 미래 특정 시점까지 완료되는가? will have been + p.p.를 고려한다.
+- 과거 시점에서 미래를 예상했는가? would be / was going to be + p.p.를 고려한다.
+- 현재 사실의 반대 조건이 수동인가? were + p.p.를 확인한다.
+- 과거 사실의 반대 조건이 수동인가? had been + p.p.를 확인한다.
+- 가상 결과가 수동인가? would be + p.p. 또는 would have been + p.p.를 확인한다.

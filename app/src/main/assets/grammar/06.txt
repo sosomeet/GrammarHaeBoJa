@@ -1,0 +1,80 @@
+UNREAL CONDITIONALS (가정법)
+1. Present Unreal Conditional (현재 사실의 반대 가정)
+구조: If + 주어 + 과거형(were 포함), 주어 + would/could/might + 동사원형
+용도: 현재 사실과 반대이거나 실현 가능성이 낮은 상황을 가정한다.
+예문: If I had more free time, I would travel more.
+해석: 자유 시간이 더 많다면 여행을 더 많이 할 텐데.
+주의: 과거형이지만 과거 사건을 뜻하는 것은 아니다. 격식 있는 가정법에서 be동사는 주어에 관계없이 were를 쓸 수 있다.
+
+2. Present Unreal Conditional: Continuous in the If Clause
+구조: If + 주어 + were (not) + 동사-ing, 주어 + would + 동사원형 / would be + 동사-ing
+용도: 현재 진행 중인 행동이 실제와 다르다고 가정한다.
+예문: If I were walking in traffic, I wouldn't be talking on my phone.
+해석: 내가 차가 다니는 곳을 걷고 있다면 휴대전화로 통화하고 있지 않을 텐데.
+주의: were walking은 현재에 대한 가정이며, 진행형은 동작이 진행 중임을 강조한다.
+
+3. Present Unreal Conditional: Continuous in the Result Clause
+구조: If + 주어 + 과거형, 주어 + would be + 동사-ing
+용도: 가정이 성립한다면 현재 진행 중일 결과를 나타낸다.
+예문: If he lived near the beach, he would be swimming every morning.
+해석: 그가 해변 근처에 산다면 매일 아침 수영하고 있을 텐데.
+주의: if절이 단순 과거형이어도 결과절에 진행형을 사용할 수 있다. 양쪽 절을 모두 진행형으로 만들 필요는 없다.
+
+4. Past Unreal Conditional (과거 사실의 반대 가정)
+구조: If + 주어 + had + p.p., 주어 + would/could/might have + p.p.
+용도: 실제로 일어나지 않은 과거 상황과 그 가상 결과를 말한다.
+예문: If I had left earlier, I would have caught the train.
+해석: 더 일찍 출발했더라면 기차를 탔을 텐데.
+주의: if절에 would have를 쓰지 않는다. had + p.p.가 과거의 반대 조건을 표시한다.
+
+5. Past Unreal Conditional: Continuous Forms
+구조: If + 주어 + had been + 동사-ing, 주어 + would have been + 동사-ing
+용도: 과거에 진행 중이었을 가상 행동과 그에 따른 진행 중이었을 결과를 표현한다.
+예문: If he had been using his webcam, he would have been wearing a tie.
+해석: 그가 웹캠을 사용하고 있었다면 넥타이를 매고 있었을 것이다.
+주의: if절만 진행형일 수도 있다. If I hadn't been checking my messages, I wouldn't have known about the delay. (메시지를 확인하고 있지 않았더라면 지연 사실을 몰랐을 것이다.)
+
+6. Mixed Conditionals (혼합가정법)
+구조: If + 주어 + had + p.p., 주어 + would + 동사원형 / would be + 동사-ing
+용도: 과거의 반대 조건이 현재의 가상 결과로 이어질 때 사용한다.
+예문: If I had gone to India last year, I would be traveling there again now.
+해석: 작년에 인도에 갔더라면 지금 그곳을 다시 여행하고 있을 텐데.
+비교: If I had gone to India last year, I would have seen the Taj Mahal. (작년에 인도에 갔더라면 타지마할을 봤을 텐데: 과거 결과)
+주의: if절과 결과절의 시제를 무조건 일치시키지 말고 각 절이 가리키는 시간을 판단한다.
+
+7. If It Weren't for + 명사
+구조: If it weren't for + 명사(구), 주어 + would/could/might + 동사원형
+의미: ~이 없다면, ~이 아니었다면 (현재의 가상 조건)
+예문: If it weren't for the traffic, we would be at the airport by now.
+해석: 교통체증만 없다면 우리는 지금쯤 공항에 도착해 있을 텐데.
+용도: 현재 상황에 대한 후회 또는 다행스러움을 표현할 수 있다.
+주의: for 뒤에는 보통 명사(구)가 온다. 현재 시점의 상황을 가정한다.
+
+8. If It Hadn't Been for + 명사
+구조: If it hadn't been for + 명사(구), 주어 + would/could/might have + p.p.
+의미: ~이 없었더라면 (과거의 가상 조건)
+예문: If it hadn't been for your help, we would have missed the train.
+해석: 네 도움이 없었더라면 우리는 기차를 놓쳤을 것이다.
+비교: If it weren't for your help, I would be in trouble now. (현재의 도움/상황)
+주의: 과거의 조건이 현재 결과를 낳는다면 결과절에 would + 동사원형을 쓰는 혼합형도 가능하다.
+
+9. Regret and Relief (후회와 안도)
+후회: If it hadn't been for my poor grades, I would have studied medicine.
+해석: 성적이 나쁘지 않았더라면 의학을 공부했을 텐데.
+안도: If it weren't for this nonstop flight, the trip would take ten hours.
+해석: 이 직항편이 없다면 여행에 열 시간이 걸릴 텐데.
+설명: 같은 if it weren't/hadn't been for 구조라도 실제 상황이 아쉬운지 다행스러운지에 따라 감정이 달라진다.
+
+10. If-Clause and Would (if절의 would 주의)
+올바름: If I were watching TV, I would be watching the news.
+일반적으로 틀림: If I would be watching TV, I would be watching the news.
+설명: 교재에서 다루는 일반적인 비현실 조건절에는 would를 조건절의 가정법 표시로 사용하지 않는다.
+주의: would는 보통 결과절에 둔다. 다른 의미(정중한 의지 등)의 특수 용법과 혼동하지 않는다.
+
+UNIT 6 핵심 판단법
+- 현재 사실의 반대인가? If + 과거형 / were를 고려한다.
+- 과거 사실의 반대인가? If + had + p.p.를 고려한다.
+- 진행 중인 가상 행동인가? were + -ing 또는 had been + -ing를 확인한다.
+- 가상 결과가 진행 중인가? would be + -ing 또는 would have been + -ing를 확인한다.
+- 과거 조건과 현재 결과가 연결되는가? 혼합가정법을 고려한다.
+- '그것이 없다면'은 weren't for, '그것이 없었더라면'은 hadn't been for를 구분한다.

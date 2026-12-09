@@ -1,0 +1,105 @@
+INDIRECT SPEECH (간접화법)
+1. Direct Speech / Indirect Speech
+직접화법: 말한 내용을 따옴표로 직접 인용한다.
+예: He said, "I am tired."
+간접화법: 말한 내용을 자신의 문장에 통합한다.
+예: He said (that) he was tired.
+해석: 그는 피곤하다고 말했다.
+
+2. Reporting Verbs (전달동사)
+say (that) + 절: She said (that) she was ready.
+tell + 사람 + (that)절: She told me (that) she was ready.
+ask + 사람 + if/whether 또는 의문사절: He asked me where I lived.
+advise + 사람 + to부정사: She advised me to rest.
+warn + 사람 + (not) to부정사: He warned us not to touch it.
+주의: say와 tell의 목적어 구조가 다르다. 'She said me'는 일반적으로 틀리며 'She told me' 또는 'She said to me'를 사용한다.
+
+3. Backshift (시제 역행)
+전달동사가 과거이고 원래 발화 시점에서 바라본 내용을 과거 시점으로 옮길 때 보통 시제가 한 단계 뒤로 간다.
+현재형 -> 과거형
+  "I work here." -> He said that he worked there.
+현재진행 -> 과거진행
+  "I am working." -> He said that he was working.
+현재완료 -> 과거완료
+  "I have finished." -> He said that he had finished.
+과거형 -> 과거완료 (문맥에 따라)
+  "I lost my bag." -> He said that he had lost his bag.
+will -> would
+  "I will call." -> He said that he would call.
+can -> could
+  "I can swim." -> He said that he could swim.
+
+4. 시제 역행의 예외와 선택
+현재도 사실인 내용, 일반적 진리, 여전히 유효한 상황은 원래 시제를 유지하기도 한다.
+예: The teacher said that water boils at 100 degrees Celsius at standard atmospheric pressure.
+해석: 선생님은 표준 대기압에서 물이 섭씨 100도에 끓는다고 말했다.
+예: She said she lives in Toronto. (지금도 그곳에 사는 경우)
+주의: 시제 역행은 항상 기계적으로 적용하는 규칙이 아니라 발화 시점과 현재의 사실 관계에 영향을 받는다.
+
+5. 대명사와 소유격 변화
+직접: Jane said, "I lost my umbrella."
+간접: Jane said that she had lost her umbrella.
+설명: I -> she, my -> her처럼 실제 발화자·청자에 따라 조정한다.
+주의: 대명사의 변화는 고정 치환표가 아니라 '누가 누구에게 말했는지'에 따라 결정된다.
+
+6. 시간·장소 표현 변화
+now -> then / at that time
+here -> there
+today -> that day
+yesterday -> the day before / the previous day
+tomorrow -> the next day / the following day
+last week -> the previous week / the week before
+next month -> the following month
+ago -> before (문맥에 따라)
+this -> that, these -> those (지시 대상에 따라)
+예: He said, "I will leave tomorrow."
+간접: He said that he would leave the following day.
+주의: 같은 장소·날짜에서 전달하는 등 기준이 변하지 않은 경우에는 원래 표현을 유지할 수 있다.
+
+7. Indirect Yes/No Questions
+형식: ask/wonder/know + if/whether + 주어 + 동사
+직접: She asked, "Are you ready?"
+간접: She asked me if I was ready.
+해석: 그녀는 내가 준비됐는지 물었다.
+주의: 간접의문문 안에서는 평서문 어순을 쓴다. 'if was I ready'는 틀리다.
+
+8. Indirect Wh-Questions
+형식: 의문사 + 주어 + 동사
+직접: He asked, "Where do you live?"
+간접: He asked me where I lived.
+해석: 그는 내가 어디 사는지 물었다.
+직접: She asked, "What time did the meeting start?"
+간접: She asked what time the meeting had started.
+해석: 그녀는 회의가 몇 시에 시작했는지 물었다.
+주의: do/does/did가 단순히 의문문을 만들기 위한 조동사라면 간접의문문으로 바꿀 때 사라진다.
+
+9. 간접의문문의 평서문 어순
+틀림: I wonder where is he.
+올바름: I wonder where he is.
+틀림: She asked what did I want.
+올바름: She asked what I wanted.
+예외처럼 보이는 경우: Who called you? -> She asked who had called me.
+설명: 의문사가 주어인 경우 원래부터 주어-동사 순서이므로 별도의 어순 이동이 드러나지 않는다.
+
+10. 직접화법을 간접화법으로 변형하는 순서
+1) 전달동사(said, told, asked 등)와 보고하는 시점을 확인한다.
+2) 평서문/Yes-No 의문문/Wh-의문문/명령문 유형을 구분한다.
+3) 발화자와 청자에 맞춰 대명사·소유격을 조정한다.
+4) 필요하면 시제 역행을 적용한다.
+5) 상황에 따라 시간·장소 표현을 조정한다.
+6) 간접의문문이면 평서문 어순으로 바꾼다.
+7) 전체 문장의 의미와 시제 일관성을 다시 검토한다.
+
+명령문 예시
+직접: "Please close the window," she said to me.
+간접: She asked me to close the window.
+부정 명령문 예시
+직접: "Don't be late," he said.
+간접: He told me not to be late.
+
+UNIT 5 핵심 판단법
+- 전달동사가 과거인지 확인하고 필요하면 시제를 역행한다.
+- 대명사와 시간 표현은 실제 말한 사람·듣는 사람·보고 시점에 맞춘다.
+- Yes/No 의문문은 if/whether, Wh-의문문은 의문사를 유지한다.
+- 간접의문문 내부는 평서문 어순이다.
+- 명령·부탁은 tell/ask + 사람 + (not) to부정사 구조를 활용한다.

@@ -1,0 +1,177 @@
+CONDITIONS & CLEFT SENTENCES
+1. Even if
+의미: 설령 ~하더라도 (가정적 양보)
+형식: Even if + 주어 + 동사, 주절
+예: Even if it rains tomorrow, we will go hiking.
+해석: 내일 비가 오더라도 우리는 등산할 것이다.
+설명: 조건이 성립하더라도 주절의 결정이 바뀌지 않는다는 의미다.
+
+2. Whether or not
+의미: ~이든 아니든, ~인지 아닌지
+형식: Whether or not + 주어 + 동사, 주절
+예: Whether or not it rains, we will go hiking.
+해석: 비가 오든 오지 않든 우리는 등산할 것이다.
+비교: even if는 특정 상황을 가정하여 양보하는 데 초점을 두고, whether or not은 두 가능성을 모두 포괄한다.
+다른 용법: I don't know whether or not he will come.
+해석: 그가 올지 안 올지 모르겠다. (명사절)
+
+3. Unless
+의미: ~하지 않는 한 (= if ... not, 문맥에 따라)
+형식: Unless + 주어 + 동사, 주절
+예: Unless you hurry, you will miss the train.
+해석: 서두르지 않으면 기차를 놓칠 것이다.
+주의: 'unless' 자체에 부정 조건이 담겨 있으므로 무심코 not을 중복하지 않는다. if not과 모든 문맥에서 완전히 같지는 않다.
+
+4. Only if
+의미: 오직 ~인 경우에만
+예: You can enter only if you have a ticket.
+해석: 표가 있을 때에만 들어갈 수 있다.
+문두 도치: Only if you have a ticket can you enter.
+해석: 표가 있을 때에만 들어갈 수 있다.
+설명: Only if 조건절이 문두에 오면 주절에 조동사/동사 도치가 일어난다. only if절 내부는 일반 어순이다.
+
+5. Otherwise
+의미: 그렇지 않으면, 그렇지 않았다면
+용법: 앞선 상황이나 조건이 성립하지 않을 때의 결과를 연결한다.
+예: Leave now. Otherwise, you will be late.
+해석: 지금 출발해라. 그렇지 않으면 늦을 것이다.
+예: I took a taxi; otherwise, I would have missed the flight.
+해석: 택시를 탔다. 그렇지 않았다면 비행기를 놓쳤을 것이다.
+
+6. If only (추가 학습 범위)
+의미: ~라면 좋을 텐데, ~했더라면 좋았을 텐데 (강한 소망·아쉬움)
+현재의 반대 또는 실현 가능성이 낮은 소망: If only + 주어 + 과거형
+예: If only I had more free time!
+해석: 자유 시간이 더 많으면 좋을 텐데!
+현재 능력이나 상황에 대한 소망: If only I could speak French.
+해석: 프랑스어를 할 수 있다면 좋을 텐데.
+과거에 대한 후회: If only + 주어 + had + p.p.
+예: If only I had studied harder!
+해석: 더 열심히 공부했더라면 좋았을 텐데!
+변화에 대한 바람·불만: If only + 주어 + would + 동사원형 (의미상 적절한 경우)
+예: If only the neighbors would stop making noise!
+해석: 이웃들이 소음을 그만 내면 좋을 텐데!
+주의: If only(강한 소망)와 Only if(필수 조건)는 전혀 다른 표현이다.
+
+7. It ~ that/who 강조구문 (It-cleft)
+의미: 문장의 특정 성분을 강조하여 '바로 ~이다/였다', '~한 것은 바로 ...이다/였다'라고 나타낸다.
+형식: It + be동사 + 강조할 요소 + that/who + 나머지 절
+기본 원문: Mina found the keys yesterday.
+해석: 미나는 어제 열쇠를 찾았다.
+주어 강조: It was Mina who found the keys yesterday.
+해석: 어제 열쇠를 찾은 사람은 바로 미나였다.
+목적어 강조: It was the keys that Mina found yesterday.
+해석: 미나가 어제 찾은 것은 바로 그 열쇠였다.
+시간 강조: It was yesterday that Mina found the keys.
+해석: 미나가 열쇠를 찾은 것은 바로 어제였다.
+장소 강조: It was in the library that I met him.
+해석: 내가 그를 만난 곳은 바로 도서관이었다.
+주의: 일반적으로 주어, 목적어, 시간·장소를 나타내는 부사어 등을 강조할 수 있다. 일반 동사 자체를 바로 강조 대상으로 넣지는 않는다.
+관계 표현: 사람을 강조할 때 who 또는 that을 사용할 수 있으며, 사물·시간·장소 강조에는 보통 that을 쓴다.
+판단법: 강조한 부분을 제외하면 that/who 뒤 절에는 그에 해당하는 문장 성분 또는 부사어가 빠져 있다.
+
+It 강조구문의 시제
+현재 맥락: It is John who manages this project.
+해석: 이 프로젝트를 관리하는 사람은 바로 존이다.
+과거 맥락: It was John who managed this project last year.
+해석: 작년에 이 프로젝트를 관리했던 사람은 바로 존이었다.
+주의: It 뒤 be동사의 시제는 강조하는 사실을 어느 시점에서 제시하는지에 따라 정한다. 뒷절의 시제를 무조건 복사하는 규칙은 아니다.
+예: It is John who called me yesterday.
+해석: 어제 내게 전화한 사람은 바로 존이다. (과거에 전화한 사람의 정체를 현재 밝힘)
+
+It 강조문 만드는 순서
+1) 원문에서 강조하고 싶은 성분을 고른다.
+2) 문장 앞에 It + is/was + 강조 성분을 배치한다.
+3) that/who 뒤에 강조 성분을 뺀 나머지 절을 이어 붙인다.
+4) 전체 의미와 시제가 자연스러운지 확인한다.
+
+8. What 강조구문 (What-cleft / Pseudo-cleft)
+의미: '~하는 것/사람은 바로 ...이다'처럼 필요한 정보나 대상을 뒤에서 강조한다.
+형식: What + 주어 + 동사 + be동사 + 강조할 요소
+구조 분석: [What + 불완전한 절](주어 역할의 명사절) + be동사 + 강조할 요소(보어)
+원문: I need a break.
+강조: What I need is a break.
+해석: 내가 필요한 것은 바로 휴식이다.
+원문: She bought a new camera.
+강조: What she bought was a new camera.
+해석: 그녀가 산 것은 바로 새 카메라였다.
+주어에 해당하는 내용 강조: What surprised me was his honesty.
+해석: 나를 놀라게 한 것은 바로 그의 정직함이었다.
+주의: what은 선행사를 포함하는 관계대명사 역할을 하며, what절 안에서 주어 또는 목적어 등 필요한 성분이 빠져 있어야 한다.
+주의: What I need is a break에서 need의 목적어가 what이다. 따라서 What I need it is a break처럼 목적어 it을 중복하지 않는다.
+
+What 강조구문의 시제와 수 일치
+현재의 필요: What I need is more time.
+해석: 내가 필요한 것은 더 많은 시간이다.
+과거의 행동: What I needed was more time.
+해석: 당시 내가 필요했던 것은 더 많은 시간이었다.
+과거에 일어난 일, 현재의 평가: What he said yesterday is important.
+해석: 그가 어제 한 말은 중요하다.
+복수의 대상 강조: What I need are two volunteers.
+해석: 내가 필요한 것은 두 명의 자원봉사자다.
+주의: what절 내부 동사의 시제는 그 절이 표현하는 사건의 시점에 따라 정한다. 주절 be동사의 시제는 전체 문맥에 따라 따로 정한다.
+주의: be동사의 단수·복수 일치는 문맥과 강조 대상에 따라 달라질 수 있다. 단일한 내용은 is/was, 복수 대상을 열거할 때는 are/were가 자연스러운 경우가 있다.
+
+What 강조문 만드는 순서
+1) 원문에서 강조할 대상(주로 주어·목적어에 해당하는 내용)을 정한다.
+2) What + 나머지 절을 만들고, what이 담당하는 성분을 절 안에서 중복하지 않는다.
+3) 적절한 be동사를 넣은 뒤 강조 대상을 배치한다.
+4) what절 내부 동사와 be동사의 시제를 각각 확인한다.
+
+9. 조건절의 시제와 가정법
+현실적인 미래 조건: If it rains, I will stay home.
+해석: 비가 오면 집에 있겠다.
+규칙: 미래 조건을 뜻하는 if절에서 일반적으로 will 대신 현재형을 쓴다.
+현재 사실과 반대되는 가정: If I were rich, I would travel more.
+해석: 내가 부자라면 더 많이 여행할 텐데.
+과거 사실과 반대되는 가정: If I had known, I would have helped.
+해석: 알았더라면 도왔을 텐데.
+주의: 격식 있는 가정법에서는 모든 주어에 were를 흔히 사용하며, 비격식에서는 was도 들을 수 있다.
+
+10. Only if 문두 도치 상세
+일반: You can pass only if you study hard.
+도치: Only if you study hard can you pass.
+구조: Only if + 주어 + 동사, 조동사/도움동사 + 주어 + 본동사
+예: Only if he apologizes will she forgive him.
+해석: 그가 사과할 때에만 그녀는 그를 용서할 것이다.
+주의: 도치는 only if절이 아니라 주절에서 일어난다.
+
+11. It 강조구문과 What 강조구문의 비교
+공통 원문: I saw John yesterday.
+It-cleft (목적어 강조): It was John that I saw yesterday.
+해석: 내가 어제 본 사람은 바로 존이었다.
+What-cleft (목적어 강조): What I saw yesterday was John.
+해석: 내가 어제 본 것은 바로 존이었다. (사람에게는 Who I saw yesterday was John도 가능)
+핵심 차이: It-cleft는 It + be + 강조 요소 + that/who 구조로 다양한 성분을 강조한다.
+핵심 차이: What-cleft는 What절 전체가 주어가 되어 뒤의 보어를 강조하며, 보통 사물·내용·행동 등에 초점을 둔다.
+시간 강조: It was yesterday that I met John. (자연스러움)
+시간 강조 주의: What I met John was yesterday. (잘못된 문장)
+이유: what은 일반적인 시간 부사어를 그대로 대신하지 않는다. 시간 강조에는 It-cleft 또는 The time when ... was ... 등의 구조를 고려한다.
+
+강조구문과 일반 문장의 구별
+일반 가주어 구문: It is important that you study regularly.
+해석: 네가 규칙적으로 공부하는 것은 중요하다.
+설명: It은 가주어이고 that절은 진주어이다. 'important'를 원문에서 빼서 강조한 것이 아니므로 It-cleft가 아니다.
+It-cleft: It is English that I study every day.
+해석: 내가 매일 공부하는 것은 바로 영어다.
+설명: English를 제외하면 I study ___ every day라는 빈자리가 남아 강조구문임을 확인할 수 있다.
+
+시험에서 자주 하는 실수
+잘못: It was yesterday when I met John. (시험의 표준 It-cleft 형식에서는 that 사용 권장)
+권장: It was yesterday that I met John.
+잘못: What I bought it was a laptop.
+올바름: What I bought was a laptop.
+잘못: What did I buy was a laptop.
+올바름: What I bought was a laptop.
+설명: What절은 의문문이 아니라 명사절이므로 의문문 도치(do/did + 주어)를 사용하지 않는다.
+
+UNIT 4 핵심 판단법
+- 설령 ~해도: even if
+- ~이든 아니든: whether or not
+- ~하지 않는 한: unless
+- 오직 ~일 때만: only if (문두일 때 주절 도치)
+- 그렇지 않으면: otherwise
+- ~라면 좋을 텐데 / ~했더라면: if only
+- 주어·목적어·시간·장소 등 특정 성분 강조: It + be + 강조 요소 + that/who + 나머지 절
+- 무엇을/누구를 ~했는지의 대상이나 내용 강조: What + 불완전한 절 + be + 강조 요소
+- It-cleft의 be동사 시제와 What-cleft의 절 내부 동사·be동사 시제를 문맥에 맞춰 판단한다.

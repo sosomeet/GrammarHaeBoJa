@@ -1,0 +1,101 @@
+TRANSITIVE PHRASAL VERBS (타동사 구동사의 분리)
+1. Phrasal Verbs (구동사의 기본 개념)
+구조: 동사 + 부사/전치사 성격의 particle(소사)
+용도: 두 단어 이상이 결합해 하나의 동사적 의미를 만든다.
+예문: Please turn off the computer.
+해석: 컴퓨터를 꺼 주세요.
+주의: 교재의 핵심은 목적어가 필요한 타동사 구동사이며, 구동사마다 분리 가능 여부가 다르다.
+
+2. Separable Phrasal Verbs (분리 가능한 구동사)
+구조 A: 동사 + particle + 명사 목적어
+구조 B: 동사 + 명사 목적어 + particle
+예문: Please check out their website.
+해석: 그들의 웹사이트를 확인해 봐.
+예문: Please check their website out.
+해석: 그들의 웹사이트를 확인해 봐.
+주의: 일반 명사 목적어는 두 위치가 가능하지만, 길고 복잡한 명사구는 구동사 뒤에 두는 것이 자연스러운 경우가 많다.
+
+3. Pronouns with Separable Phrasal Verbs (대명사 목적어)
+구조: 동사 + 대명사 목적어 + particle
+올바름: Check it out.
+틀림: Check out it.
+예문: She picked the package up. / She picked it up.
+해석: 그녀는 그 소포를 집어 들었다. / 그녀는 그것을 집어 들었다.
+주의: it, them, him, her 같은 일반 목적격 대명사는 반드시 동사와 particle 사이에 둔다.
+
+4. Inseparable Phrasal Verbs (분리 불가능한 구동사)
+구조: 동사 + particle + 목적어
+예문: They cater to younger customers.
+해석: 그들은 젊은 고객들의 요구에 맞춘다.
+예문: They cater to them.
+해석: 그들은 그들의 요구에 맞춘다.
+틀림: They cater them to.
+주의: 목적어가 명사든 대명사든 구동사 뒤에 놓는다.
+
+5. Always Separated Phrasal Verbs (항상 목적어가 중간에 오는 유형)
+구조: 동사 + 목적어 + particle/전치사
+예문: I talked them into contributing money.
+해석: 나는 그들을 설득해 돈을 내게 했다.
+틀림: I talked into them contributing money.
+주의: talk + 사람 + into + 동사-ing처럼 특정 목적어 위치가 고정된 구동사도 있다.
+
+6. Common Separable Phrasal Verbs (주요 분리 가능 구동사)
+bring about: 초래하다 / carry out: 수행하다 / figure out: 알아내다
+find out: 알아내다 / give up: 포기하다 / lay off: 해고하다
+pick up: 집어 들다·태우다 / take up: 시작하다 / try on: 입어 보다
+try out: 시험해 보다 / wipe out: 완전히 없애다
+예문: The company carried out the plan. / The company carried it out.
+해석: 회사는 그 계획을 실행했다. / 회사는 그것을 실행했다.
+주의: 같은 철자의 구동사도 뜻에 따라 목적어 구조가 달라질 수 있으므로 문맥을 확인한다.
+
+7. Common Inseparable Phrasal Verbs (주요 분리 불가능 구동사)
+care for: 돌보다 / cater to: 요구에 맞추다 / come across: 우연히 발견하다
+come up with: 생각해 내다 / count on: 의지하다 / go after: 추구하다
+go without: ~없이 지내다 / put up with: 참다 / run into: 우연히 만나다
+run out of: ~을 다 써 버리다
+예문: I came across an interesting article.
+해석: 나는 흥미로운 기사를 우연히 발견했다.
+예문: I came across it.
+해석: 나는 그것을 우연히 발견했다.
+주의: I came it across (X). 전치사 성격의 particle 앞에 목적어를 끼워 넣지 않는다.
+
+8. Three-Part Phrasal Verbs (세 부분으로 된 구동사)
+예문: She came up with a great idea.
+해석: 그녀는 훌륭한 아이디어를 생각해 냈다.
+예문: We ran out of time.
+해석: 우리는 시간이 다 떨어졌다.
+예문: I can't put up with the noise.
+해석: 나는 그 소음을 참을 수 없다.
+주의: come up with, run out of, put up with는 교재에서 분리 불가능한 유형으로 학습한다.
+
+9. Phrasal Verbs and Direct Objects (직접목적어 위치)
+분리 가능: I turned off the lights. = I turned the lights off.
+대명사: I turned them off. (O) / I turned off them. (X)
+분리 불가능: I looked after the children. = I looked after them.
+틀림: I looked them after.
+주의: 구동사를 먼저 외운 다음, 목적어가 명사인지 대명사인지 확인하는 순서로 판단한다.
+
+10. Similar-looking Phrasal Verbs (비슷한 형태의 구동사)
+look up + 정보: 찾아보다 (분리 가능)
+look after + 사람: 돌보다 (분리 불가능)
+예문: I looked the word up. / I looked it up.
+해석: 나는 그 단어를 찾아봤다. / 나는 그것을 찾아봤다.
+예문: I looked after my sister. / I looked after her.
+해석: 나는 여동생을 돌봤다. / 나는 그녀를 돌봤다.
+주의: 같은 동사 look을 포함해도 뒤의 particle에 따라 구조가 달라진다.
+
+11. Sentence Correction Strategy (문장 교정 순서)
+1) 구동사 전체를 찾는다.
+2) 구동사가 목적어를 요구하는지 확인한다.
+3) 분리 가능 / 분리 불가능 / 항상 분리 유형을 확인한다.
+4) 목적어가 명사인지 대명사인지 확인한다.
+5) 목적어 위치를 수정하고 문장 전체 의미를 점검한다.
+예문: She picked up it. (X) -> She picked it up. (O)
+해석: 그녀는 그것을 집어 들었다.
+
+UNIT 10 핵심 판단법
+- 구동사의 particle까지 묶어 하나의 표현으로 파악한다.
+- 분리 가능 구동사인가? 명사 목적어는 앞뒤 위치를 비교한다.
+- 목적어가 it/them/him/her인가? 분리 가능 구동사에서는 동사와 particle 사이에 둔다.
+- 분리 불가능 구동사인가? 목적어를 구동사 전체 뒤에 둔다.
+- talk someone into ~ing처럼 항상 목적어가 중간에 오는 표현인가? 구조 자체를 외운다.

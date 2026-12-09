@@ -1,0 +1,94 @@
+PAST ACTIONS & PRESENT PERFECT
+1. Simple Past (단순과거)
+구조: 주어 + 동사의 과거형
+용도: 과거 특정 시점에 일어났거나 끝난 사건, 과거의 습관, 과거의 상태.
+예문: I visited my grandmother last Sunday.
+해석: 나는 지난 일요일 할머니를 방문했다.
+주의: yesterday, last week, two days ago, in 2020처럼 끝난 과거 시점을 표현할 때 보통 단순과거를 쓴다.
+
+2. Past Continuous (과거진행)
+구조: 주어 + was/were + 동사-ing
+용도: 과거 특정 시점에 진행 중이던 행동, 다른 사건이 발생했을 때 진행 중이던 배경 행동.
+예문: I was studying when the phone rang.
+해석: 전화가 울렸을 때 나는 공부하고 있었다.
+주의: 주어가 단수(I/he/she/it)이면 was, 복수(we/they)이면 were를 사용한다. You도 were를 사용한다.
+
+3. Past Perfect (과거완료)
+구조: 주어 + had + 과거분사(p.p.)
+용도: 다른 과거 시점을 기준으로 그보다 먼저 일어난 사건이나 이미 완료된 행동을 나타낸다.
+예문: The train had left before we arrived.
+해석: 우리가 도착하기 전에 기차가 이미 떠났다.
+주의: had leave처럼 원형을 쓰지 않는다. had left처럼 과거분사를 쓴다. before/after 등으로 순서가 명확하면 단순과거도 가능한 경우가 있다.
+
+4. Past Perfect Continuous (과거완료진행)
+구조: 주어 + had been + 동사-ing
+용도: 과거의 기준 시점까지 지속된 행동의 과정이나 기간을 강조한다.
+예문: She had been waiting for an hour when the bus came.
+해석: 버스가 왔을 때 그녀는 한 시간 동안 기다리고 있었다.
+비교: She had finished the report. (완료된 결과)
+      She had been writing the report. (그때까지 이어진 작성 과정)
+주의: 과거완료진행만으로 그 행동이 기준 시점 이후에도 계속되었다고 단정할 수는 없다.
+
+5. 동시적·순차적 과거 동작
+동시에 진행: While I was cooking, my brother was cleaning.
+해석: 내가 요리하는 동안 남동생은 청소하고 있었다.
+진행 중 끼어든 사건: While I was cooking, the doorbell rang.
+해석: 내가 요리하는 중에 초인종이 울렸다.
+순차적 사건: I finished dinner and went for a walk.
+해석: 나는 저녁을 먹고 산책하러 갔다.
+먼저 완료된 사건 강조: I had finished dinner before he arrived.
+해석: 그가 도착하기 전에 나는 저녁을 다 먹었다.
+
+6. Present Perfect (현재완료)
+구조: 주어 + have/has + 과거분사(p.p.)
+용도: 과거 사건을 현재와 연결한다.
+주요 의미:
+  경험: I have been to France twice. (프랑스에 두 번 가 본 적 있다.)
+  완료: She has just finished her homework. (그녀는 방금 숙제를 끝냈다.)
+  결과: I have lost my keys. (열쇠를 잃어버려 지금 없다.)
+  계속: I have lived here for five years. (5년 동안 이곳에 살고 있다.)
+주의: 끝난 과거의 특정 시각을 직접 나타내는 yesterday, last year 등과 현재완료를 보통 함께 쓰지 않는다.
+
+7. Present Perfect Continuous (현재완료진행)
+구조: 주어 + have/has been + 동사-ing
+용도: 과거부터 현재까지 이어진 행동의 과정과 지속 시간, 최근까지 진행된 활동의 흔적을 강조한다.
+예문: I have been studying English for two hours.
+해석: 나는 두 시간째 영어를 공부하고 있다.
+예문: She is tired because she has been running.
+해석: 그녀는 달리기를 해 와서 피곤하다.
+비교: I have read three chapters. (읽은 분량·결과)
+      I have been reading for three hours. (읽은 시간·과정)
+
+8. 현재완료와 함께 쓰는 표현
+just: 방금. I have just arrived. (방금 도착했다.)
+already: 이미. He has already left. (그는 이미 떠났다.)
+yet: 아직/벌써. Have you finished yet? (벌써 끝냈니?) / I haven't finished yet. (아직 끝내지 못했다.)
+ever: 지금까지 한 번이라도. Have you ever tried skiing? (스키를 타 본 적 있니?)
+never: 한 번도 ~않은. I have never seen it. (그것을 본 적이 없다.)
+recently: 최근에. I have recently changed jobs. (최근에 직장을 옮겼다.)
+lately: 최근 들어. I haven't slept well lately. (최근 잠을 잘 못 잤다.)
+so far: 지금까지. We have solved ten problems so far. (지금까지 문제 열 개를 풀었다.)
+for + 기간: for two years (2년 동안)
+since + 시작점: since 2022 (2022년부터)
+주의: recently는 단순과거에도 사용 가능하다.
+
+9. 완료된 행동과 지속되는 행동의 차이
+I have painted the wall. (벽을 칠했다: 완료된 결과)
+I have been painting the wall. (벽을 칠해 왔다: 작업 과정, 반드시 끝났다는 뜻은 아님)
+I have known him for ten years. (10년 동안 그를 알고 지냈다: 계속되는 상태)
+중요: 현재완료도 지속을 나타낼 수 있다. 현재완료진행만 지속을 나타내는 것은 아니다.
+
+10. 상태동사와 진행형
+know, believe, own, belong, understand 등의 상태동사는 보통 진행형으로 쓰지 않는다.
+올바름: I have known her for years.
+일반적으로 부자연스러움: I have been knowing her for years.
+단, have, think, see 같은 동사는 의미에 따라 동작을 뜻하면 진행형으로 쓰기도 한다.
+예: I am having lunch. (나는 점심을 먹고 있다.)
+
+UNIT 1 핵심 판단법
+- 끝난 과거 시점인가? 단순과거를 먼저 고려한다.
+- 과거 그 시점에 진행 중이었나? 과거진행을 고려한다.
+- 다른 과거 사건보다 먼저 완료되었나? 과거완료를 고려한다.
+- 과거의 특정 시점까지 계속된 과정인가? 과거완료진행을 고려한다.
+- 과거 사건이 현재와 연결되는가? 현재완료를 고려한다.
+- 현재까지 계속된 행동의 과정인가? 현재완료진행을 고려한다.
