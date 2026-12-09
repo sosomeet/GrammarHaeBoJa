@@ -1,0 +1,47 @@
+REPEATED & DOUBLE COMPARATIVES
+1. Repeated Comparatives (반복 비교급)
+구조: 비교급 + and + 같은 비교급 / more and more 또는 less and less + 형용사·부사
+용도: 시간이 지나면서 한 가지 변화가 점점 커지거나 줄어드는 것을 나타낸다.
+예문: Families are getting smaller and smaller.
+해석: 가족의 규모가 점점 작아지고 있다.
+예문: Childcare is becoming more and more expensive.
+해석: 보육 비용이 갈수록 비싸지고 있다.
+명사와 함께: More and more adults are living alone. (혼자 사는 성인이 점점 늘고 있다.)
+주의: more and more expensive처럼 more and more를 먼저 놓고 형용사를 한 번 쓴다. 이 구조에는 보통 비교 대상을 나타내는 than을 붙이지 않는다.
+
+2. Double Comparatives (비례 비교급)
+구조: The + 비교급 (+ 주어 + 동사), the + 비교급 (+ 주어 + 동사)
+의미: ~하면 할수록, 더 ~하다.
+예문: The older children get, the more independence they want.
+해석: 아이들은 나이가 들수록 더 많은 독립성을 원한다.
+예문: The more time we spend together, the better we understand one another.
+해석: 함께 시간을 많이 보낼수록 서로를 더 잘 이해한다.
+축약: The sooner, the better. (빠를수록 좋다.)
+주의: 두 부분 모두 비교 표현을 앞에 놓고, 뒤의 절에는 평서문 어순을 쓴다. 이 구문은 두 변화의 관계를 나타내며 인과관계를 반드시 뜻하지는 않는다.
+
+3. Comparatives and Superlatives (비교급과 최상급)
+비교급: 비교급 + than + 비교 대상
+예문: My sister is more patient than I am. (내 여동생은 나보다 인내심이 많다.)
+최상급: the + 최상급 + 비교 범위
+예문: This is the quietest room in the house. (이 방은 집에서 가장 조용하다.)
+형태: small → smaller → smallest / expensive → more expensive → most expensive
+불규칙: good/well → better → best / bad/badly → worse → worst
+주의: more smaller처럼 비교급 표시를 겹치지 않는다. This is my oldest photo처럼 소유격을 쓰면 the를 추가하지 않는다.
+
+4. As … As와 비교 표현의 확장
+동등 비교: as + 형용사·부사 원급 + as
+예문: The new apartment is as bright as the old one. (새 아파트는 예전 아파트만큼 밝다.)
+부정: The new apartment isn't as spacious as the old one. (새 아파트는 예전 아파트만큼 넓지 않다.)
+수량: as many + 가산 복수명사 + as / as much + 불가산명사 + as
+예문: We don't have as much space as we used to. (예전만큼 공간이 넓지 않다.)
+차이의 정도: much / far / a lot + 비교급, a little / slightly + 비교급
+예문: This apartment is slightly cheaper than the other one. (이 아파트는 다른 아파트보다 조금 더 저렴하다.)
+배수: twice as large as (두 배 크다)
+최상급 확장: one of the + 최상급 + 복수명사
+예문: It's one of the oldest houses in town. (그 집은 마을에서 가장 오래된 집들 중 하나다.)
+
+UNIT 8 핵심 판단법
+- 한 가지가 점점 변하는가? 비교급을 반복한다.
+- 두 변화가 함께 움직이는가? the + 비교급을 두 번 쓴다.
+- 두 대상이 같은 정도인가? as … as 사이에 원급을 쓴다.
+- 집단 안에서 가장 높은 정도를 말하는가? 최상급과 비교 범위를 확인한다.

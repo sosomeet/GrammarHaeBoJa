@@ -1,0 +1,35 @@
+PASSIVE MODALS
+1. Passive Modals (조동사가 있는 수동태)
+능동 구조: 주어 + 조동사 + V + 목적어
+수동 구조: 주어 + 조동사 + be + p.p. (+ by + 행위자)
+용도: 행동을 받는 대상에 초점을 두거나, 행위자를 밝힐 필요가 없을 때 쓴다.
+능동: Staff must keep the gates closed.
+수동: The gates must be kept closed.
+해석: 출입문은 닫아 두어야 한다.
+예문: Injured birds can be treated at this center.
+해석: 다친 새는 이 센터에서 치료받을 수 있다.
+주의: 조동사 뒤의 be는 원형을 유지한다. The gates must are kept나 must kept로 쓰지 않는다.
+
+2. 조동사 수동태의 부정문과 의문문
+부정 구조: 주어 + 조동사 + not + be + p.p.
+예문: Wild animals should not be fed by visitors.
+해석: 방문객은 야생 동물에게 먹이를 주지 않는 것이 좋다.
+의문 구조: 조동사 + 주어 + be + p.p.?
+예문: Can the dog be adopted this week?
+해석: 그 개는 이번 주에 입양될 수 있나요?
+주의: 질문이나 부정문에 do를 추가하지 않는다. 행위자가 중요할 때는 by로 덧붙인다.
+
+3. Modals and Modal-like Expressions (조동사와 유사 표현)
+가능·허용: can / may. The animals can be observed from a safe distance. (안전한 거리에서 동물들을 관찰할 수 있다.)
+가능성: may / might / could. The enclosure might be moved next year. (동물 사육장이 내년에 다른 곳으로 옮겨질 수도 있다.)
+권고: should / ought to. The pond ought to be cleaned regularly. (연못을 정기적으로 청소하는 것이 좋다.)
+의무: must / have to. The dogs have to be vaccinated before adoption. (개들은 입양 전에 예방접종을 받아야 한다.)
+과거의 의무: The dogs had to be vaccinated before adoption. (개들은 입양 전에 예방접종을 받아야 했다.)
+금지: The animals must not be touched. (동물을 만지면 안 된다.)
+의무 없음: The animals don't have to be moved today. (동물들을 오늘 옮길 필요는 없다.)
+주의: have to는 주어와 시제에 따라 has to, had to로 바뀐다. 의문문과 부정문에서 Do … have to?와 don't have to를 쓸 수 있다.
+
+UNIT 6 핵심 판단법
+- 주어가 행동을 하는가, 받는가? 행동을 받으면 조동사 뒤에 be + p.p.를 쓴다.
+- 가능성, 권고, 의무, 금지 중 어떤 의미인지 먼저 정한다.
+- must not의 금지와 don't have to의 의무 없음을 구분한다.

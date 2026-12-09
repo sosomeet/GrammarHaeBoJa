@@ -1,0 +1,46 @@
+QUANTIFIERS & SUBJECT–VERB AGREEMENT
+1. Quantifiers (수량 표현)
+가산 복수명사: many / several / (a) few / fewer + shirts
+불가산명사: much / (a) little / less + fabric
+가산 복수명사·불가산명사: some / any / a lot of / enough + shirts 또는 fabric
+가산 단수명사: each / every + shirt
+예문: We have enough shirts, but we need more fabric.
+해석: 셔츠는 충분하지만 원단이 더 필요하다.
+주의: clothing은 불가산, clothes는 복수로 취급한다. 옷 한 벌은 an item of clothing 등으로 표현할 수 있다.
+
+2. A Few / Few, A Little / Little
+a few + 가산 복수명사: 몇 개는 있다. / few: 거의 없다.
+a little + 불가산명사: 조금은 있다. / little: 거의 없다.
+예문: A few stores were open. (문을 연 가게가 몇 곳 있었다.)
+예문: Few stores were open. (문을 연 가게가 거의 없었다.)
+예문: We have a little time before the show. (공연 전에 시간이 조금 있다.)
+예문: We have little time before the show. (공연 전까지 시간이 거의 없다.)
+주의: a의 유무에 따라 양이 있다는 점에 초점을 둘지, 부족하다는 점에 초점을 둘지가 달라진다.
+
+3. Of로 특정 집단이나 양 가리키기
+구조: most / some / many / several 등 + of + the·these·my 등 + 명사
+대명사: most of them / some of it / all of us
+비교: Most jackets have pockets. (대부분의 재킷에는 주머니가 있다.)
+      Most of these jackets have pockets. (이 재킷들 중 대부분에는 주머니가 있다.)
+주의: all (of) the clothes, both (of) my coats, half (of) the fabric처럼 한정사가 있는 명사 앞에서 of가 생략되는 표현도 있다. 대명사 앞에서는 all of them처럼 of를 쓴다.
+
+4. 뒤의 명사가 생략된 수량 표현
+조건: 앞 문장이나 상황에서 무엇의 양을 말하는지 알 수 있다.
+예문: I tried on six jackets, but only two fit.
+해석: 재킷 여섯 벌을 입어 봤지만 두 벌만 몸에 맞았다.
+예문: Do we have any fabric left? — A little.
+해석: 원단이 남았어? — 조금.
+주의: every는 명사 없이 단독으로 쓰지 않는다. 개별 항목 모두를 가리킬 때 every one 또는 every one of them을 쓸 수 있다.
+
+5. 수량 표현 + of의 주어·동사 수 일치
+복수: Most of the jackets are on sale. (재킷 대부분이 할인 중이다.)
+단수: Most of the clothing is on sale. (의류 대부분이 할인 중이다.)
+단수: Each of the jackets has a label. (각 재킷에 라벨이 있다.)
+복수: Both of the jackets have labels. (재킷 두 벌 모두에 라벨이 있다.)
+주의: most, some, all은 대개 of 뒤에 오는 대상에 따라 동사의 수가 달라진다. each of나 one of가 주어일 때는 뒤에 복수명사가 있어도 단수동사를 쓴다.
+
+UNIT 4 핵심 판단법
+- 명사가 가산 복수인지, 불가산인지, 가산 단수인지 확인한다.
+- a few / a little의 ‘조금은 있다’와 few / little의 ‘거의 없다’를 구분한다.
+- 특정 집단의 일부를 말하는가? most of these … 같은 구조를 확인한다.
+- 수량 표현이 주어라면 해당 표현의 수 일치 규칙을 확인한다.

@@ -1,0 +1,43 @@
+PERFECT MODALS FOR PAST SPECULATION
+1. Perfect Modals for Past Speculation (과거 추측의 완료형 조동사)
+능동 구조: 주어 + must / may / might / could + have + p.p.
+강한 추론: The reporter must have misunderstood the witness.
+해석: 기자가 목격자의 말을 잘못 이해한 게 틀림없다.
+가능성: The reporter may/might/could have misunderstood the witness.
+해석: 기자가 목격자의 말을 잘못 이해했을 수도 있다.
+강한 부정 추론: The reporter can't/couldn't have seen the original video. It wasn't released until later.
+해석: 기자가 원본 영상을 봤을 리 없다. 영상은 나중에야 공개됐다.
+주의: 주어가 3인칭 단수여도 조동사 뒤에는 have를 쓴다. might not have seen은 ‘보지 않았을지도 모른다’라는 가능성을 나타낸다.
+
+2. Passive Perfect Modals (완료형 조동사의 수동형)
+수동 구조: 주어 + 조동사 + have been + p.p.
+예문: The image must have been edited before publication.
+해석: 그 이미지는 공개 전에 편집된 게 틀림없다.
+예문: The story might have been invented to attract attention.
+해석: 그 이야기는 관심을 끌려고 지어낸 것일 수도 있다.
+능동·수동 비교:
+  Someone might have edited the image. (누군가가 이미지를 편집했을지도 모른다.)
+  The image might have been edited. (이미지가 편집되었을지도 모른다.)
+주의: have 뒤의 been이 수동형을 만든다. been을 빼면 주어가 행동을 하는 능동 구조가 된다. might be edited는 현재나 미래의 가능성을 나타낼 수 있고, might have been edited는 앞서 일어난 편집을 추측한다.
+
+3. 과거 추측과 후회 구분하기
+과거 추측: She must have checked the source. (그녀가 출처를 확인한 게 틀림없다.)
+과거 행동에 대한 평가: She should have checked the source. (그녀는 출처를 확인했어야 했다.)
+주의: could have + p.p.는 문맥에 따라 ‘~했을 수도 있다’ 또는 ‘~할 수 있었는데’라는 미실현 가능성을 뜻한다.
+예문: The file could have come from a backup. (그 파일은 백업본에서 가져온 것일 수도 있다.)
+예문: We could have checked the original, but we didn't. (원본을 확인할 수 있었지만 확인하지 않았다.)
+
+4. Short Responses (짧은 응답)
+능동 응답: 주어 + 조동사 + have
+예문: “Do you think the witness overlooked it?” — “She might have.”
+해석: “목격자가 그걸 놓쳤을까?” — “그랬을 수도 있어.”
+수동 응답: 주어 + 조동사 + have been
+예문: “Do you think the photo was edited?” — “It might have been.”
+해석: “사진이 편집됐을까?” — “그랬을 수도 있어.”
+주의: 앞 문맥에서 알 수 있는 동사구의 뒷부분을 생략한다. 위 수동 응답에서는 edited가 생략된다.
+
+UNIT 9 핵심 판단법
+- 이미 일어난 일을 추측하는가? 조동사 + have + p.p.를 떠올린다.
+- 주어가 그 행동을 받는가? have 뒤에 been을 넣는다.
+- 강한 추론, 가능성, 강한 부정 추론을 구분한다.
+- 짧은 응답은 능동형 have와 수동형 have been을 구분한다.

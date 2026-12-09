@@ -1,0 +1,41 @@
+PASSIVE GERUNDS & INFINITIVES
+1. Passive Gerunds (동명사의 수동형)
+능동형: V-ing
+수동형: being + p.p.
+예문: I dislike being pressured into buying things.
+해석: 나는 물건을 사도록 압박받는 것을 싫어한다.
+예문: She complained about being charged twice.
+해석: 그녀는 요금이 두 번 청구된 것에 대해 항의했다.
+주의: dislike, avoid 같은 동사 뒤나 about 같은 전치사 뒤에서 동명사가 필요하면 being + p.p.를 쓴다.
+
+2. Passive Infinitives (to부정사의 수동형)
+능동형: to + V
+수동형: to be + p.p.
+예문: Customers expect to be notified of price changes.
+해석: 고객들은 가격이 바뀌면 통보받기를 기대한다.
+예문: The damaged item needs to be replaced.
+해석: 손상된 물건은 교체해야 한다.
+비교: The company expects to contact customers. (회사가 고객에게 연락할 것으로 예상한다.)
+      Customers expect to be contacted. (고객은 연락을 받을 것으로 기대한다.)
+주의: to be + p.p.는 문장 전체의 시제를 직접 정하지 않는다. 예문의 시제는 expects, expect, needs 같은 앞 동사에서 드러난다.
+
+3. Passive Voice (수동태의 시제)
+기본 구조: 수동태의 주어 + 시제에 맞춘 be + p.p.
+현재: Orders are shipped every Friday. (주문 상품은 매주 금요일에 발송된다.)
+과거: The order was shipped yesterday. (그 주문 상품은 어제 발송됐다.)
+현재진행: The order is being packed. (그 주문 상품은 지금 포장 중이다.)
+현재완료: The order has been shipped. (그 주문 상품은 이미 발송됐다.)
+미래: The order will be delivered tomorrow. (그 주문 상품은 내일 배송될 것이다.)
+주의: is being packed는 문장 전체가 현재진행 수동태인 예다. I dislike being pressured의 being pressured는 dislike의 목적어로 쓰인 동명사구다.
+
+4. 수동태 확장과 행위자 표시
+두 개의 목적어: The store offered me a refund. (매장에서 내게 환불을 제안했다.)
+수동형 1: I was offered a refund. (나는 환불을 제안받았다.)
+수동형 2: A refund was offered to me. (환불이 내게 제안됐다.)
+행위자 표시: The ad was designed by a local artist. (그 광고는 지역 예술가가 디자인했다.)
+주의: 행위자를 모르거나 문맥상 뻔하면 by 구를 생략한다. arrive처럼 목적어를 취하지 않는 동사는 일반적인 수동태로 바꿀 수 없다.
+
+UNIT 7 핵심 판단법
+- 앞의 동사나 전치사가 동명사를 요구하는지, 앞 동사가 to부정사를 요구하는지 확인한다.
+- 그 행동을 받는 대상이 중심이면 being + p.p. 또는 to be + p.p.를 고른다.
+- 문장의 주동사를 수동태로 바꿀 때는 be에 시제와 수를 반영한다.

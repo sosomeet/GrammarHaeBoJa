@@ -1,0 +1,60 @@
+PAST REGRETS & FUTURE PERFECT FORMS
+1. Wish / If Only + Past Perfect (과거 사실에 대한 후회)
+구조: 주어 + wish + 주어 + had (not) + p.p. / If only + 주어 + had (not) + p.p.
+예문: I wish I had checked the return policy.
+해석: 반품 규정을 확인했더라면 좋았을 텐데.
+예문: If only I hadn't spent so much on that jacket!
+해석: 그 재킷에 그렇게 많은 돈을 쓰지 않았더라면!
+주의: if only는 강한 아쉬움을 나타낼 수 있다. 지금의 상황이 달라지길 바랄 때는 I wish I had more money처럼 과거형을 쓸 수 있다. 이때 had는 have의 과거형이다.
+
+2. Should Have / Ought to Have + p.p. (과거 행동에 대한 후회나 판단)
+구조: 주어 + should have / ought to have + p.p.
+예문: I should have compared prices before I paid.
+해석: 결제하기 전에 가격을 비교했어야 했다.
+예문: I shouldn't have bought it on impulse.
+해석: 충동적으로 사지 말았어야 했다.
+주의: 과거 행동을 평가하는 맥락에서 should have는 하지 못한 바람직한 행동을, shouldn't have는 실제로 한 행동에 대한 후회나 비판을 나타낸다. The refund should have arrived by now처럼 예상했던 일을 말할 때도 이 형태를 쓸 수 있다.
+
+3. Future Perfect (미래완료)
+구조: 주어 + will have + p.p.
+용도: 미래 기준 시점까지 이루어질 완료, 누적 결과 또는 그때까지 이어질 상태를 나타낸다.
+예문: By next June, I'll have paid off the loan.
+해석: 내년 6월까지는 대출금을 다 갚았을 것이다.
+주의: by는 마감 시점을, until은 행동이나 상태가 계속되는 때를 나타낸다. by the time 뒤의 시간절에는 By the time the course ends처럼 보통 현재형을 쓴다.
+
+4. Perfect Infinitives in Future Plans (미래 계획에서의 완료부정사)
+구조: hope / expect / plan + to have + p.p. + 미래 기준점
+용도: 미래의 특정 시점까지 계획한 일이 완료되기를 바랄 때 쓴다.
+예문: We hope to have saved enough by the end of the year.
+해석: 우리는 올해 말까지 충분한 돈을 모아 두기를 바란다.
+비교: We hope to save enough this year. (올해 충분한 돈을 모으고 싶다는 계획)
+      We hope to have saved enough by December. (12월이 될 때까지 목표액을 모아 두고 싶다는 계획)
+주의: to have + p.p.의 시간은 문맥으로 정해진다. 미래 계획에서는 미래 기준점까지의 완료를 강조한다.
+
+5. Inverted Past Unreal Conditional (3차 가정법 도치)
+기본 구조: If + 주어 + had + p.p., 주어 + would/could/might have + p.p.
+도치 구조: Had + 주어 + p.p., 주어 + would/could/might have + p.p.
+예문: If I had read the contract, I would have noticed the fee.
+도치: Had I read the contract, I would have noticed the fee.
+해석: 계약서를 읽었더라면 수수료를 알아차렸을 것이다.
+주의: 도치형에서는 if를 빼고 had를 주어 앞으로 보낸다. 부정형은 Had I not read …처럼 not을 주어 뒤에 둔다.
+
+6. Future Continuous (미래진행)
+구조: 주어 + will be + V-ing
+용도: 미래의 특정 시점에 진행 중일 행동을 나타낸다.
+예문: At this time tomorrow, I'll be meeting with a financial adviser.
+해석: 내일 이맘때 나는 재정 상담가와 만나고 있을 것이다.
+
+7. Future Perfect Continuous (미래완료진행)
+구조: 주어 + will have been + V-ing
+용도: 미래 기준점까지 이어질 행동의 기간과 과정을 강조한다.
+예문: By July, I'll have been saving for this trip for two years.
+해석: 7월이면 이 여행을 위해 돈을 모은 지 2년이 된다.
+비교: I'll have saved $2,000 by July. (7월까지 모은 금액)
+      I'll have been saving for two years by July. (7월까지 돈을 모은 기간)
+
+UNIT 3 핵심 판단법
+- 과거가 달랐기를 바라는가? wish / if only + 과거완료를 떠올린다.
+- 과거에 했어야 할 일을 말하는가? should have + p.p.를 고려한다.
+- 과거의 조건과 가상의 결과를 함께 말하는가? if + had p.p. 또는 Had + 주어 + p.p.를 쓴다.
+- 미래 기준점에서 진행 중인 행동인지, 완료된 결과인지, 그때까지 이어진 기간인지 구분한다.

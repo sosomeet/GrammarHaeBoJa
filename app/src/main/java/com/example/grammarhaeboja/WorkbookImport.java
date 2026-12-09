@@ -12,8 +12,9 @@ final class WorkbookImport {
     private WorkbookImport() {}
 
     static JSONArray append(JSONArray books, String name, JSONArray questions) throws JSONException {
+        long now = System.currentTimeMillis();
         return books.put(new JSONObject().put("name", name)
-                .put("folder", "").put("questions", questions));
+                .put("folder", "").put("createdAt", now).put("updatedAt", now).put("questions", questions));
     }
 
     static void replace(JSONObject book, JSONArray questions) throws JSONException {

@@ -1,0 +1,48 @@
+PRESENT PERFECT CONTINUOUS & WHAT-CLEFTS
+1. Present Perfect Continuous (현재완료진행)
+구조: 주어 + have/has been + V-ing
+용도: 과거부터 현재까지 이어진 활동이나 최근까지 진행되어 현재 흔적이 남은 활동을 나타낸다.
+예문: I've been practicing the piano since September.
+해석: 나는 9월부터 피아노를 연습해 오고 있다.
+예문: His hands are covered in paint because he's been painting.
+해석: 그는 그림을 그리고 와서 손에 물감이 잔뜩 묻어 있다.
+주의: for는 기간(for two months), since는 시작점(since September)을 나타낸다. know, own과 같은 상태동사는 보통 현재완료를 쓴다.
+
+2. 완료된 동작과 계속되는 동작
+결과·횟수: I've listened to three albums this week. (이번 주에 앨범 세 장을 들었다.)
+활동·과정: I've been listening to jazz all morning. (아침 내내 재즈를 듣고 있다.)
+계속되는 상태: I've known the drummer for years. (나는 그 드러머를 여러 해 동안 알고 지냈다.)
+끝난 과거 시점: I listened to the album yesterday. (어제 그 앨범을 들었다.)
+주의: 현재완료도 지속되는 상태를 나타낼 수 있다. 현재완료진행은 말하는 순간 활동이 이미 멈춘 경우에도 쓸 수 있다.
+
+3. What Cleft Sentences (What 강조구문)
+구조: What + 주어 + 동사 + be + 강조할 내용
+용도: What절이 ‘~하는 것’을 제시하고, be 뒤에서 그 내용을 구체적으로 밝힌다.
+기본문: I enjoyed the final song most.
+강조문: What I enjoyed most was the final song.
+해석: 내가 가장 즐긴 것은 마지막 곡이었다.
+행동 강조: What she does after work is (to) practice the violin.
+해석: 그녀가 퇴근 후에 하는 일은 바이올린을 연습하는 것이다.
+주의: What절 안의 동사 시제는 그 행동의 시점을 나타낸다. be의 시제는 문장 전체가 내리는 판단이 언제의 것인지에 따라 정한다. 위 예문의 enjoyed는 관람 경험의 시점을, was는 그때 가장 좋았던 곡을 나타낸다. 현재의 취향을 설명할 때는 What I liked about the performance is its simplicity처럼 과거형과 현재형을 함께 쓸 수 있다.
+
+4. Noun Clauses (명사절)
+구조: that + 주어 + 동사 / whether 또는 if + 주어 + 동사 / 의문사 + 평서문 어순
+용도: 문장 안에서 주어, 목적어, 보어 등의 역할을 한다.
+주어: What she painted surprised us. (그녀가 그린 것이 우리를 놀라게 했다.)
+목적어: I think (that) the tickets are sold out. (표가 매진된 것 같아.)
+간접의문문: Do you know when the show starts? (공연이 언제 시작하는지 아니?)
+주의: 의문사가 주어일 때는 I know who wrote the song처럼 who 뒤에 동사가 바로 온다. whether/if는 ‘~인지(아닌지)’를 뜻하며, 주어 자리에 오는 절에는 보통 whether를 쓴다.
+
+5. 형용사와 명사를 보충하는 명사절
+형용사 + that절: I'm glad that you liked the exhibition.
+해석: 네가 그 전시를 마음에 들어 해서 기뻐.
+명사 + that절: The fact that the show sold out surprised us.
+해석: 공연이 매진됐다는 사실이 우리를 놀라게 했다.
+비교: the fact that the show sold out (공연이 매진됐다는 사실) / the show that sold out (매진된 공연)
+주의: fact 뒤의 that절은 사실의 내용이며 절 안의 주어·동사가 갖춰져 있다. show 뒤의 관계절에서는 that이 sold out의 주어 역할을 한다.
+
+UNIT 2 핵심 판단법
+- 결과와 횟수를 말하는가, 이어진 활동의 과정과 기간을 말하는가?
+- 무엇을 강조하는가? What절 뒤의 be 다음에 초점을 놓는다.
+- 간접의문문 안의 주어와 동사 순서가 맞는지 확인한다.
+- that절이 형용사나 명사의 어떤 내용을 보충하는지 확인한다.

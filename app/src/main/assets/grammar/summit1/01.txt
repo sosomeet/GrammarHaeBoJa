@@ -1,0 +1,63 @@
+GERUNDS & INFINITIVES
+1. Gerunds and Infinitives (동명사와 to부정사)
+구조: 동명사 = V-ing / to부정사 = to + V
+용도: 둘 다 행동을 나타내며 문장에서 주어 또는 일부 동사의 목적어가 될 수 있다.
+예문: Keeping a journal helps me understand my reactions.
+해석: 일기를 쓰면 내 반응을 이해하는 데 도움이 된다.
+예문: She decided to change her routine.
+해석: 그녀는 일상 습관을 바꾸기로 했다.
+주의: 문장 주어로 동명사구를 쓰면 보통 단수로 취급한다.
+
+2. 동사 뒤의 동명사와 to부정사
+동명사: enjoy, avoid, consider, suggest, finish, keep + V-ing
+to부정사: decide, hope, plan, refuse, agree, manage + to + V
+예문: He avoids discussing personal problems at work.
+해석: 그는 직장에서 개인적인 문제를 이야기하는 것을 피한다.
+예문: We agreed to discuss the problem after lunch.
+해석: 우리는 점심을 먹고 그 문제를 논의하기로 했다.
+주의: suggest 뒤에 행동을 바로 붙일 때는 suggest trying처럼 동명사를 쓴다. 전치사 뒤의 동사도 look forward to meeting처럼 동명사형을 쓴다. 이때 to는 전치사다.
+
+3. 두 형태에 따라 의미가 달라지는 동사
+remember doing: 과거에 한 일을 기억하다.
+remember to do: 할 일을 기억해서 하다.
+stop doing: 하던 행동을 멈추다.
+stop to do: 다른 행동을 하려고 하던 일을 멈추다.
+try doing: 방법을 시험 삼아 써 보다.
+try to do: 어떤 일을 해내려고 노력하다.
+예문: I stopped checking my phone during meetings.
+해석: 회의 중에 휴대폰을 확인하는 습관을 그만뒀다.
+예문: I stopped to check my phone.
+해석: 휴대폰을 확인하려고 하던 일을 멈췄다.
+주의: begin, start처럼 두 형태가 모두 가능하고 의미 차이가 작은 동사도 있다.
+
+4. Verb + Object + Infinitive (동사 + 목적어 + to부정사)
+구조: 주어 + 동사 + 명사/목적격 대명사 + to + V
+대표 동사: encourage, persuade, remind, tell, allow, invite
+예문: My teacher encouraged me to speak up in class.
+해석: 선생님은 내가 수업 시간에 적극적으로 말하도록 격려하셨다.
+예문: I reminded her not to share the password.
+해석: 나는 그녀에게 비밀번호를 공유하면 안 된다고 상기시켰다.
+주의: 위 예문에서 speak up을 하는 사람은 me에 해당하는 I다. hope to leave와 want her to leave처럼 동사마다 가능한 구조가 다르다.
+
+5. to부정사 복습과 자주 틀리는 형태
+목적: He took a walk to clear his head. (그는 머리를 식히려고 산책했다.)
+형용사 뒤: She was reluctant to speak. (그녀는 말하기를 꺼렸다.)
+명사 뒤: We need a place to talk. (우리는 이야기할 장소가 필요하다.)
+부정형: She decided not to go. (그녀는 가지 않기로 했다.)
+주의: 능동태의 let과 사역 의미의 make는 목적어 뒤에 원형을 쓴다.
+예문: They let us leave early. / The delay made us miss the train.
+해석: 그들은 우리가 일찍 가도록 허락했다. / 그 지연 때문에 우리는 기차를 놓쳤다.
+
+6. Parallelism (병렬 구조)
+구조: 같은 역할을 하는 항목은 가능한 한 같은 문법 형태로 맞춘다.
+동명사 나열: She enjoys painting, hiking, and reading.
+해석: 그녀는 그림 그리기, 하이킹, 독서를 즐긴다.
+부정사 나열: We plan to review the results and (to) revise the proposal.
+해석: 우리는 결과를 검토하고 제안서를 수정할 계획이다.
+주의: 부정사를 나열할 때 각 동사 앞에 to를 반복하거나 첫 동사 앞의 to를 공유할 수 있다.
+
+UNIT 1 핵심 판단법
+- 앞에 전치사가 있는가? 뒤에 행동을 붙일 때 V-ing를 확인한다.
+- 앞 동사는 V-ing, to + V, 목적어 + to + V 중 어떤 구조를 받는가?
+- 두 형태가 모두 가능하면 의미가 달라지는지 확인한다.
+- 같은 역할로 나열된 항목의 형태가 맞는지 확인한다.
