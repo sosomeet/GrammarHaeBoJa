@@ -37,7 +37,6 @@
     <string name="delete_books">Delete the selected workbooks?</string>
     <string name="quiz_start">Start quiz</string>
     <string name="quiz_title">Multiple-choice quiz</string>
-    <string name="quiz_range">Quiz range</string>
     <string name="quiz_limit">Maximum questions</string>
     <string name="quiz_next">Next question</string>
     <string name="quiz_results">View results</string>
@@ -77,7 +76,6 @@
     <string name="prompt_required">Enter a question.</string>
     <string name="choice_required">Enter an option.</string>
     <string name="answer_required">Enter a number from 1 to 4.</string>
-    <string name="day_required">Enter a Day.</string>
     <string name="delete_question">Delete this question?</string>
     <string name="loading_books">Importing workbook…</string>
     <string name="grammar_unavailable">Unable to open the grammar material.</string>
@@ -85,7 +83,6 @@
     <string name="excel_read_failed">Unable to read the file. Save it as .xlsx and try again.</string>
     <string name="excel_import_failed">Unable to import workbook</string>
     <string name="excel_book">Excel workbook</string>
-    <string name="day_question_count">%1$s · %2$d questions</string>
     <string name="available_questions">%1$d eligible questions</string>
     <string name="search_questions">Search questions</string>
     <string name="filter_wrong">Filter by incorrect attempts</string>
@@ -106,8 +103,6 @@
     <string name="import_preview">Choose a file and preview the questions.</string>
     <string name="choose_file">Choose file</string>
     <string name="no_file">Choose a file first.</string>
-    <string name="use_day">Use Day</string>
-    <string name="split_by_day">Create a workbook per Day</string>
     <string name="delete_units">Delete the selected units from the grammar guide?</string>
     <string name="no_units">No units to display.</string>
     <string name="display_settings">Settings</string>
@@ -118,10 +113,10 @@
     <string name="modified_date">Modified: %1$s</string>
     <string name="sort_modified_new">Recently modified</string>
     <string name="sort_modified_old">Oldest modified</string>
-    <string name="select_one_day">Select at least one Day.</string>
-    <string name="excluded_day">Outside the selected range</string>
-    <string name="import_summary">Total: %1$d · To import: %2$d</string>
     <string name="add_workbook">New workbook</string>
     <string name="workbook_name">Workbook name</string>
     <string name="save_workbook">Save workbook</string>
+    <string name="quiz_order">Question order</string>
+    <string name="quiz_order_in_order">In order</string>
+    <string name="quiz_order_random">Shuffle all</string>
 </resources>

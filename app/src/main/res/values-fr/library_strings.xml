@@ -37,7 +37,6 @@
     <string name="delete_books">Supprimer les cahiers sélectionnés ?</string>
     <string name="quiz_start">Commencer le test</string>
     <string name="quiz_title">Test à choix multiple</string>
-    <string name="quiz_range">Périmètre du test</string>
     <string name="quiz_limit">Nombre maximal de questions</string>
     <string name="quiz_next">Question suivante</string>
     <string name="quiz_results">Voir les résultats</string>
@@ -77,7 +76,6 @@
     <string name="prompt_required">Saisissez une question.</string>
     <string name="choice_required">Saisissez une option.</string>
     <string name="answer_required">Saisissez un nombre de 1 à 4.</string>
-    <string name="day_required">Saisissez un Day.</string>
     <string name="delete_question">Supprimer cette question ?</string>
     <string name="loading_books">Importation du cahier…</string>
     <string name="grammar_unavailable">Impossible d’ouvrir le contenu de grammaire.</string>
@@ -85,7 +83,6 @@
     <string name="excel_read_failed">Impossible de lire le fichier. Enregistrez-le en .xlsx et réessayez.</string>
     <string name="excel_import_failed">Impossible d’importer le cahier</string>
     <string name="excel_book">Cahier Excel</string>
-    <string name="day_question_count">%1$s · %2$d questions</string>
     <string name="available_questions">%1$d questions disponibles</string>
     <string name="search_questions">Rechercher des questions</string>
     <string name="filter_wrong">Filtrer par erreurs</string>
@@ -106,8 +103,6 @@
     <string name="import_preview">Choisissez un fichier et vérifiez les questions.</string>
     <string name="choose_file">Choisir un fichier</string>
     <string name="no_file">Choisissez d’abord un fichier.</string>
-    <string name="use_day">Utiliser Day</string>
-    <string name="split_by_day">Créer un cahier par Day</string>
     <string name="delete_units">Supprimer les unités sélectionnées du guide de grammaire ?</string>
     <string name="no_units">Aucune unité à afficher.</string>
     <string name="display_settings">Paramètres</string>
@@ -118,10 +113,10 @@
     <string name="modified_date">Modifié le : %1$s</string>
     <string name="sort_modified_new">Modification récente</string>
     <string name="sort_modified_old">Modification ancienne</string>
-    <string name="select_one_day">Sélectionnez au moins un Day.</string>
-    <string name="excluded_day">Hors de la plage sélectionnée</string>
-    <string name="import_summary">Total : %1$d · À importer : %2$d</string>
     <string name="add_workbook">Nouveau cahier</string>
     <string name="workbook_name">Nom du cahier</string>
     <string name="save_workbook">Enregistrer le cahier</string>
+    <string name="quiz_order">Ordre des questions</string>
+    <string name="quiz_order_in_order">Dans l’ordre</string>
+    <string name="quiz_order_random">Tout mélanger</string>
 </resources>

@@ -37,7 +37,6 @@
     <string name="delete_books">Xóa các sổ bài tập đã chọn?</string>
     <string name="quiz_start">Bắt đầu bài kiểm tra</string>
     <string name="quiz_title">Bài kiểm tra trắc nghiệm</string>
-    <string name="quiz_range">Phạm vi kiểm tra</string>
     <string name="quiz_limit">Số câu hỏi tối đa</string>
     <string name="quiz_next">Câu tiếp theo</string>
     <string name="quiz_results">Xem kết quả</string>
@@ -77,7 +76,6 @@
     <string name="prompt_required">Nhập câu hỏi.</string>
     <string name="choice_required">Nhập lựa chọn.</string>
     <string name="answer_required">Nhập số từ 1 đến 4.</string>
-    <string name="day_required">Nhập Day.</string>
     <string name="delete_question">Xóa câu hỏi này?</string>
     <string name="loading_books">Đang nhập sổ bài tập…</string>
     <string name="grammar_unavailable">Không thể mở tài liệu ngữ pháp.</string>
@@ -85,7 +83,6 @@
     <string name="excel_read_failed">Không thể đọc tệp. Hãy lưu dưới dạng .xlsx và thử lại.</string>
     <string name="excel_import_failed">Không thể nhập sổ bài tập</string>
     <string name="excel_book">Sổ bài tập Excel</string>
-    <string name="day_question_count">%1$s · %2$d câu hỏi</string>
     <string name="available_questions">Có %1$d câu hỏi phù hợp</string>
     <string name="search_questions">Tìm câu hỏi</string>
     <string name="filter_wrong">Lọc theo số lần sai</string>
@@ -106,8 +103,6 @@
     <string name="import_preview">Chọn một tệp và xem trước câu hỏi.</string>
     <string name="choose_file">Chọn tệp</string>
     <string name="no_file">Hãy chọn tệp trước.</string>
-    <string name="use_day">Dùng Day</string>
-    <string name="split_by_day">Tạo sổ bài tập theo Day</string>
     <string name="delete_units">Xóa các Unit đã chọn khỏi sổ ngữ pháp?</string>
     <string name="no_units">Không có Unit để hiển thị.</string>
     <string name="display_settings">Cài đặt</string>
@@ -118,10 +113,10 @@
     <string name="modified_date">Đã sửa: %1$s</string>
     <string name="sort_modified_new">Mới sửa gần đây</string>
     <string name="sort_modified_old">Sửa lâu nhất</string>
-    <string name="select_one_day">Chọn ít nhất một Day.</string>
-    <string name="excluded_day">Ngoài phạm vi đã chọn</string>
-    <string name="import_summary">Tổng: %1$d · Sẽ nhập: %2$d</string>
     <string name="add_workbook">Sổ bài tập mới</string>
     <string name="workbook_name">Tên sổ bài tập</string>
     <string name="save_workbook">Lưu sổ bài tập</string>
+    <string name="quiz_order">Thứ tự câu hỏi</string>
+    <string name="quiz_order_in_order">Theo thứ tự</string>
+    <string name="quiz_order_random">Xáo trộn tất cả</string>
 </resources>

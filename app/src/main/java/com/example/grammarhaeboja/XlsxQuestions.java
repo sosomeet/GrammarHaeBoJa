@@ -20,7 +20,7 @@ import java.util.zip.ZipInputStream;
 final class XlsxQuestions {
     private static final String[] HEADERS = {
         "문제", "선지1", "해설1", "선지2", "해설2", "선지3", "해설3",
-        "선지4", "해설4", "정답", "Day"
+        "선지4", "해설4", "정답"
     };
     private static final String CATEGORY = "Category";
     static final String FORMAT = android.text.TextUtils.join(" | ", HEADERS) + " | " + CATEGORY;
@@ -43,8 +43,8 @@ final class XlsxQuestions {
         boolean header = false;
         int row = 0;
         int column = -1;
-        boolean withCategory = false;
-        String[] cells = new String[HEADERS.length + 1];
+        int categoryColumn = -1;
+        String[] cells = new String[HEADERS.length + 2];
         for (int event = xml.next(); event != XmlPullParser.END_DOCUMENT; event = xml.next()) {
             if (event == XmlPullParser.START_TAG && "row".equals(xml.getName())) {
                 row = number(xml.getAttributeValue(null, "r"), row + 1);
@@ -64,17 +64,16 @@ final class XlsxQuestions {
             } else if (event == XmlPullParser.END_TAG && "row".equals(xml.getName())) {
                 if (empty(cells)) continue;
                 if (!header) {
-                    withCategory = CATEGORY.equalsIgnoreCase(cells[HEADERS.length]);
-                    if ((!withCategory && !cells[HEADERS.length].isEmpty())
-                            || !Arrays.equals(Arrays.copyOf(cells, HEADERS.length), HEADERS)) {
+                    if (!Arrays.equals(Arrays.copyOf(cells, HEADERS.length), HEADERS)) {
                         throw invalid(row, "열 순서는 " + FORMAT + "입니다.");
                     }
+                    categoryColumn = categoryColumn(cells, row);
                     header = true;
                     continue;
                 }
                 JSONObject question = question(cells, row);
-                if (withCategory && !cells[HEADERS.length].isEmpty()) {
-                    question.put("category", cells[HEADERS.length]);
+                if (categoryColumn >= 0 && !cells[categoryColumn].isEmpty()) {
+                    question.put("category", cells[categoryColumn]);
                 }
                 questions.put(question);
             }
@@ -88,8 +87,22 @@ final class XlsxQuestions {
         return true;
     }
 
+    private static int categoryColumn(String[] cells, int row) {
+        int firstExtra = HEADERS.length;
+        String first = cells[firstExtra];
+        String second = cells[firstExtra + 1];
+        if (CATEGORY.equalsIgnoreCase(first) && second.isEmpty()) return firstExtra;
+        // Older files may contain a grouping column before the optional Category.
+        if (first.isEmpty() || "Day".equalsIgnoreCase(first)
+                || "Unit".equalsIgnoreCase(first) || "단원".equals(first)) {
+            if (CATEGORY.equalsIgnoreCase(second)) return firstExtra + 1;
+            if (second.isEmpty()) return -1;
+        }
+        throw invalid(row, "열 순서는 " + FORMAT + "입니다.");
+    }
+
     private static JSONObject question(String[] cells, int row) throws Exception {
-        if (cells[0].isEmpty() || cells[10].isEmpty()) throw invalid(row, "문제와 Day를 입력하세요.");
+        if (cells[0].isEmpty()) throw invalid(row, "문제를 입력하세요.");
         if (!cells[9].matches("[1-4]")) throw invalid(row, "정답은 선지 번호 1~4로 입력하세요.");
         JSONArray choices = new JSONArray();
         JSONArray explanations = new JSONArray();
@@ -99,8 +112,7 @@ final class XlsxQuestions {
             explanations.put(cells[i + 1]);
         }
         return new JSONObject().put("prompt", cells[0]).put("choices", choices)
-                .put("explanations", explanations).put("answer", Integer.parseInt(cells[9]) - 1)
-                .put("day", cells[10].replaceFirst("(?i)^day\\s*(?=[0-9]+$)", ""));
+                .put("explanations", explanations).put("answer", Integer.parseInt(cells[9]) - 1);
     }
 
     private static IllegalArgumentException invalid(int row, String message) {
@@ -181,7 +193,7 @@ final class XlsxQuestions {
             char letter = reference.charAt(i);
             if (letter < 'A' || letter > 'Z') break;
             result = result * 26 + letter - 'A' + 1;
-            if (result > HEADERS.length + 1) return HEADERS.length + 1;
+            if (result > HEADERS.length + 2) return HEADERS.length + 2;
         }
         return result == 0 ? fallback : result - 1;
     }

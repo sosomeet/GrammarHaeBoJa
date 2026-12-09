@@ -42,7 +42,7 @@ final class WorkbookImport {
     }
 
     private static String questionKey(JSONObject question) {
-        return new JSONArray().put(question.optString("prompt")).put(question.optString("day"))
+        return new JSONArray().put(question.optString("prompt"))
                 .put(question.optJSONArray("choices")).put(question.optInt("answer")).toString();
     }
 }

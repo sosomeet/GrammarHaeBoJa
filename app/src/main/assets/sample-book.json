@@ -2,42 +2,36 @@
   "name": "임시 문제집 · 영문법 맛보기",
   "questions": [
     {
-      "day": "1",
       "prompt": "빈칸에 들어갈 표현을 고르세요.\nWe ___ that movie last Friday.",
       "choices": ["see", "have seen", "saw", "had seen"],
       "explanations": ["현재형입니다.", "last Friday는 이미 끝난 과거 시점입니다.", "끝난 과거 시점을 나타내는 last Friday와 함께 단순과거 saw를 씁니다.", "비교할 다른 과거 시점이 제시되지 않았습니다."],
       "answer": 2
     },
     {
-      "day": "1",
       "prompt": "리나는 지금도 이곳에 삽니다. 빈칸을 채우세요.\nLina ___ here since 2021.",
       "choices": ["has lived", "lived", "had lived", "will live"],
       "explanations": ["since 2021부터 현재까지 이어지는 상태이므로 현재완료 has lived를 사용합니다.", "", "", ""],
       "answer": 0
     },
     {
-      "day": "1",
       "prompt": "마야가 내게 행선지를 물었습니다. 올바른 문장을 고르세요.",
       "choices": ["Maya asked me where was I going.", "Maya asked me where did I go.", "Maya asked me where I am go.", "Maya asked me where I was going."],
       "explanations": ["간접의문문에는 주어 I가 동사 was 앞에 옵니다.", "간접의문문에서 의문문의 did 어순을 그대로 쓰지 않습니다.", "am 뒤에 동사 원형 go를 쓸 수 없습니다.", "의문사 where 뒤에는 평서문 어순 I was going을 씁니다."],
       "answer": 3
     },
     {
-      "day": "2",
       "prompt": "실제로는 어제 일찍 출발하지 못했습니다. 빈칸을 채우세요.\nIf we ___ earlier, we would have caught the train.",
       "choices": ["leave", "had left", "have left", "would leave"],
       "explanations": ["", "과거 사실과 반대되는 가정은 if절에 had + 과거분사를 씁니다.", "", ""],
       "answer": 1
     },
     {
-      "day": "2",
       "prompt": "능동문을 미래 수동태로 바꾸세요.\nThe team will announce the results tomorrow.",
       "choices": ["The results will announce tomorrow.", "The results are announcing tomorrow.", "The results will be announced tomorrow.", "The results were announced tomorrow."],
       "explanations": ["", "", "미래 수동태는 will be + 과거분사로 표현합니다.", ""],
       "answer": 2
     },
     {
-      "day": "2",
       "prompt": "대명사의 위치가 올바른 문장을 고르세요.",
       "choices": ["Please turn it off.", "Please turn off it.", "Please it turn off.", "Please off turn it."],
       "explanations": ["turn off는 분리 가능한 구동사입니다. 대명사 it은 turn과 off 사이에 둡니다.", "", "", ""],

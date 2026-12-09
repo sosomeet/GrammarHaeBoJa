@@ -37,7 +37,6 @@
     <string name="delete_books">¿Eliminar los cuadernos seleccionados?</string>
     <string name="quiz_start">Iniciar prueba</string>
     <string name="quiz_title">Prueba de opción múltiple</string>
-    <string name="quiz_range">Alcance de la prueba</string>
     <string name="quiz_limit">Máximo de preguntas</string>
     <string name="quiz_next">Siguiente pregunta</string>
     <string name="quiz_results">Ver resultados</string>
@@ -77,7 +76,6 @@
     <string name="prompt_required">Introduce una pregunta.</string>
     <string name="choice_required">Introduce una opción.</string>
     <string name="answer_required">Introduce un número del 1 al 4.</string>
-    <string name="day_required">Introduce un Day.</string>
     <string name="delete_question">¿Eliminar esta pregunta?</string>
     <string name="loading_books">Importando el cuaderno…</string>
     <string name="grammar_unavailable">No se pudo abrir el material de gramática.</string>
@@ -85,7 +83,6 @@
     <string name="excel_read_failed">No se pudo leer el archivo. Guárdalo en .xlsx e inténtalo de nuevo.</string>
     <string name="excel_import_failed">No se pudo importar el cuaderno</string>
     <string name="excel_book">Cuaderno de Excel</string>
-    <string name="day_question_count">%1$s · %2$d preguntas</string>
     <string name="available_questions">%1$d preguntas disponibles</string>
     <string name="search_questions">Buscar preguntas</string>
     <string name="filter_wrong">Filtrar por errores</string>
@@ -106,8 +103,6 @@
     <string name="import_preview">Elige un archivo y revisa las preguntas.</string>
     <string name="choose_file">Elegir archivo</string>
     <string name="no_file">Elige primero un archivo.</string>
-    <string name="use_day">Usar Day</string>
-    <string name="split_by_day">Crear un cuaderno por Day</string>
     <string name="delete_units">¿Eliminar las unidades seleccionadas de la guía de gramática?</string>
     <string name="no_units">No hay unidades para mostrar.</string>
     <string name="display_settings">Ajustes</string>
@@ -118,10 +113,10 @@
     <string name="modified_date">Modificado: %1$s</string>
     <string name="sort_modified_new">Modificación reciente</string>
     <string name="sort_modified_old">Modificación antigua</string>
-    <string name="select_one_day">Selecciona al menos un Day.</string>
-    <string name="excluded_day">Fuera del rango seleccionado</string>
-    <string name="import_summary">Total: %1$d · Para importar: %2$d</string>
     <string name="add_workbook">Nuevo cuaderno</string>
     <string name="workbook_name">Nombre del cuaderno</string>
     <string name="save_workbook">Guardar cuaderno</string>
+    <string name="quiz_order">Orden de las preguntas</string>
+    <string name="quiz_order_in_order">En orden</string>
+    <string name="quiz_order_random">Aleatorio total</string>
 </resources>

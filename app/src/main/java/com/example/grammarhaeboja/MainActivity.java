@@ -24,6 +24,8 @@ import android.text.TextWatcher;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.inputmethod.InputMethodManager;
+import android.widget.ArrayAdapter;
 import android.widget.BaseAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -35,7 +37,7 @@ import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.ProgressBar;
 import android.widget.SeekBar;
-import android.widget.Switch;
+import android.widget.Spinner;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
@@ -51,10 +53,8 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.LinkedHashSet;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 import java.util.Set;
 
 public final class MainActivity extends Activity {
@@ -104,9 +104,6 @@ public final class MainActivity extends Activity {
     private String importName = "";
     private String importFileName = "";
     private JSONArray importPreview;
-    private boolean importUseDay = true;
-    private boolean importSplitDays;
-    private final Set<String> importDays = new LinkedHashSet<>();
     private String activeGrammarFolder;
     private JSONObject unitFolders;
     private JSONObject unitFlags;
@@ -197,7 +194,7 @@ public final class MainActivity extends Activity {
             }
             if (bookIndex >= 0) {
                 if ("settings".equals(bookScreen)) showBookSettings(bookIndex);
-                else if ("quizSetup".equals(bookScreen)) showDays(bookIndex);
+                else if ("quizSetup".equals(bookScreen)) showQuizSetup(bookIndex);
                 else showBookDetail(bookIndex);
                 return;
             }
@@ -552,16 +549,16 @@ public final class MainActivity extends Activity {
         folder.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         folder.setGravity(Gravity.CENTER_VERTICAL);
         header.addView(folder, new LinearLayout.LayoutParams(0, dp(48), 1));
-        iconButton(header, android.R.drawable.ic_menu_search, getString(R.string.search_books), () -> {
-            searchOpen = !searchOpen;
-            if (!searchOpen) query = "";
-            showLibrary();
-        });
         EditText search = new EditText(this);
         search.setHint(R.string.search_books);
         search.setText(query);
         search.setSingleLine(true);
-        if (searchOpen || !query.isEmpty()) add(shell, search, 2);
+        search.setVisibility(searchOpen || !query.isEmpty() ? View.VISIBLE : View.GONE);
+        ImageButton searchButton = iconButton(header, android.R.drawable.ic_menu_search,
+                getString(R.string.search_books), () -> toggleBookSearch(search));
+        searchButton.setImageTintList(ColorStateList.valueOf(TEXT));
+        searchButton.setPadding(dp(12), dp(12), dp(12), dp(12));
+        add(shell, search, 2);
         workbookSelectionBar = new SelectionBar(shell, false);
         ScrollView scrollList = new ScrollView(this);
         shell.addView(scrollList, new LinearLayout.LayoutParams(-1, 0, 1));
@@ -590,6 +587,21 @@ public final class MainActivity extends Activity {
         FrameLayout.LayoutParams fab = new FrameLayout.LayoutParams(dp(62), dp(62), Gravity.BOTTOM | Gravity.END);
         fab.setMargins(dp(12), dp(12), dp(12), dp(12));
         workbookSlide.addView(importButton, fab);
+    }
+
+    private void toggleBookSearch(EditText search) {
+        InputMethodManager keyboard = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+        searchOpen = search.getVisibility() != View.VISIBLE;
+        if (searchOpen) {
+            search.setVisibility(View.VISIBLE);
+            search.requestFocus();
+            if (keyboard != null) search.post(() -> keyboard.showSoftInput(search, InputMethodManager.SHOW_IMPLICIT));
+        } else {
+            search.setText("");
+            search.clearFocus();
+            if (keyboard != null) keyboard.hideSoftInputFromWindow(search.getWindowToken(), 0);
+            search.setVisibility(View.GONE);
+        }
     }
 
     private LinearLayout page(ViewGroup parent) {
@@ -669,7 +681,6 @@ public final class MainActivity extends Activity {
             View entry = getLayoutInflater().inflate(R.layout.row_book, workbookList, false);
             TextView title = entry.findViewById(R.id.bookName);
             title.setText(book.optString("name"));
-            title.setTextSize(mainFontSize(20));
             ((TextView) entry.findViewById(R.id.bookStats)).setText(stats);
             showSelectionFlags(entry, book, selection.contains(position));
             TextView date = entry.findViewById(R.id.bookDate);
@@ -1250,9 +1261,6 @@ public final class MainActivity extends Activity {
         importName = target < 0 ? "" : bookAt(target).optString("name");
         importFileName = "";
         importPreview = null;
-        importUseDay = true;
-        importSplitDays = false;
-        importDays.clear();
         showImportScreen(target);
     }
 
@@ -1277,18 +1285,6 @@ public final class MainActivity extends Activity {
         TextView file = findViewById(R.id.selectedFileText);
         file.setText(importing ? getString(R.string.loading_books)
                 : importFileName.isEmpty() ? getString(R.string.no_file) : importFileName);
-        Switch useDay = findViewById(R.id.useDayColumnSwitch);
-        useDay.setChecked(importUseDay);
-        useDay.setEnabled(!importing);
-        useDay.setOnCheckedChangeListener((button, checked) -> {
-            importUseDay = checked;
-            updateImportPreview();
-        });
-        View filter = findViewById(R.id.dayFilterButton);
-        filter.setOnClickListener(view -> chooseImportDays());
-        CheckBox split = findViewById(R.id.splitByDayCheckBox);
-        split.setChecked(importSplitDays);
-        split.setOnCheckedChangeListener((view, checked) -> importSplitDays = checked);
         findViewById(R.id.saveImportButton).setOnClickListener(view -> {
             String title = importName.trim();
             if (title.isEmpty()) {
@@ -1296,117 +1292,35 @@ public final class MainActivity extends Activity {
                 name.requestFocus();
                 return;
             }
-            try {
-                JSONArray questions = filteredImport();
-                completeImport(title, questions, target, canSplitImport() && importSplitDays);
-            } catch (JSONException invalid) {
-                importError(invalid);
-            }
+            completeImport(title, importPreview, target);
         });
         updateImportPreview();
     }
 
-    private void chooseImportDays() {
-        if (importPreview == null) return;
-        String[] keys = availableImportDays().toArray(new String[0]);
-        String[] labels = new String[keys.length];
-        boolean[] checked = new boolean[keys.length];
-        for (int i = 0; i < keys.length; i++) {
-            labels[i] = dayName(keys[i]);
-            checked[i] = importDays.contains(keys[i]);
-        }
-        AlertDialog dialog = new AlertDialog.Builder(this).setTitle(R.string.quiz_range)
-                .setMultiChoiceItems(labels, checked, (view, index, enabled) -> checked[index] = enabled)
-                .setNegativeButton(R.string.cancel_item, null)
-                .setNeutralButton(R.string.select_all, (view, item) -> {
-                    importDays.clear();
-                    Collections.addAll(importDays, keys);
-                    updateImportPreview();
-                }).setPositiveButton(android.R.string.ok, null).create();
-        dialog.setOnShowListener(view -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(button -> {
-            Set<String> selected = new LinkedHashSet<>();
-            for (int i = 0; i < keys.length; i++) if (checked[i]) selected.add(keys[i]);
-            if (selected.isEmpty()) {
-                android.widget.Toast.makeText(this, R.string.select_one_day, android.widget.Toast.LENGTH_SHORT).show();
-                return;
-            }
-            importDays.clear();
-            importDays.addAll(selected);
-            updateImportPreview();
-            dialog.dismiss();
-        }));
-        dialog.show();
-    }
-
-    private Set<String> availableImportDays() {
-        Set<String> days = new LinkedHashSet<>();
-        if (importPreview != null) {
-            for (int i = 0; i < importPreview.length(); i++) days.add(importPreview.optJSONObject(i).optString("day"));
-        }
-        return days;
-    }
-
-    private boolean canSplitImport() {
-        return updateBook < 0 && importUseDay && availableImportDays().size() > 1;
-    }
-
-    private JSONArray filteredImport() throws JSONException {
-        JSONArray result = new JSONArray();
-        if (importPreview == null) return result;
-        for (int i = 0; i < importPreview.length(); i++) {
-            JSONObject question = importPreview.getJSONObject(i);
-            if (importUseDay && !importDays.contains(question.optString("day"))) continue;
-            if (!importUseDay) question = new JSONObject(question.toString()).put("day", "1");
-            result.put(question);
-        }
-        return result;
-    }
-
     private void updateImportPreview() {
         boolean ready = importPreview != null && !importing;
-        View filter = findViewById(R.id.dayFilterButton);
-        filter.setVisibility(importUseDay ? View.VISIBLE : View.GONE);
-        filter.setEnabled(ready && importUseDay);
-        findViewById(R.id.splitByDayCheckBox).setVisibility(ready && canSplitImport() ? View.VISIBLE : View.GONE);
-        TextView dayText = findViewById(R.id.daySelectionText);
-        dayText.setVisibility(importUseDay ? View.VISIBLE : View.GONE);
-        if (ready) {
-            List<String> labels = new ArrayList<>();
-            for (String day : importDays) labels.add(dayName(day));
-            dayText.setText(android.text.TextUtils.join(" · ", labels));
-        } else dayText.setText(R.string.no_file);
         LinearLayout preview = findViewById(R.id.previewContainer);
         preview.removeAllViews();
-        int count = 0;
         if (ready) {
             for (int i = 0; i < importPreview.length(); i++) {
                 JSONObject item = importPreview.optJSONObject(i);
-                boolean included = !importUseDay || importDays.contains(item.optString("day"));
-                if (included) count++;
                 View entry = getLayoutInflater().inflate(R.layout.row_preview, preview, false);
                 ((TextView) entry.findViewById(R.id.previewRowNumber)).setText(String.valueOf(i + 1));
                 TextView prompt = entry.findViewById(R.id.previewTerm);
                 prompt.setText(item.optString("prompt"));
-                prompt.setTextSize(mainFontSize(17));
                 int answer = item.optInt("answer");
                 TextView option = entry.findViewById(R.id.previewMeaning);
                 option.setText(item.optJSONArray("choices").optString(answer));
-                option.setTextSize(mainFontSize(15));
                 TextView explanation = entry.findViewById(R.id.previewExample);
                 String answerExplanation = item.optJSONArray("explanations").optString(answer);
                 explanation.setText(answerExplanation);
-                explanation.setTextSize(explanationFontSize(14));
                 explanation.setVisibility(answerExplanation.isEmpty() ? View.GONE : View.VISIBLE);
-                ((TextView) entry.findViewById(R.id.previewDay)).setText(dayName(item.optString("day")));
-                TextView status = entry.findViewById(R.id.previewStatus);
-                status.setVisibility(included ? View.GONE : View.VISIBLE);
-                status.setText(R.string.excluded_day);
                 add(preview, entry, 8);
             }
         }
         ((TextView) findViewById(R.id.importSummary)).setText(ready
-                ? getString(R.string.import_summary, importPreview.length(), count) : getString(R.string.no_file));
-        findViewById(R.id.saveImportButton).setEnabled(ready && count > 0);
+                ? getString(R.string.book_count, importPreview.length()) : getString(R.string.no_file));
+        findViewById(R.id.saveImportButton).setEnabled(ready && importPreview.length() > 0);
     }
 
     private void pickFile(int request) {
@@ -1439,8 +1353,6 @@ public final class MainActivity extends Activity {
                 importFileName = name;
                 if (importName.trim().isEmpty()) importName = name.replaceFirst("(?i)\\.xlsx$", "");
                 importPreview = questions;
-                importDays.clear();
-                for (int i = 0; i < questions.length(); i++) importDays.add(questions.optJSONObject(i).optString("day"));
                 showImportScreen(target);
             });
         } catch (Exception error) {
@@ -1448,7 +1360,7 @@ public final class MainActivity extends Activity {
         }
     }
 
-    private void completeImport(String name, JSONArray questions, int target, boolean split) {
+    private void completeImport(String name, JSONArray questions, int target) {
         if (isDestroyed() || isFinishing()) return;
         importing = false;
         try {
@@ -1456,18 +1368,6 @@ public final class MainActivity extends Activity {
                 JSONObject book = books.getJSONObject(target);
                 WorkbookImport.replace(book, questions);
                 touchBook(book);
-            }
-            else if (split) {
-                Map<String, JSONArray> byDay = new LinkedHashMap<>();
-                for (int i = 0; i < questions.length(); i++) {
-                    JSONObject question = questions.getJSONObject(i);
-                    String day = question.optString("day");
-                    if (!byDay.containsKey(day)) byDay.put(day, new JSONArray());
-                    byDay.get(day).put(question);
-                }
-                for (Map.Entry<String, JSONArray> group : byDay.entrySet()) {
-                    WorkbookImport.append(books, name + " · " + dayName(group.getKey()), group.getValue());
-                }
             } else WorkbookImport.append(books, name, questions);
             saveLibrary();
         } catch (Exception error) {
@@ -1556,7 +1456,6 @@ public final class MainActivity extends Activity {
         header.findViewById(R.id.bookSettingsButton).setOnClickListener(view -> showBookSettings(selected));
         TextView title = header.findViewById(R.id.detailBookTitle);
         title.setText(book.optString("name"));
-        title.setTextSize(mainFontSize(20));
         if (book.optBoolean("favorite")) {
             title.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, R.drawable.ic_favorite_rounded, 0);
             title.setCompoundDrawablePadding(dp(6));
@@ -1564,7 +1463,7 @@ public final class MainActivity extends Activity {
         ((TextView) header.findViewById(R.id.detailBookStats)).setText(bookSummary(questions));
         View exam = header.findViewById(R.id.quizButton);
         exam.setEnabled(questions.length() > 0);
-        exam.setOnClickListener(view -> showDays(selected));
+        exam.setOnClickListener(view -> showQuizSetup(selected));
         EditText search = header.findViewById(R.id.searchInput);
         search.setText(detailQuery);
         Button wrongFilter = header.findViewById(R.id.wrongFilterButton);
@@ -1595,7 +1494,7 @@ public final class MainActivity extends Activity {
                 JSONObject question = questions.optJSONObject(i);
                 if (question.optInt("incorrect") < minimumDetailErrors) continue;
                 String haystack = question.optString("prompt") + " " + question.optJSONArray("choices")
-                        + " " + question.optJSONArray("explanations") + " " + dayName(question.optString("day"));
+                        + " " + question.optJSONArray("explanations");
                 if (haystack.toLowerCase(Locale.ROOT).contains(query)) shown.add(i);
             }
             wrongFilter.setText(minimumDetailErrors == 0 ? getString(R.string.filter_wrong)
@@ -1668,31 +1567,26 @@ public final class MainActivity extends Activity {
                 }).show();
     }
 
-    private void showDays(int selected) {
+    private void showQuizSetup(int selected) {
         bookIndex = selected;
         bookScreen = "quizSetup";
         quiz = null;
         screen();
         topBar(getString(R.string.quiz_title), () -> showBookDetail(selected));
         label(body, bookAt(bookIndex).optString("name"), 15, MUTED, false, 6);
-        Map<String, Integer> counts = new LinkedHashMap<>();
         JSONArray questions = bookQuestions();
-        for (int i = 0; i < questions.length(); i++) {
-            String key = questions.optJSONObject(i).optString("day");
-            Integer count = counts.get(key);
-            counts.put(key, count == null ? 1 : count + 1);
-        }
-        LinearLayout range = card(22);
-        label(range, getString(R.string.quiz_range), 20, TEXT, true, 0);
-        Map<String, CheckBox> selection = new LinkedHashMap<>();
-        for (Map.Entry<String, Integer> entry : counts.entrySet()) {
-            CheckBox check = new CheckBox(this);
-            check.setText(getString(R.string.day_question_count, dayName(entry.getKey()), entry.getValue()));
-            check.setMinHeight(dp(48));
-            check.setChecked(true);
-            selection.put(entry.getKey(), check);
-            add(range, check, 0);
-        }
+        LinearLayout sequence = card(14);
+        label(sequence, getString(R.string.quiz_order), 20, TEXT, true, 0);
+        Spinner orderChoice = new Spinner(this);
+        String[] orderLabels = {getString(R.string.quiz_order_in_order),
+                getString(R.string.quiz_order_random)};
+        ArrayAdapter<String> modes = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, orderLabels);
+        modes.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
+        orderChoice.setAdapter(modes);
+        orderChoice.setSelection(storage.getBoolean("quizShuffle", storage.getInt("quizQuestionOrder", 0) == 2) ? 1 : 0);
+        orderChoice.setContentDescription(getString(R.string.quiz_order));
+        orderChoice.setMinimumHeight(dp(48));
+        add(sequence, orderChoice, 8);
         LinearLayout options = card(14);
         label(options, getString(R.string.quiz_limit), 20, TEXT, true, 0);
         EditText limit = new EditText(this);
@@ -1726,12 +1620,10 @@ public final class MainActivity extends Activity {
             int minimum = minimumIncorrect(minimumWrong);
             for (int i = 0; i < questions.length(); i++) {
                 JSONObject question = questions.optJSONObject(i);
-                if (minimum >= 0 && selection.get(question.optString("day")).isChecked()
-                        && question.optInt("incorrect") >= minimum) count++;
+                if (minimum >= 0 && question.optInt("incorrect") >= minimum) count++;
             }
             available.setText(getString(R.string.available_questions, count));
         };
-        for (CheckBox check : selection.values()) check.setOnCheckedChangeListener((view, checked) -> updateCount.run());
         minimumWrong.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) { updateCount.run(); }
@@ -1755,19 +1647,21 @@ public final class MainActivity extends Activity {
                 minimumWrong.setError(getString(R.string.nonnegative_required));
                 return;
             }
-            List<Integer> order = new ArrayList<>();
-            for (int i = 0; i < questions.length() && order.size() < maximum; i++) {
+            List<Integer> eligible = new ArrayList<>();
+            for (int i = 0; i < questions.length(); i++) {
                 JSONObject question = questions.optJSONObject(i);
-                String key = question.optString("day");
-                if (selection.get(key).isChecked() && question.optInt("incorrect") >= minimum) order.add(i);
+                if (question.optInt("incorrect") >= minimum) eligible.add(i);
             }
-            if (order.isEmpty()) {
+            if (eligible.isEmpty()) {
                 new AlertDialog.Builder(this).setMessage(R.string.no_eligible)
                         .setPositiveButton(android.R.string.ok, null).show();
                 return;
             }
-            quiz = new int[order.size()];
-            for (int i = 0; i < order.size(); i++) quiz[i] = order.get(i);
+            boolean shuffle = orderChoice.getSelectedItemPosition() == 1;
+            if (shuffle) Collections.shuffle(eligible);
+            storage.edit().putBoolean("quizShuffle", shuffle).apply();
+            quiz = new int[Math.min(maximum, eligible.size())];
+            for (int i = 0; i < quiz.length; i++) quiz[i] = eligible.get(i);
             secondsPerQuestion = time.getProgress() == 0 ? 0 : time.getProgress() + 4;
             startQuiz();
         });
@@ -1793,7 +1687,6 @@ public final class MainActivity extends Activity {
         JSONArray questions = bookQuestions();
         TextView title = findViewById(R.id.settingsBookTitle);
         title.setText(book.optString("name"));
-        title.setTextSize(mainFontSize(28));
         ((TextView) findViewById(R.id.settingsBookStats)).setText(bookSummary(questions));
         findViewById(R.id.bookSettingsBackButton).setOnClickListener(view -> showBookDetail(position));
         findViewById(R.id.bookFontSettingsButton).setOnClickListener(view ->
@@ -1918,7 +1811,6 @@ public final class MainActivity extends Activity {
             explanations[i].setTextSize(explanationFontSize(18));
         }
         EditText answer = editorField(getString(R.string.answer_number), entry < 0 ? "" : String.valueOf(original.optInt("answer") + 1), true);
-        EditText day = editorField("Day", original.optString("day", "1"), false);
         CheckBox learned = new CheckBox(this);
         learned.setText(R.string.learned);
         learned.setChecked(original.optBoolean("learned"));
@@ -1936,13 +1828,10 @@ public final class MainActivity extends Activity {
             }
             String answerText = answer.getText().toString().trim();
             if (!answerText.matches("[1-4]")) { answer.setError(getString(R.string.answer_required)); answer.requestFocus(); return; }
-            String dayText = day.getText().toString().trim().replaceFirst("(?i)^day\\s*(?=[0-9]+$)", "");
-            if (dayText.isEmpty()) { day.setError(getString(R.string.day_required)); day.requestFocus(); return; }
             put(original, "prompt", promptText);
             put(original, "choices", choicesJson);
             put(original, "explanations", explanationsJson);
             put(original, "answer", Integer.parseInt(answerText) - 1);
-            put(original, "day", dayText);
             put(original, "learned", learned.isChecked());
             if (entry < 0) questions.put(original);
             saveBookChanges(bookAt(position));
@@ -1950,10 +1839,6 @@ public final class MainActivity extends Activity {
         });
         if (entry >= 0) action(body, getString(R.string.delete_item), RED, WHITE, 8,
                 () -> confirmDeleteQuestion(questions, entry, goBack));
-    }
-
-    private String dayName(String value) {
-        return value.matches("[0-9]+") ? "Day " + value : value;
     }
 
     private void startQuiz() {
@@ -1980,8 +1865,6 @@ public final class MainActivity extends Activity {
 
         JSONObject question = bookQuestions().optJSONObject(quiz[index]);
         int answer = question.optInt("answer");
-        TextView dayLabel = label(body, dayName(question.optString("day")), 15, DARK_PURPLE, false, 18);
-        dayLabel.setBackgroundResource(R.drawable.bg_pill_primary);
         if (secondsPerQuestion > 0 && picked == -1) {
             if (deadline == 0) deadline = SystemClock.elapsedRealtime() + secondsPerQuestion * 1000L;
             TextView countdown = label(body, "", 15, DARK_PURPLE, true, 5);
@@ -2122,7 +2005,7 @@ public final class MainActivity extends Activity {
     private void confirmExit() {
         new AlertDialog.Builder(this).setMessage(R.string.quiz_exit)
                 .setNegativeButton(R.string.quiz_continue, null)
-                .setPositiveButton(R.string.quiz_end, (dialog, which) -> showDays(bookIndex)).show();
+                .setPositiveButton(R.string.quiz_end, (dialog, which) -> showQuizSetup(bookIndex)).show();
     }
 
     @Override public void onBackPressed() {
