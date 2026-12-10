@@ -106,7 +106,8 @@
     <string name="no_units">表示できるユニットはありません。</string>
     <string name="display_settings">設定</string>
     <string name="workbook_font_settings">問題集の文字サイズ</string>
-    <string name="main_font_size">問題・選択肢の文字サイズ (sp)</string>
+    <string name="main_font_size">問題文の文字サイズ（sp）</string>
+    <string name="quiz_choice_font_size">選択肢の文字サイズ（sp）</string>
     <string name="explanation_font_size">解説の文字サイズ (sp)</string>
     <string name="font_size_range">%1$d〜%2$dの値を入力してください。</string>
     <string name="modified_date">更新日時：%1$s</string>

@@ -87,6 +87,7 @@ public final class MainActivity extends Activity {
     private int picked = -1;
     private int correct;
     private int[] answers;
+    private int[] choiceOrder;
     private int secondsPerQuestion;
     private long deadline;
     private CountDownTimer timer;
@@ -178,6 +179,8 @@ public final class MainActivity extends Activity {
                 secondsPerQuestion = state.getInt("secondsPerQuestion");
                 deadline = state.getLong("deadline");
                 answers = state.getIntArray("answers");
+                choiceOrder = state.getIntArray("choiceOrder");
+                if (choiceOrder == null) choiceOrder = new int[] {0, 1, 2, 3};
                 if (answers == null) {
                     answers = new int[quiz.length];
                     java.util.Arrays.fill(answers, -1);
@@ -220,6 +223,7 @@ public final class MainActivity extends Activity {
         state.putInt("picked", picked);
         state.putInt("correct", correct);
         state.putIntArray("answers", answers);
+        state.putIntArray("choiceOrder", choiceOrder);
         state.putInt("secondsPerQuestion", secondsPerQuestion);
         state.putLong("deadline", quizSettingsOpenedAt == 0 ? deadline
                 : SystemClock.elapsedRealtime() + Math.max(0, deadline - quizSettingsOpenedAt));
@@ -1119,6 +1123,10 @@ public final class MainActivity extends Activity {
         return storage.getInt("workbookExplanationFont", fallback);
     }
 
+    private int quizChoiceFontSize() {
+        return storage.getInt("quizChoiceFont", mainFontSize(16));
+    }
+
     private AlertDialog showDisplaySettings(Runnable refresh) {
         return showDisplaySettings(false, refresh);
     }
@@ -1130,20 +1138,32 @@ public final class MainActivity extends Activity {
         fields.setPadding(dp(20), 0, dp(20), 0);
         EditText mainSize = fontInput(fields, grammar ? R.string.grammar_title_font : R.string.main_font_size,
                 storage.getInt(titleKey, grammar ? 17 : 20));
+        EditText choiceSize = grammar ? null
+                : fontInput(fields, R.string.quiz_choice_font_size, quizChoiceFontSize());
         EditText explanationSize = fontInput(fields, grammar ? R.string.grammar_body_font : R.string.explanation_font_size,
                 storage.getInt(bodyKey, 15));
+        ScrollView form = new ScrollView(this);
+        form.addView(fields);
         AlertDialog dialog = new AlertDialog.Builder(this)
                 .setTitle(grammar ? R.string.grammar_font_settings : R.string.workbook_font_settings)
-                .setView(fields).setNegativeButton(R.string.cancel_item, null)
+                .setView(form).setNegativeButton(R.string.cancel_item, null)
                 .setNeutralButton(R.string.default_folder, (view, button) -> {
-                    storage.edit().remove(titleKey).remove(bodyKey).apply();
+                    SharedPreferences.Editor reset = storage.edit().remove(titleKey).remove(bodyKey);
+                    if (choiceSize != null) reset.remove("quizChoiceFont");
+                    reset.apply();
                     refresh.run();
                 }).setPositiveButton(R.string.save_item, null).create();
         dialog.setOnShowListener(view -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(button -> {
             int main = validateFontSize(mainSize, 12, 60);
             int explanation = validateFontSize(explanationSize, 10, 36);
             if (main == 0 || explanation == 0) return;
-            storage.edit().putInt(titleKey, main).putInt(bodyKey, explanation).apply();
+            SharedPreferences.Editor settings = storage.edit().putInt(titleKey, main).putInt(bodyKey, explanation);
+            if (choiceSize != null) {
+                int choice = validateFontSize(choiceSize, 12, 60);
+                if (choice == 0) return;
+                settings.putInt("quizChoiceFont", choice);
+            }
+            settings.apply();
             dialog.dismiss();
             refresh.run();
         }));
@@ -1774,7 +1794,15 @@ public final class MainActivity extends Activity {
         deadline = 0;
         answers = new int[quiz.length];
         java.util.Arrays.fill(answers, -1);
+        shuffleQuizChoices();
         showQuestion();
+    }
+
+    private void shuffleQuizChoices() {
+        List<Integer> order = java.util.Arrays.asList(0, 1, 2, 3);
+        Collections.shuffle(order);
+        choiceOrder = new int[order.size()];
+        for (int i = 0; i < order.size(); i++) choiceOrder[i] = order.get(i);
     }
 
     private void showQuestion() {
@@ -1808,14 +1836,14 @@ public final class MainActivity extends Activity {
         int answer = question.optInt("answer");
         JSONArray choices = question.optJSONArray("choices");
         for (int i = 0; i < QUIZ_CHOICE_IDS.length; i++) {
-            final int choice = i;
+            final int choice = choiceOrder[i];
             boolean right = picked != -1 && choice == answer;
             boolean wrong = picked == choice && choice != answer;
             Button option = findViewById(QUIZ_CHOICE_IDS[i]);
-            String caption = "ABCD".charAt(choice) + "    " + choices.optString(choice);
+            String caption = "ABCD".charAt(i) + "    " + choices.optString(choice);
             if (right || wrong) caption += "  ·  " + getString(right ? R.string.right_label : R.string.picked_label);
             option.setText(caption);
-            option.setTextSize(mainFontSize(16));
+            option.setTextSize(quizChoiceFontSize());
             option.setBackgroundResource(right ? R.drawable.bg_choice_correct
                     : wrong ? R.drawable.bg_choice_wrong : R.drawable.bg_choice_default);
             if (picked == -1) option.setOnClickListener(view -> grade(choice));
@@ -1827,12 +1855,13 @@ public final class MainActivity extends Activity {
         int answer = question.optInt("answer");
         LinearLayout feedback = card(findViewById(R.id.quizFeedback), 12);
         JSONArray explanations = question.optJSONArray("explanations");
-        for (int i = 0; i < explanations.length(); i++) {
-            if (i != answer && i != picked) continue;
-            String explanation = explanations.optString(i);
+        for (int i = 0; i < choiceOrder.length; i++) {
+            int choice = choiceOrder[i];
+            if (choice != answer && choice != picked) continue;
+            String explanation = explanations.optString(choice);
             if (explanation.isEmpty()) explanation = getString(R.string.no_explanation);
             label(feedback, "ABCD".charAt(i) + "   " + explanation, explanationFontSize(15),
-                    i == answer ? GREEN : RED, false, 7);
+                    choice == answer ? GREEN : RED, false, 7);
         }
 
         ImageButton next = findViewById(R.id.quizNextButton);
@@ -1915,6 +1944,7 @@ public final class MainActivity extends Activity {
             saveQuizHistory();
             showResult();
         } else {
+            shuffleQuizChoices();
             showQuestion();
         }
     }

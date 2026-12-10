@@ -106,7 +106,8 @@
     <string name="no_units">Aucune unité à afficher.</string>
     <string name="display_settings">Paramètres</string>
     <string name="workbook_font_settings">Taille du texte des cahiers</string>
-    <string name="main_font_size">Taille des questions et options (sp)</string>
+    <string name="main_font_size">Taille des questions (sp)</string>
+    <string name="quiz_choice_font_size">Taille des choix (sp)</string>
     <string name="explanation_font_size">Taille des explications (sp)</string>
     <string name="font_size_range">Saisissez une valeur de %1$d à %2$d.</string>
     <string name="modified_date">Modifié le : %1$s</string>

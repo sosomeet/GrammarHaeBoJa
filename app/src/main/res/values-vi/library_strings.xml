@@ -106,7 +106,8 @@
     <string name="no_units">Không có Unit để hiển thị.</string>
     <string name="display_settings">Cài đặt</string>
     <string name="workbook_font_settings">Cỡ chữ sổ bài tập</string>
-    <string name="main_font_size">Cỡ chữ câu hỏi và lựa chọn (sp)</string>
+    <string name="main_font_size">Cỡ chữ câu hỏi (sp)</string>
+    <string name="quiz_choice_font_size">Cỡ chữ phương án (sp)</string>
     <string name="explanation_font_size">Cỡ chữ phần giải thích (sp)</string>
     <string name="font_size_range">Nhập giá trị từ %1$d đến %2$d.</string>
     <string name="modified_date">Đã sửa: %1$s</string>

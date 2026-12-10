@@ -106,7 +106,8 @@
     <string name="no_units">No hay unidades para mostrar.</string>
     <string name="display_settings">Ajustes</string>
     <string name="workbook_font_settings">Tamaño del texto del cuaderno</string>
-    <string name="main_font_size">Tamaño de preguntas y opciones (sp)</string>
+    <string name="main_font_size">Tamaño de las preguntas (sp)</string>
+    <string name="quiz_choice_font_size">Tamaño de las opciones (sp)</string>
     <string name="explanation_font_size">Tamaño de las explicaciones (sp)</string>
     <string name="font_size_range">Introduce un valor entre %1$d y %2$d.</string>
     <string name="modified_date">Modificado: %1$s</string>

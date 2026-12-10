@@ -106,7 +106,8 @@
     <string name="no_units">没有可显示的单元。</string>
     <string name="display_settings">设置</string>
     <string name="workbook_font_settings">练习册字号</string>
-    <string name="main_font_size">题目和选项字号 (sp)</string>
+    <string name="main_font_size">题干字号（sp）</string>
+    <string name="quiz_choice_font_size">选项字号（sp）</string>
     <string name="explanation_font_size">解析字号 (sp)</string>
     <string name="font_size_range">请输入 %1$d 到 %2$d 的数值。</string>
     <string name="modified_date">修改日期：%1$s</string>
