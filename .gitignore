@@ -7,8 +7,6 @@ local.properties
 /APK_Builder/GrammarHaeBoJa-build.log
 /APK_Builder/GrammarHaeBoJa-build-info.txt
 /APK_Builder/.build-*.tmp
-*.[xX][lL][sS]
-*.[xX][lL][sS][xX]
-*.[xX][lL][sS][mM]
-*.[xX][lL][sS][bB]
-*.[zZ][iI][pP]
+/outputs/*/Summit 2/
+/outputs/*/Summit 2 Units 01-10 - 100 Questions Each.zip
+/outputs/Summit2.zip
