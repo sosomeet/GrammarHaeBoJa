@@ -124,4 +124,8 @@
     <string name="grammar_font_settings">Cỡ chữ phần ngữ pháp</string>
     <string name="grammar_title_font">Cỡ chữ tiêu đề (sp)</string>
     <string name="grammar_body_font">Cỡ chữ nội dung (sp)</string>
+    <string name="archive_import_summary">%1$d bộ đề trong ZIP · %2$d câu hỏi</string>
+    <string name="archive_no_workbooks">ZIP không có tệp .xlsx.</string>
+    <string name="archive_too_large">ZIP hoặc các bộ đề vượt giới hạn nhập.</string>
+    <string name="archive_workbook_failed">Không thể nhập %1$s. %2$s</string>
 </resources>

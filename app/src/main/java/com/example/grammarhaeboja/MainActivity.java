@@ -107,6 +107,8 @@ public final class MainActivity extends Activity {
     private String importName = "";
     private String importFileName = "";
     private JSONArray importPreview;
+    private JSONArray importArchive;
+    private Uri importUri;
     private String activeGrammarFolder;
     private JSONObject unitFolders;
     private JSONObject unitFlags;
@@ -168,7 +170,9 @@ public final class MainActivity extends Activity {
             favoritesOnly = state.getBoolean("favorites");
             bookScreen = state.getString("bookScreen", "quizSetup");
             if (state.getBoolean("importScreen")) {
-                showImportScreen(updateBook);
+                String file = state.getString("importUri");
+                if (file == null) showImportScreen(updateBook);
+                else readImport(Uri.parse(file), updateBook);
                 return;
             }
             quiz = bookIndex < 0 ? null : state.getIntArray("quiz");
@@ -213,6 +217,7 @@ public final class MainActivity extends Activity {
         state.putInt("updateBook", updateBook);
         state.putBoolean("importScreen", importScreen);
         state.putString("importName", importName);
+        if (importUri != null) state.putString("importUri", importUri.toString());
         state.putString("folder", activeFolder);
         state.putString("grammarFolder", activeGrammarFolder);
         state.putBoolean("grammarFavorites", grammarFavoritesOnly);
@@ -1318,6 +1323,8 @@ public final class MainActivity extends Activity {
         importName = target < 0 ? "" : bookAt(target).optString("name");
         importFileName = "";
         importPreview = null;
+        importArchive = null;
+        importUri = null;
         showImportScreen(target);
     }
 
@@ -1326,6 +1333,7 @@ public final class MainActivity extends Activity {
         updateBook = target;
         setContentView(R.layout.activity_import);
         EditText name = findViewById(R.id.bookNameInput);
+        name.setVisibility(importArchive == null ? View.VISIBLE : View.GONE);
         name.setEnabled(target < 0);
         name.setText(importName);
         name.addTextChangedListener(new TextWatcher() {
@@ -1343,6 +1351,10 @@ public final class MainActivity extends Activity {
         file.setText(importing ? getString(R.string.loading_books)
                 : importFileName.isEmpty() ? getString(R.string.no_file) : importFileName);
         findViewById(R.id.saveImportButton).setOnClickListener(view -> {
+            if (importArchive != null) {
+                completeImport("", null, -1);
+                return;
+            }
             String title = importName.trim();
             if (title.isEmpty()) {
                 name.setError(getString(R.string.workbook_name));
@@ -1358,6 +1370,21 @@ public final class MainActivity extends Activity {
         boolean ready = importPreview != null && !importing;
         LinearLayout preview = findViewById(R.id.previewContainer);
         preview.removeAllViews();
+        if (importArchive != null && !importing) {
+            int count = 0;
+            for (int i = 0; i < importArchive.length(); i++) {
+                JSONObject book = importArchive.optJSONObject(i);
+                int questions = book.optJSONArray("questions").length();
+                count += questions;
+                LinearLayout row = card(preview, 8);
+                label(row, book.optString("name"), 17, TEXT, true, 0);
+                label(row, getString(R.string.book_count, questions), 14, MUTED, false, 4);
+            }
+            ((TextView) findViewById(R.id.importSummary)).setText(
+                    getString(R.string.archive_import_summary, importArchive.length(), count));
+            findViewById(R.id.saveImportButton).setEnabled(true);
+            return;
+        }
         if (ready) {
             for (int i = 0; i < importPreview.length(); i++) {
                 JSONObject item = importPreview.optJSONObject(i);
@@ -1384,7 +1411,13 @@ public final class MainActivity extends Activity {
         if (importing) return;
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
         intent.addCategory(Intent.CATEGORY_OPENABLE);
-        intent.setType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
+        String excel = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet";
+        if (request == PICK_FILE) {
+            intent.setType("*/*");
+            intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[] {excel, "application/zip", "application/x-zip-compressed"});
+        } else {
+            intent.setType(excel);
+        }
         startActivityForResult(intent, request);
     }
 
@@ -1392,24 +1425,38 @@ public final class MainActivity extends Activity {
         super.onActivityResult(request, result, data);
         if ((request != PICK_FILE && request != UPDATE_FILE)
                 || result != RESULT_OK || data == null || data.getData() == null) return;
-        Uri uri = data.getData();
         int target = request == UPDATE_FILE ? updateBook : -1;
+        readImport(data.getData(), target);
+    }
+
+    private void readImport(Uri uri, int target) {
+        importPreview = null;
+        importArchive = null;
+        importUri = uri;
         importing = true;
         showImportScreen(target);
-        new Thread(() -> importFile(uri, target), "excel-import").start();
+        new Thread(() -> importFile(uri, target), "workbook-import").start();
     }
 
     private void importFile(Uri uri, int target) {
         try (InputStream input = getContentResolver().openInputStream(uri)) {
             if (input == null) throw new IllegalArgumentException(getString(R.string.excel_open_failed));
             String name = fileName(uri);
-            JSONArray questions = XlsxQuestions.read(input);
+            String lower = name.toLowerCase(Locale.ROOT);
+            String type = getContentResolver().getType(uri);
+            boolean archive = target < 0 && (lower.endsWith(".zip") || (!lower.endsWith(".xlsx")
+                    && ("application/zip".equals(type) || "application/x-zip-compressed".equals(type))));
+            JSONArray parsed = archive ? WorkbookImport.readArchive(this, input) : XlsxQuestions.read(input);
             runOnUiThread(() -> {
                 if (isDestroyed() || isFinishing()) return;
                 importing = false;
                 importFileName = name;
-                if (importName.trim().isEmpty()) importName = name.replaceFirst("(?i)\\.xlsx$", "");
-                importPreview = questions;
+                if (archive) {
+                    importArchive = parsed;
+                } else {
+                    if (importName.trim().isEmpty()) importName = name.replaceFirst("(?i)\\.xlsx$", "");
+                    importPreview = parsed;
+                }
                 showImportScreen(target);
             });
         } catch (Exception error) {
@@ -1425,6 +1472,8 @@ public final class MainActivity extends Activity {
                 JSONObject book = books.getJSONObject(target);
                 WorkbookImport.replace(book, questions);
                 touchBook(book);
+            } else if (importArchive != null) {
+                for (int i = 0; i < importArchive.length(); i++) books.put(importArchive.optJSONObject(i));
             } else WorkbookImport.append(books, name, questions);
             saveLibrary();
         } catch (Exception error) {
@@ -1434,6 +1483,8 @@ public final class MainActivity extends Activity {
         homePage = 0;
         importScreen = false;
         importPreview = null;
+        importArchive = null;
+        importUri = null;
         if (target >= 0) showBookSettings(target);
         else showLibrary();
     }
@@ -1441,6 +1492,7 @@ public final class MainActivity extends Activity {
     private void importError(Exception error) {
         if (isDestroyed() || isFinishing()) return;
         importing = false;
+        importUri = null;
         showImportScreen(updateBook);
         String message = error instanceof IllegalArgumentException ? error.getMessage()
                 : getString(R.string.excel_read_failed);
@@ -2031,6 +2083,8 @@ public final class MainActivity extends Activity {
             if (importing) return;
             importScreen = false;
             importPreview = null;
+            importArchive = null;
+            importUri = null;
             if (updateBook >= 0) showBookSettings(updateBook);
             else showLibrary();
         }

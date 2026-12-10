@@ -124,4 +124,8 @@
     <string name="grammar_font_settings">Grammar font size</string>
     <string name="grammar_title_font">Heading font size (sp)</string>
     <string name="grammar_body_font">Body font size (sp)</string>
+    <string name="archive_import_summary">%1$d workbooks in ZIP · %2$d questions</string>
+    <string name="archive_no_workbooks">The ZIP contains no .xlsx files.</string>
+    <string name="archive_too_large">The ZIP or its workbooks exceed the import limits.</string>
+    <string name="archive_workbook_failed">Could not import %1$s. %2$s</string>
 </resources>

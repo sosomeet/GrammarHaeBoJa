@@ -124,4 +124,8 @@
     <string name="grammar_font_settings">文法集の文字サイズ</string>
     <string name="grammar_title_font">見出しの文字サイズ（sp）</string>
     <string name="grammar_body_font">本文の文字サイズ（sp）</string>
+    <string name="archive_import_summary">ZIP内の問題集 %1$d冊・問題 %2$d問</string>
+    <string name="archive_no_workbooks">ZIPに.xlsxファイルがありません。</string>
+    <string name="archive_too_large">ZIPまたは問題集が取り込み上限を超えています。</string>
+    <string name="archive_workbook_failed">%1$sを読み込めません。%2$s</string>
 </resources>

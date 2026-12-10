@@ -124,4 +124,8 @@
     <string name="grammar_font_settings">语法书字号</string>
     <string name="grammar_title_font">标题字号（sp）</string>
     <string name="grammar_body_font">正文字号（sp）</string>
+    <string name="archive_import_summary">ZIP 中有 %1$d 本题集，共 %2$d 题</string>
+    <string name="archive_no_workbooks">ZIP 中没有 .xlsx 文件。</string>
+    <string name="archive_too_large">ZIP 或其中的题集超出导入限制。</string>
+    <string name="archive_workbook_failed">无法导入 %1$s。%2$s</string>
 </resources>

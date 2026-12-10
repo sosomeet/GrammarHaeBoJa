@@ -124,4 +124,8 @@
     <string name="grammar_font_settings">Tamaño de letra de gramática</string>
     <string name="grammar_title_font">Tamaño de los títulos (sp)</string>
     <string name="grammar_body_font">Tamaño del texto (sp)</string>
+    <string name="archive_import_summary">%1$d cuadernos en el ZIP · %2$d preguntas</string>
+    <string name="archive_no_workbooks">El ZIP no contiene archivos .xlsx.</string>
+    <string name="archive_too_large">El ZIP o sus cuadernos superan el límite de importación.</string>
+    <string name="archive_workbook_failed">No se pudo importar %1$s. %2$s</string>
 </resources>
