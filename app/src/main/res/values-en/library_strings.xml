@@ -120,4 +120,7 @@
     <string name="quiz_order_random">Shuffle all</string>
     <string name="quiz_limit_available">Enter at most %1$d questions.</string>
     <string name="no_explanation">No explanation was provided.</string>
+    <string name="grammar_font_settings">Grammar font size</string>
+    <string name="grammar_title_font">Heading font size (sp)</string>
+    <string name="grammar_body_font">Body font size (sp)</string>
 </resources>

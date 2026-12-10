@@ -296,7 +296,7 @@ public final class MainActivity extends Activity {
         iconButton(header, R.drawable.ic_menu_hamburger, getString(R.string.manage_folders), this::showGrammarFolders);
         TextView title = new TextView(this);
         title.setText(grammarFavoritesOnly ? getString(R.string.favorites)
-                : activeGrammarFolder == null ? getString(R.string.grammar_books)
+                : activeGrammarFolder == null || isSummitFolder(activeGrammarFolder) ? getString(R.string.grammar_books)
                 : activeGrammarFolder.isEmpty() ? getString(R.string.default_folder) : activeGrammarFolder);
         title.setTextSize(18);
         title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
@@ -318,7 +318,7 @@ public final class MainActivity extends Activity {
             String folder = unitFolders.optString(String.valueOf(number));
             try (BufferedReader reader = openUnit(number)) {
                 String subtitle = reader.readLine();
-                if (!folder.isEmpty()) subtitle += " · " + folder;
+                if (!folder.isEmpty() && !isSummitFolder(folder)) subtitle += " · " + folder;
                 View entry = getLayoutInflater().inflate(R.layout.row_book, grammarList, false);
                 ((TextView) entry.findViewById(R.id.bookName)).setText(unitTitle(number));
                 ((TextView) entry.findViewById(R.id.bookStats)).setText(subtitle);
@@ -348,6 +348,10 @@ public final class MainActivity extends Activity {
         if (grammarList.getChildCount() == 0) {
             label(card(grammarList, 8), getString(R.string.no_units), 16, MUTED, false, 0);
         }
+    }
+
+    private boolean isSummitFolder(String folder) {
+        return folder.trim().matches("(?i)summit\\s*[12]");
     }
 
     private void toggleUnitSelection(int number) {
@@ -1116,21 +1120,30 @@ public final class MainActivity extends Activity {
     }
 
     private AlertDialog showDisplaySettings(Runnable refresh) {
+        return showDisplaySettings(false, refresh);
+    }
+
+    private AlertDialog showDisplaySettings(boolean grammar, Runnable refresh) {
+        String titleKey = grammar ? "grammarTitleFont" : "workbookMainFont";
+        String bodyKey = grammar ? "grammarBodyFont" : "workbookExplanationFont";
         LinearLayout fields = column();
         fields.setPadding(dp(20), 0, dp(20), 0);
-        EditText mainSize = fontInput(fields, R.string.main_font_size, mainFontSize(20));
-        EditText explanationSize = fontInput(fields, R.string.explanation_font_size, explanationFontSize(15));
-        AlertDialog dialog = new AlertDialog.Builder(this).setTitle(R.string.workbook_font_settings)
+        EditText mainSize = fontInput(fields, grammar ? R.string.grammar_title_font : R.string.main_font_size,
+                storage.getInt(titleKey, grammar ? 17 : 20));
+        EditText explanationSize = fontInput(fields, grammar ? R.string.grammar_body_font : R.string.explanation_font_size,
+                storage.getInt(bodyKey, 15));
+        AlertDialog dialog = new AlertDialog.Builder(this)
+                .setTitle(grammar ? R.string.grammar_font_settings : R.string.workbook_font_settings)
                 .setView(fields).setNegativeButton(R.string.cancel_item, null)
                 .setNeutralButton(R.string.default_folder, (view, button) -> {
-                    storage.edit().remove("workbookMainFont").remove("workbookExplanationFont").apply();
+                    storage.edit().remove(titleKey).remove(bodyKey).apply();
                     refresh.run();
                 }).setPositiveButton(R.string.save_item, null).create();
         dialog.setOnShowListener(view -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(button -> {
             int main = validateFontSize(mainSize, 12, 60);
             int explanation = validateFontSize(explanationSize, 10, 36);
             if (main == 0 || explanation == 0) return;
-            storage.edit().putInt("workbookMainFont", main).putInt("workbookExplanationFont", explanation).apply();
+            storage.edit().putInt(titleKey, main).putInt(bodyKey, explanation).apply();
             dialog.dismiss();
             refresh.run();
         }));
@@ -1225,33 +1238,56 @@ public final class MainActivity extends Activity {
     private void showUnit(int number) {
         unit = number;
         screen();
-        topBar(unitTitle(number), this::showLibrary);
+        LinearLayout header = topBar(unitTitle(number), this::showLibrary);
         try (BufferedReader reader = openUnit(number)) {
-            label(body, reader.readLine(), 24, TEXT, true, 14);
+            TextView topic = label(body, reader.readLine(), 24, TEXT, true, 14);
+            List<TextView> titles = new ArrayList<>();
+            List<TextView> paragraphs = new ArrayList<>();
             StringBuilder section = new StringBuilder();
             String line;
             while ((line = reader.readLine()) != null) {
-                if (line.trim().isEmpty()) addGrammarSection(section);
+                if (line.trim().isEmpty()) addGrammarSection(section, titles, paragraphs);
                 else section.append(line).append('\n');
             }
-            addGrammarSection(section);
+            addGrammarSection(section, titles, paragraphs);
+            Runnable updateFonts = () -> {
+                topic.setTextSize(storage.getInt("grammarTitleFont", 24));
+                int titleSize = storage.getInt("grammarTitleFont", 17);
+                int bodySize = storage.getInt("grammarBodyFont", 15);
+                for (TextView title : titles) title.setTextSize(titleSize);
+                for (TextView paragraph : paragraphs) paragraph.setTextSize(bodySize);
+            };
+            updateFonts.run();
+            iconButton(header, R.drawable.ic_settings, getString(R.string.grammar_font_settings),
+                    () -> showDisplaySettings(true, updateFonts));
         } catch (IOException error) {
             label(body, getString(R.string.grammar_unavailable), 15, MUTED, false, 12);
         }
     }
 
-    private void addGrammarSection(StringBuilder section) {
+    private void addGrammarSection(StringBuilder section, List<TextView> titles, List<TextView> paragraphs) {
         if (section.length() == 0) return;
         String[] parts = section.toString().trim().split("\\n", 2);
         LinearLayout block = card(10);
-        boolean heading = parts.length == 2 && parts[0].matches("^(?:[0-9]+\\..*|UNIT [0-9]+ .*)$");
-        if (heading) {
-            label(block, parts[0], 17, TEXT, true, 0);
+        if (parts.length == 2) {
+            block.setPadding(dp(18), dp(8), dp(18), dp(8));
+            TextView heading = label(block, parts[0], 17, TEXT, true, 0);
+            heading.setPadding(0, dp(5), 0, dp(5));
+            heading.setGravity(Gravity.CENTER_VERTICAL);
+            heading.setFocusable(true);
+            titles.add(heading);
             TextView copy = label(block, parts[1], 15, TEXT, false, 8);
+            paragraphs.add(copy);
             copy.setLineSpacing(dp(4), 1f);
             copy.setTextIsSelectable(true);
+            copy.setVisibility(View.GONE);
+            heading.setOnClickListener(view -> {
+                boolean expand = copy.getVisibility() != View.VISIBLE;
+                copy.setVisibility(expand ? View.VISIBLE : View.GONE);
+            });
         } else {
             TextView copy = label(block, section.toString().trim(), 15, TEXT, false, 0);
+            paragraphs.add(copy);
             copy.setLineSpacing(dp(4), 1f);
             copy.setTextIsSelectable(true);
         }
@@ -1997,7 +2033,7 @@ public final class MainActivity extends Activity {
         return layout;
     }
 
-    private void topBar(String title, Runnable back) {
+    private LinearLayout topBar(String title, Runnable back) {
         LinearLayout header = new LinearLayout(this);
         header.setGravity(Gravity.CENTER_VERTICAL);
         ImageButton button = new ImageButton(this);
@@ -2016,6 +2052,7 @@ public final class MainActivity extends Activity {
         params.leftMargin = dp(12);
         header.addView(text, params);
         add(body, header, 0);
+        return header;
     }
 
     private TextView label(LinearLayout parent, String value, int size, int color, boolean bold, int top) {

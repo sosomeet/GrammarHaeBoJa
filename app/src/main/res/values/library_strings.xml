@@ -120,4 +120,7 @@
     <string name="quiz_order_random">완전 무작위</string>
     <string name="quiz_limit_available">최대 %1$d문제까지 입력할 수 있습니다.</string>
     <string name="no_explanation">등록된 해설이 없습니다.</string>
+    <string name="grammar_font_settings">문법집 글자 크기</string>
+    <string name="grammar_title_font">제목 글자 크기 (sp)</string>
+    <string name="grammar_body_font">본문 글자 크기 (sp)</string>
 </resources>

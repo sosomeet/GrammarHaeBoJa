@@ -120,4 +120,7 @@
     <string name="quiz_order_random">Tout mélanger</string>
     <string name="quiz_limit_available">Saisissez au maximum %1$d questions.</string>
     <string name="no_explanation">Aucune explication fournie.</string>
+    <string name="grammar_font_settings">Taille du texte de la grammaire</string>
+    <string name="grammar_title_font">Taille des titres (sp)</string>
+    <string name="grammar_body_font">Taille du texte (sp)</string>
 </resources>

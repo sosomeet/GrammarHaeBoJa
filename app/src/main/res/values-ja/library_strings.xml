@@ -120,4 +120,7 @@
     <string name="quiz_order_random">すべてシャッフル</string>
     <string name="quiz_limit_available">最大で%1$d問まで入力できます。</string>
     <string name="no_explanation">解説は登録されていません。</string>
+    <string name="grammar_font_settings">文法集の文字サイズ</string>
+    <string name="grammar_title_font">見出しの文字サイズ（sp）</string>
+    <string name="grammar_body_font">本文の文字サイズ（sp）</string>
 </resources>

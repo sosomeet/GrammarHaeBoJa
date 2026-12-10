@@ -120,4 +120,7 @@
     <string name="quiz_order_random">Aleatorio total</string>
     <string name="quiz_limit_available">Introduce como máximo %1$d preguntas.</string>
     <string name="no_explanation">No hay ninguna explicación.</string>
+    <string name="grammar_font_settings">Tamaño de letra de gramática</string>
+    <string name="grammar_title_font">Tamaño de los títulos (sp)</string>
+    <string name="grammar_body_font">Tamaño del texto (sp)</string>
 </resources>

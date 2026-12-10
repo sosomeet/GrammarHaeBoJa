@@ -120,4 +120,7 @@
     <string name="quiz_order_random">Xáo trộn tất cả</string>
     <string name="quiz_limit_available">Nhập tối đa %1$d câu hỏi.</string>
     <string name="no_explanation">Không có lời giải thích.</string>
+    <string name="grammar_font_settings">Cỡ chữ phần ngữ pháp</string>
+    <string name="grammar_title_font">Cỡ chữ tiêu đề (sp)</string>
+    <string name="grammar_body_font">Cỡ chữ nội dung (sp)</string>
 </resources>

@@ -120,4 +120,7 @@
     <string name="quiz_order_random">完全随机</string>
     <string name="quiz_limit_available">最多可输入 %1$d 道题。</string>
     <string name="no_explanation">未提供解析。</string>
+    <string name="grammar_font_settings">语法书字号</string>
+    <string name="grammar_title_font">标题字号（sp）</string>
+    <string name="grammar_body_font">正文字号（sp）</string>
 </resources>
