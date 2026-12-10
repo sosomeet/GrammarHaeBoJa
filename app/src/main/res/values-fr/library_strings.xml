@@ -55,8 +55,7 @@
     <string name="quiz_timeout">Temps écoulé · Bonne réponse %1$s</string>
     <string name="quiz_score">Bonnes réponses %1$d / %2$d</string>
     <string name="right_label">Bonne réponse</string>
-    <string name="picked_label">Votre réponse</string>
-    <string name="explanations_label">Explications des réponses</string>
+    <string name="picked_label">Mauvaise réponse</string>
     <string name="quiz_exit">Mettre fin au test ?</string>
     <string name="quiz_continue">Continuer</string>
     <string name="quiz_end">Terminer</string>
@@ -119,4 +118,6 @@
     <string name="quiz_order">Ordre des questions</string>
     <string name="quiz_order_in_order">Dans l’ordre</string>
     <string name="quiz_order_random">Tout mélanger</string>
+    <string name="quiz_limit_available">Saisissez au maximum %1$d questions.</string>
+    <string name="no_explanation">Aucune explication fournie.</string>
 </resources>

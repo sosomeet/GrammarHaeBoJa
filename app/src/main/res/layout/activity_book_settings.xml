@@ -11,6 +11,7 @@
         <TextView style="@style/SectionText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="24dp" android:text="@string/manage_book" />
         <Button android:id="@+id/updateBookButton" style="@style/SecondaryButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="@string/update_book" />
         <Button android:id="@+id/addWordButton" style="@style/SecondaryButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/add_question" />
+        <Button android:id="@+id/editQuestionButton" style="@style/SecondaryButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/edit_question" />
         <Button android:id="@+id/resetMemorizedButton" style="@style/SecondaryButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/reset_learned" />
         <Button android:id="@+id/renameBookButton" style="@style/SecondaryButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="@string/rename_item" />
         <TextView style="@style/SectionText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="28dp" android:text="@string/recent_quizzes" />

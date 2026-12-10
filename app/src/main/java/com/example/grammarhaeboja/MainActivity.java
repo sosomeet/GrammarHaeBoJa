@@ -25,7 +25,6 @@ import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
-import android.widget.ArrayAdapter;
 import android.widget.BaseAdapter;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -36,8 +35,8 @@ import android.widget.ImageButton;
 import android.widget.LinearLayout;
 import android.widget.ListView;
 import android.widget.ProgressBar;
+import android.widget.RadioGroup;
 import android.widget.SeekBar;
-import android.widget.Spinner;
 import android.widget.ScrollView;
 import android.widget.TextView;
 
@@ -62,19 +61,19 @@ public final class MainActivity extends Activity {
     private static final int UNITS_PER_VOLUME = 10;
     private static final int UNIT_COUNT = 20;
     private static final int UPDATE_FILE = 2;
+    private static final int QUIZ_TIME_STEP_SECONDS = 5;
+    private static final int QUIZ_MAX_TIME_SECONDS = 60;
+    private static final int[] QUIZ_CHOICE_IDS = {R.id.choice1, R.id.choice2, R.id.choice3, R.id.choice4};
     private static final String[] LANGUAGE_CODES = {"ko", "en", "fr", "es", "vi", "ja", "zh"};
     private static final String[] LANGUAGE_NAMES = {"한국어", "English", "Français", "Español", "Tiếng Việt", "日本語", "简体中文"};
     private static final int PURPLE = 0xff9d00ff;
-    private static final int DARK_PURPLE = 0xff7600c2;
     private static final int WHITE = Color.WHITE;
     private static final int BACKGROUND = 0xfff6f7f9;
     private static final int BORDER = 0xffe5e8eb;
     private static final int TEXT = 0xff111111;
     private static final int MUTED = 0xff586473;
     private static final int GREEN = 0xff11643e;
-    private static final int PALE_GREEN = 0xffe4f7ed;
     private static final int RED = 0xff9f3030;
-    private static final int PALE_RED = 0xfffceaea;
 
     private SharedPreferences storage;
     private JSONArray books;
@@ -91,6 +90,9 @@ public final class MainActivity extends Activity {
     private int secondsPerQuestion;
     private long deadline;
     private CountDownTimer timer;
+    private boolean started;
+    private AlertDialog quizExitDialog;
+    private long quizSettingsOpenedAt;
     private boolean importing;
     private boolean selecting;
     private String activeFolder;
@@ -114,10 +116,8 @@ public final class MainActivity extends Activity {
     private SelectionBar grammarSelectionBar;
     private FrameLayout drawerLayer;
     private LinearLayout drawerMenu;
-    private String bookScreen = "detail";
+    private String bookScreen = "quizSetup";
     private Runnable editorBack;
-    private int minimumDetailErrors;
-    private String detailQuery = "";
     private boolean searchOpen;
 
     @Override protected void attachBaseContext(Context base) {
@@ -143,7 +143,7 @@ public final class MainActivity extends Activity {
         } catch (JSONException error) {
             books = new JSONArray();
         }
-        addSampleBookOnce();
+        boolean removedSample = removeLegacySampleBook();
         try {
             unitFolders = new JSONObject(storage.getString("unitFolders", "{}"));
         } catch (JSONException invalid) {
@@ -154,7 +154,7 @@ public final class MainActivity extends Activity {
         } catch (JSONException invalid) {
             unitFlags = new JSONObject();
         }
-        if (state != null) {
+        if (state != null && !removedSample) {
             bookIndex = state.getInt("book", -1);
             if (bookIndex >= bookCount()) bookIndex = -1;
             homePage = state.getInt("homePage");
@@ -165,9 +165,7 @@ public final class MainActivity extends Activity {
             activeGrammarFolder = state.getString("grammarFolder");
             grammarFavoritesOnly = state.getBoolean("grammarFavorites");
             favoritesOnly = state.getBoolean("favorites");
-            bookScreen = state.getString("bookScreen", "detail");
-            minimumDetailErrors = state.getInt("minimumDetailErrors");
-            detailQuery = state.getString("detailQuery", "");
+            bookScreen = state.getString("bookScreen", "quizSetup");
             if (state.getBoolean("importScreen")) {
                 showImportScreen(updateBook);
                 return;
@@ -193,9 +191,11 @@ public final class MainActivity extends Activity {
                 return;
             }
             if (bookIndex >= 0) {
-                if ("settings".equals(bookScreen)) showBookSettings(bookIndex);
-                else if ("quizSetup".equals(bookScreen)) showQuizSetup(bookIndex);
-                else showBookDetail(bookIndex);
+                if ("editor".equals(bookScreen) || "history".equals(bookScreen) || "settings".equals(bookScreen)) {
+                    showBookSettings(bookIndex);
+                } else {
+                    showQuizSetup(bookIndex);
+                }
                 return;
             }
         }
@@ -215,15 +215,14 @@ public final class MainActivity extends Activity {
         state.putBoolean("grammarFavorites", grammarFavoritesOnly);
         state.putBoolean("favorites", favoritesOnly);
         state.putString("bookScreen", bookScreen);
-        state.putInt("minimumDetailErrors", minimumDetailErrors);
-        state.putString("detailQuery", detailQuery);
         state.putIntArray("quiz", quiz);
         state.putInt("index", index);
         state.putInt("picked", picked);
         state.putInt("correct", correct);
         state.putIntArray("answers", answers);
         state.putInt("secondsPerQuestion", secondsPerQuestion);
-        state.putLong("deadline", deadline);
+        state.putLong("deadline", quizSettingsOpenedAt == 0 ? deadline
+                : SystemClock.elapsedRealtime() + Math.max(0, deadline - quizSettingsOpenedAt));
     }
 
     private void screen() {
@@ -253,13 +252,14 @@ public final class MainActivity extends Activity {
         LinearLayout tabs = new LinearLayout(this);
         add(home, tabs, 12);
         Button[] tabButtons = {new Button(this), new Button(this)};
+        int buttonColor = getResources().getColor(R.color.button_primary);
         HomeSlides slides = new HomeSlides(this, page -> {
             homePage = page;
             for (int i = 0; i < tabButtons.length; i++) {
                 boolean active = i == page;
                 tabButtons[i].setSelected(active);
-                tabButtons[i].setTextColor(active ? DARK_PURPLE : MUTED);
-                tabButtons[i].setBackground(active ? shape(0xfff3e3ff, 18, PURPLE)
+                tabButtons[i].setTextColor(active ? TEXT : MUTED);
+                tabButtons[i].setBackground(active ? shape(0xfff3e3ff, 18, buttonColor)
                         : shape(BACKGROUND, 18, BACKGROUND));
             }
         });
@@ -579,7 +579,7 @@ public final class MainActivity extends Activity {
         ImageButton importButton = new ImageButton(this);
         importButton.setBackgroundResource(R.drawable.bg_fab_primary);
         importButton.setImageResource(R.drawable.ic_add_book);
-        importButton.setColorFilter(WHITE);
+        importButton.setColorFilter(TEXT);
         importButton.setContentDescription(getString(R.string.add_workbook));
         importButton.setElevation(dp(6));
         importButton.setEnabled(!importing);
@@ -616,7 +616,7 @@ public final class MainActivity extends Activity {
         Button button = new Button(this, null, android.R.attr.borderlessButtonStyle);
         button.setAllCaps(false);
         button.setText(title);
-        button.setTextColor(DARK_PURPLE);
+        button.setTextColor(TEXT);
         button.setOnClickListener(view -> callback.run());
         row.addView(button, new LinearLayout.LayoutParams(-2, dp(48)));
         return button;
@@ -693,7 +693,7 @@ public final class MainActivity extends Activity {
             entry.setFocusable(true);
             entry.setOnClickListener(view -> {
                 if (selecting && editable) toggleSelection(position);
-                else if (!selecting && !importing) openBookDetail(position);
+                else if (!selecting && !importing) showQuizSetup(position);
             });
             if (editable) entry.setOnLongClickListener(view -> {
                 if (!selecting) {
@@ -1115,7 +1115,7 @@ public final class MainActivity extends Activity {
         return storage.getInt("workbookExplanationFont", fallback);
     }
 
-    private void showDisplaySettings(Runnable refresh) {
+    private AlertDialog showDisplaySettings(Runnable refresh) {
         LinearLayout fields = column();
         fields.setPadding(dp(20), 0, dp(20), 0);
         EditText mainSize = fontInput(fields, R.string.main_font_size, mainFontSize(20));
@@ -1135,6 +1135,7 @@ public final class MainActivity extends Activity {
             refresh.run();
         }));
         dialog.show();
+        return dialog;
     }
 
     private EditText fontInput(LinearLayout fields, int title, int value) {
@@ -1413,148 +1414,33 @@ public final class MainActivity extends Activity {
         return books.optJSONObject(position);
     }
 
-    private void addSampleBookOnce() {
-        if (storage.getBoolean("sampleBookAdded", false)) return;
-        try (BufferedReader reader = new BufferedReader(new InputStreamReader(
-                getAssets().open("sample-book.json"), StandardCharsets.UTF_8))) {
-            StringBuilder content = new StringBuilder();
-            String line;
-            while ((line = reader.readLine()) != null) content.append(line);
-            JSONObject sample = new JSONObject(content.toString());
-            String recent = storage.getString("sampleRecent", "[]");
-            try {
-                sample.put("recent", new JSONArray(recent));
-            } catch (JSONException invalid) {
-                android.util.Log.w("GrammarHaeBoJa", "Unable to load sample quiz history", invalid);
+    private boolean removeLegacySampleBook() {
+        if (storage.getBoolean("sampleBookRemoved", false)) return false;
+        boolean removed = false;
+        if (storage.getBoolean("sampleBookAdded", false)) {
+            for (int i = books.length() - 1; i >= 0; i--) {
+                JSONObject book = books.optJSONObject(i);
+                if (book == null || book.has("createdAt")) continue;
+                boolean isSample = book.optString("name").equals("임시 문제집 · 영문법 맛보기");
+                JSONArray questions = book.optJSONArray("questions");
+                JSONObject first = questions == null ? null : questions.optJSONObject(0);
+                if (isSample || (first != null && first.optString("prompt").endsWith("We ___ that movie last Friday."))) {
+                    books.remove(i);
+                    removed = true;
+                }
             }
-            books.put(sample);
-            storage.edit().putString("books", books.toString()).putBoolean("sampleBookAdded", true).apply();
-        } catch (IOException | JSONException error) {
-            android.util.Log.w("GrammarHaeBoJa", "Unable to load sample workbook", error);
         }
-    }
-
-    private void openBookDetail(int selected) {
-        detailQuery = "";
-        minimumDetailErrors = 0;
-        showBookDetail(selected);
-    }
-
-    private void showBookDetail(int selected) {
-        closeDrawer(false);
-        stopTimer();
-        bookIndex = selected;
-        bookScreen = "detail";
-        quiz = null;
-        JSONObject book = bookAt(selected);
-        JSONArray questions = bookQuestions();
-        setContentView(R.layout.activity_book_detail);
-        ListView list = findViewById(R.id.wordList);
-        View header = getLayoutInflater().inflate(R.layout.header_book_detail, list, false);
-        list.addHeaderView(header, null, false);
-        header.findViewById(R.id.detailBackButton).setOnClickListener(view -> showLibrary());
-        header.findViewById(R.id.bookSettingsButton).setOnClickListener(view -> showBookSettings(selected));
-        TextView title = header.findViewById(R.id.detailBookTitle);
-        title.setText(book.optString("name"));
-        if (book.optBoolean("favorite")) {
-            title.setCompoundDrawablesRelativeWithIntrinsicBounds(0, 0, R.drawable.ic_favorite_rounded, 0);
-            title.setCompoundDrawablePadding(dp(6));
-        }
-        ((TextView) header.findViewById(R.id.detailBookStats)).setText(bookSummary(questions));
-        View exam = header.findViewById(R.id.quizButton);
-        exam.setEnabled(questions.length() > 0);
-        exam.setOnClickListener(view -> showQuizSetup(selected));
-        EditText search = header.findViewById(R.id.searchInput);
-        search.setText(detailQuery);
-        Button wrongFilter = header.findViewById(R.id.wrongFilterButton);
-        TextView result = header.findViewById(R.id.filterResultText);
-        List<Integer> shown = new ArrayList<>();
-        BaseAdapter adapter = new BaseAdapter() {
-            @Override public int getCount() { return shown.size(); }
-            @Override public Integer getItem(int position) { return shown.get(position); }
-            @Override public long getItemId(int position) { return getItem(position); }
-            @Override public View getView(int position, View row, ViewGroup parent) {
-                if (row == null) row = getLayoutInflater().inflate(R.layout.row_question, parent, false);
-                JSONObject question = questions.optJSONObject(getItem(position));
-                TextView prompt = row.findViewById(R.id.wordTerm);
-                prompt.setText(question.optString("prompt"));
-                prompt.setTextSize(mainFontSize(19));
-                TextView answer = row.findViewById(R.id.wordMeaning);
-                answer.setText(question.optJSONArray("choices").optString(question.optInt("answer")));
-                answer.setTextSize(mainFontSize(15));
-                ((TextView) row.findViewById(R.id.wordWrongCount)).setText(
-                        getString(R.string.wrong_count, question.optInt("incorrect")));
-                return row;
-            }
-        };
-        Runnable filter = () -> {
-            shown.clear();
-            String query = detailQuery.trim().toLowerCase(Locale.ROOT);
-            for (int i = 0; i < questions.length(); i++) {
-                JSONObject question = questions.optJSONObject(i);
-                if (question.optInt("incorrect") < minimumDetailErrors) continue;
-                String haystack = question.optString("prompt") + " " + question.optJSONArray("choices")
-                        + " " + question.optJSONArray("explanations");
-                if (haystack.toLowerCase(Locale.ROOT).contains(query)) shown.add(i);
-            }
-            wrongFilter.setText(minimumDetailErrors == 0 ? getString(R.string.filter_wrong)
-                    : getString(R.string.filter_minimum, minimumDetailErrors));
-            result.setText(getString(R.string.filter_summary, shown.size(), questions.length()));
-            adapter.notifyDataSetChanged();
-        };
-        list.setAdapter(adapter);
-        filter.run();
-        search.addTextChangedListener(new TextWatcher() {
-            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
-                detailQuery = s.toString();
-                filter.run();
-            }
-            @Override public void afterTextChanged(Editable s) {}
-        });
-        wrongFilter.setOnClickListener(view -> showWrongFilter(filter));
-        list.setOnItemClickListener((parent, row, position, id) -> {
-            Object item = parent.getItemAtPosition(position);
-            if (item instanceof Integer) {
-                int entry = (Integer) item;
-                editQuestion(selected, entry, () -> showBookDetail(selected));
-            }
-        });
-        list.setOnItemLongClickListener((parent, row, position, id) -> {
-            Object item = parent.getItemAtPosition(position);
-            if (!(item instanceof Integer)) return false;
-            confirmDeleteQuestion(questions, (Integer) item, () -> showBookDetail(selected));
-            return true;
-        });
-        list.requestFocus();
+        android.content.SharedPreferences.Editor edit = storage.edit()
+                .putBoolean("sampleBookRemoved", true).remove("sampleRecent");
+        if (removed) edit.putString("books", books.toString());
+        edit.apply();
+        return removed;
     }
 
     private String bookSummary(JSONArray questions) {
         int learned = 0;
         for (int i = 0; i < questions.length(); i++) if (questions.optJSONObject(i).optBoolean("learned")) learned++;
         return getString(R.string.book_summary, questions.length(), learned, questions.length() - learned);
-    }
-
-    private void showWrongFilter(Runnable refresh) {
-        EditText input = new EditText(this);
-        input.setInputType(InputType.TYPE_CLASS_NUMBER);
-        input.setSingleLine(true);
-        input.setHint("0");
-        if (minimumDetailErrors > 0) input.setText(String.valueOf(minimumDetailErrors));
-        AlertDialog dialog = new AlertDialog.Builder(this).setTitle(R.string.minimum_wrong)
-                .setView(input).setNegativeButton(R.string.cancel_item, null)
-                .setNeutralButton(R.string.filter_reset, (view, which) -> {
-                    minimumDetailErrors = 0;
-                    refresh.run();
-                }).setPositiveButton(android.R.string.ok, null).create();
-        dialog.setOnShowListener(view -> dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(button -> {
-            int minimum = minimumIncorrect(input);
-            if (minimum < 0) { input.setError(getString(R.string.nonnegative_required)); return; }
-            minimumDetailErrors = minimum;
-            refresh.run();
-            dialog.dismiss();
-        }));
-        dialog.show();
     }
 
     private void confirmDeleteQuestion(JSONArray questions, int position, Runnable refresh) {
@@ -1568,104 +1454,94 @@ public final class MainActivity extends Activity {
     }
 
     private void showQuizSetup(int selected) {
+        closeDrawer(false);
         bookIndex = selected;
         bookScreen = "quizSetup";
         quiz = null;
-        screen();
-        topBar(getString(R.string.quiz_title), () -> showBookDetail(selected));
-        label(body, bookAt(bookIndex).optString("name"), 15, MUTED, false, 6);
-        JSONArray questions = bookQuestions();
-        LinearLayout sequence = card(14);
-        label(sequence, getString(R.string.quiz_order), 20, TEXT, true, 0);
-        Spinner orderChoice = new Spinner(this);
-        String[] orderLabels = {getString(R.string.quiz_order_in_order),
-                getString(R.string.quiz_order_random)};
-        ArrayAdapter<String> modes = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, orderLabels);
-        modes.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        orderChoice.setAdapter(modes);
-        orderChoice.setSelection(storage.getBoolean("quizShuffle", storage.getInt("quizQuestionOrder", 0) == 2) ? 1 : 0);
-        orderChoice.setContentDescription(getString(R.string.quiz_order));
-        orderChoice.setMinimumHeight(dp(48));
-        add(sequence, orderChoice, 8);
-        LinearLayout options = card(14);
-        label(options, getString(R.string.quiz_limit), 20, TEXT, true, 0);
-        EditText limit = new EditText(this);
-        limit.setSingleLine(true);
-        limit.setInputType(InputType.TYPE_CLASS_NUMBER);
-        limit.setHint(R.string.quiz_limit_hint);
-        add(options, limit, 8);
-        label(options, getString(R.string.minimum_wrong), 20, TEXT, true, 12);
-        EditText minimumWrong = new EditText(this);
-        minimumWrong.setSingleLine(true);
-        minimumWrong.setInputType(InputType.TYPE_CLASS_NUMBER);
-        minimumWrong.setHint("0");
-        add(options, minimumWrong, 8);
-        LinearLayout timing = card(14);
-        label(timing, getString(R.string.quiz_time), 20, TEXT, true, 0);
-        TextView timeValue = label(timing, getString(R.string.no_time_limit), 16, MUTED, false, 8);
-        SeekBar time = new SeekBar(this);
-        time.setMax(16);
-        time.setProgressTintList(ColorStateList.valueOf(PURPLE));
-        add(timing, time, 4);
+        stopTimer();
+        setContentView(R.layout.activity_quiz_setup);
+        findViewById(R.id.quizSetupBackButton).setOnClickListener(view -> showLibrary());
+        findViewById(R.id.bookSettingsButton).setOnClickListener(view -> showBookSettings(selected));
+        ((TextView) findViewById(R.id.quizBookTitle)).setText(bookAt(selected).optString("name"));
+        RadioGroup order = findViewById(R.id.quizModeGroup);
+        order.check(storage.getBoolean("quizShuffle", storage.getInt("quizQuestionOrder", 0) == 2)
+                ? R.id.modeMeaningToTerm : R.id.modeTermToMeaning);
+        SeekBar time = findViewById(R.id.quizTimeSeekBar);
+        TextView timeValue = findViewById(R.id.quizTimeValue);
+        time.setMax(QUIZ_MAX_TIME_SECONDS / QUIZ_TIME_STEP_SECONDS);
+        ((TextView) findViewById(R.id.quizMaxTime)).setText(getString(R.string.time_seconds, QUIZ_MAX_TIME_SECONDS));
+        timeValue.setText(R.string.no_time_limit);
         time.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override public void onProgressChanged(SeekBar seekBar, int value, boolean fromUser) {
-                timeValue.setText(value == 0 ? getString(R.string.no_time_limit) : getString(R.string.time_seconds, value + 4));
+                timeValue.setText(value == 0 ? getString(R.string.no_time_limit)
+                        : getString(R.string.time_seconds, value * QUIZ_TIME_STEP_SECONDS));
             }
             @Override public void onStartTrackingTouch(SeekBar seekBar) {}
             @Override public void onStopTrackingTouch(SeekBar seekBar) {}
         });
-        TextView available = label(options, "", 15, MUTED, false, 8);
-        Runnable updateCount = () -> {
-            int count = 0;
-            int minimum = minimumIncorrect(minimumWrong);
-            for (int i = 0; i < questions.length(); i++) {
-                JSONObject question = questions.optJSONObject(i);
-                if (minimum >= 0 && question.optInt("incorrect") >= minimum) count++;
-            }
-            available.setText(getString(R.string.available_questions, count));
+
+        EditText minimumInput = findViewById(R.id.quizMinIncorrectInput);
+        EditText maximumInput = findViewById(R.id.quizMaxQuestionsInput);
+        minimumInput.setText("0");
+        TextView available = findViewById(R.id.quizAvailableCount);
+        JSONArray questions = bookQuestions();
+        Runnable updateAvailable = () -> {
+            int minimum = minimumIncorrect(minimumInput);
+            available.setText(minimum < 0 ? getString(R.string.nonnegative_required)
+                    : getString(R.string.available_questions, eligibleQuestions(questions, minimum).size()));
         };
-        minimumWrong.addTextChangedListener(new TextWatcher() {
+        minimumInput.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
-            @Override public void onTextChanged(CharSequence s, int start, int before, int count) { updateCount.run(); }
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
+                updateAvailable.run();
+            }
             @Override public void afterTextChanged(Editable s) {}
         });
-        updateCount.run();
-        Button start = action(body, getString(R.string.quiz_start), WHITE, PURPLE, 20, () -> {
-            int maximum = questions.length();
-            String value = limit.getText().toString().trim();
-            if (!value.isEmpty()) {
-                try {
-                    maximum = Integer.parseInt(value);
-                    if (maximum < 1) throw new NumberFormatException();
-                } catch (NumberFormatException invalid) {
-                    limit.setError(getString(R.string.positive_required));
-                    return;
-                }
-            }
-            int minimum = minimumIncorrect(minimumWrong);
+        updateAvailable.run();
+
+        View start = findViewById(R.id.startQuizButton);
+        start.setOnClickListener(view -> {
+            int minimum = minimumIncorrect(minimumInput);
             if (minimum < 0) {
-                minimumWrong.setError(getString(R.string.nonnegative_required));
+                minimumInput.setError(getString(R.string.nonnegative_required));
                 return;
             }
-            List<Integer> eligible = new ArrayList<>();
-            for (int i = 0; i < questions.length(); i++) {
-                JSONObject question = questions.optJSONObject(i);
-                if (question.optInt("incorrect") >= minimum) eligible.add(i);
-            }
+            List<Integer> eligible = eligibleQuestions(questions, minimum);
             if (eligible.isEmpty()) {
                 new AlertDialog.Builder(this).setMessage(R.string.no_eligible)
                         .setPositiveButton(android.R.string.ok, null).show();
                 return;
             }
-            boolean shuffle = orderChoice.getSelectedItemPosition() == 1;
+            int count = eligible.size();
+            if (maximumInput.length() != 0) {
+                count = minimumIncorrect(maximumInput);
+                if (count < 1) {
+                    maximumInput.setError(getString(R.string.positive_required));
+                    return;
+                }
+                if (count > eligible.size()) {
+                    maximumInput.setError(getString(R.string.quiz_limit_available, eligible.size()));
+                    return;
+                }
+            }
+            boolean shuffle = order.getCheckedRadioButtonId() == R.id.modeMeaningToTerm;
             if (shuffle) Collections.shuffle(eligible);
             storage.edit().putBoolean("quizShuffle", shuffle).apply();
-            quiz = new int[Math.min(maximum, eligible.size())];
-            for (int i = 0; i < quiz.length; i++) quiz[i] = eligible.get(i);
-            secondsPerQuestion = time.getProgress() == 0 ? 0 : time.getProgress() + 4;
+            quiz = new int[count];
+            for (int i = 0; i < count; i++) quiz[i] = eligible.get(i);
+            secondsPerQuestion = time.getProgress() * QUIZ_TIME_STEP_SECONDS;
+            InputMethodManager keyboard = (InputMethodManager) getSystemService(INPUT_METHOD_SERVICE);
+            if (keyboard != null) keyboard.hideSoftInputFromWindow(view.getWindowToken(), 0);
             startQuiz();
         });
-        start.setEnabled(questions.length() > 0);
+    }
+
+    private List<Integer> eligibleQuestions(JSONArray questions, int minimum) {
+        List<Integer> eligible = new ArrayList<>();
+        for (int i = 0; i < questions.length(); i++) {
+            if (questions.optJSONObject(i).optInt("incorrect") >= minimum) eligible.add(i);
+        }
+        return eligible;
     }
 
     private int minimumIncorrect(EditText field) {
@@ -1688,7 +1564,7 @@ public final class MainActivity extends Activity {
         TextView title = findViewById(R.id.settingsBookTitle);
         title.setText(book.optString("name"));
         ((TextView) findViewById(R.id.settingsBookStats)).setText(bookSummary(questions));
-        findViewById(R.id.bookSettingsBackButton).setOnClickListener(view -> showBookDetail(position));
+        findViewById(R.id.bookSettingsBackButton).setOnClickListener(view -> showQuizSetup(position));
         findViewById(R.id.bookFontSettingsButton).setOnClickListener(view ->
                 showDisplaySettings(() -> showBookSettings(position)));
         bindSettingsAction(R.id.renameBookButton, true, () ->
@@ -1702,6 +1578,15 @@ public final class MainActivity extends Activity {
         });
         bindSettingsAction(R.id.addWordButton, true,
                 () -> editQuestion(position, -1, () -> showBookSettings(position)));
+        bindSettingsAction(R.id.editQuestionButton, questions.length() > 0, () -> {
+            String[] prompts = new String[questions.length()];
+            for (int i = 0; i < prompts.length; i++) {
+                prompts[i] = (i + 1) + ". " + questions.optJSONObject(i).optString("prompt");
+            }
+            new AlertDialog.Builder(this).setTitle(R.string.edit_question)
+                    .setItems(prompts, (dialog, entry) -> editQuestion(position, entry, () -> showBookSettings(position)))
+                    .setNegativeButton(R.string.cancel_item, null).show();
+        });
         bindSettingsAction(R.id.resetMemorizedButton, true, () ->
                 new AlertDialog.Builder(this).setMessage(R.string.reset_learned_confirm)
                         .setNegativeButton(R.string.cancel_item, null)
@@ -1766,10 +1651,15 @@ public final class MainActivity extends Activity {
             if (answers[i] == answer) continue;
             JSONObject mistake = new JSONObject();
             JSONArray choices = question.optJSONArray("choices");
+            JSONArray explanations = question.optJSONArray("explanations");
             put(mistake, "prompt", question.optString("prompt"));
             put(mistake, "answer", choices.optString(answer));
-            if (answers[i] >= 0) put(mistake, "picked", choices.optString(answers[i]));
-            put(mistake, "explanation", question.optJSONArray("explanations").optString(answer));
+            put(mistake, "explanation", explanations.optString(answer));
+            int selected = answers[i];
+            if (selected >= 0) {
+                put(mistake, "picked", choices.optString(selected));
+                put(mistake, "pickedExplanation", explanations.optString(selected));
+            }
             mistakes.put(mistake);
         }
         return mistakes;
@@ -1815,7 +1705,7 @@ public final class MainActivity extends Activity {
         learned.setText(R.string.learned);
         learned.setChecked(original.optBoolean("learned"));
         add(body, learned, 8);
-        action(body, getString(R.string.save_item), WHITE, PURPLE, 8, () -> {
+        action(body, getString(R.string.save_item), R.style.PrimaryButton, 8, () -> {
             String promptText = prompt.getText().toString().trim();
             if (promptText.isEmpty()) { prompt.setError(getString(R.string.prompt_required)); prompt.requestFocus(); return; }
             JSONArray choicesJson = new JSONArray();
@@ -1837,7 +1727,7 @@ public final class MainActivity extends Activity {
             saveBookChanges(bookAt(position));
             goBack.run();
         });
-        if (entry >= 0) action(body, getString(R.string.delete_item), RED, WHITE, 8,
+        if (entry >= 0) action(body, getString(R.string.delete_item), R.style.DangerButton, 8,
                 () -> confirmDeleteQuestion(questions, entry, goBack));
     }
 
@@ -1852,74 +1742,99 @@ public final class MainActivity extends Activity {
     }
 
     private void showQuestion() {
-        screen();
-        topBar((index + 1) + " / " + quiz.length, this::confirmExit);
-        ProgressBar progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
+        stopTimer();
+        setContentView(R.layout.activity_quiz);
+        findViewById(R.id.quizBackButton).setOnClickListener(view -> confirmExit());
+        findViewById(R.id.quizFontSettingsButton).setOnClickListener(view -> showQuizFontSettings());
+        ((TextView) findViewById(R.id.quizProgressText)).setText((index + 1) + " / " + quiz.length);
+        ProgressBar progress = findViewById(R.id.quizProgressBar);
         progress.setMax(quiz.length);
         progress.setProgress(index + 1);
-        progress.setProgressTintList(ColorStateList.valueOf(PURPLE));
-        progress.setProgressBackgroundTintList(ColorStateList.valueOf(BORDER));
-        LinearLayout.LayoutParams bar = new LinearLayout.LayoutParams(-1, dp(6));
-        bar.topMargin = dp(12);
-        body.addView(progress, bar);
 
         JSONObject question = bookQuestions().optJSONObject(quiz[index]);
-        int answer = question.optInt("answer");
-        if (secondsPerQuestion > 0 && picked == -1) {
-            if (deadline == 0) deadline = SystemClock.elapsedRealtime() + secondsPerQuestion * 1000L;
-            TextView countdown = label(body, "", 15, DARK_PURPLE, true, 5);
-            timer = new CountDownTimer(Math.max(1, deadline - SystemClock.elapsedRealtime()), 200) {
-                @Override public void onTick(long millis) {
-                    countdown.setText(getString(R.string.time_seconds, (millis + 999) / 1000));
-                }
-                @Override public void onFinish() { grade(-2); }
-            }.start();
+        TextView prompt = findViewById(R.id.quizPromptText);
+        prompt.setText(question.optString("prompt"));
+        prompt.setTextSize(mainFontSize(31));
+        renderQuizChoices(question);
+
+        TextView countdown = findViewById(R.id.quizTimerText);
+        countdown.setVisibility(secondsPerQuestion > 0 && picked == -1 ? View.VISIBLE : View.GONE);
+        if (countdown.getVisibility() == View.VISIBLE) {
+            long now = SystemClock.elapsedRealtime();
+            if (deadline == 0) deadline = now + secondsPerQuestion * 1000L;
+            setCountdownText(countdown, deadline - now);
         }
-        LinearLayout prompt = card(10);
-        prompt.setGravity(Gravity.CENTER);
-        prompt.setMinimumHeight(dp(152));
-        TextView promptText = label(prompt, question.optString("prompt"), mainFontSize(26), TEXT, true, 0);
-        promptText.setGravity(Gravity.CENTER);
+        if (picked != -1) showQuizFeedback(question);
+        resumeQuizTiming();
+    }
+
+    private void renderQuizChoices(JSONObject question) {
+        int answer = question.optInt("answer");
         JSONArray choices = question.optJSONArray("choices");
-        for (int i = 0; i < choices.length(); i++) {
-            int choice = i;
+        for (int i = 0; i < QUIZ_CHOICE_IDS.length; i++) {
+            final int choice = i;
             boolean right = picked != -1 && choice == answer;
             boolean wrong = picked == choice && choice != answer;
-            String suffix = right || wrong ? "  ·  " + getString(right ? R.string.right_label : R.string.picked_label) : "";
-            Runnable select = picked == -1 ? () -> grade(choice) : null;
-            Button option = action(body, "ABCD".charAt(choice) + "    " + choices.optString(choice) + suffix,
-                    right ? GREEN : wrong ? RED : TEXT, right ? PALE_GREEN : wrong ? PALE_RED : WHITE,
-                    choice == 0 ? 12 : 8, select);
-            option.setMinHeight(dp(56));
+            Button option = findViewById(QUIZ_CHOICE_IDS[i]);
+            String caption = "ABCD".charAt(choice) + "    " + choices.optString(choice);
+            if (right || wrong) caption += "  ·  " + getString(right ? R.string.right_label : R.string.picked_label);
+            option.setText(caption);
             option.setTextSize(mainFontSize(16));
-            if (select != null) option.setBackgroundResource(R.drawable.bg_choice_default);
+            option.setBackgroundResource(right ? R.drawable.bg_choice_correct
+                    : wrong ? R.drawable.bg_choice_wrong : R.drawable.bg_choice_default);
+            if (picked == -1) option.setOnClickListener(view -> grade(choice));
+            else option.setClickable(false);
         }
-        if (picked != -1) {
-            LinearLayout feedback = card(12);
-            label(feedback, picked == answer ? getString(R.string.quiz_correct)
-                            : getString(picked == -2 ? R.string.quiz_timeout : R.string.quiz_wrong, "ABCD".charAt(answer)),
-                    18, picked == answer ? GREEN : RED, true, 0);
-            JSONArray explanations = question.optJSONArray("explanations");
-            boolean hasExplanation = false;
-            for (int i = 0; i < explanations.length(); i++) {
-                String explanation = explanations.optString(i);
-                if (explanation.isEmpty()) continue;
-                if (!hasExplanation) label(feedback, getString(R.string.explanations_label), 15, TEXT, true, 10);
-                hasExplanation = true;
-                label(feedback, "ABCD".charAt(i) + "   " + explanation,
-                        explanationFontSize(15), i == answer ? GREEN : MUTED, false, 7);
+    }
+
+    private void showQuizFeedback(JSONObject question) {
+        int answer = question.optInt("answer");
+        LinearLayout feedback = card(findViewById(R.id.quizFeedback), 12);
+        JSONArray explanations = question.optJSONArray("explanations");
+        for (int i = 0; i < explanations.length(); i++) {
+            if (i != answer && i != picked) continue;
+            String explanation = explanations.optString(i);
+            if (explanation.isEmpty()) explanation = getString(R.string.no_explanation);
+            label(feedback, "ABCD".charAt(i) + "   " + explanation, explanationFontSize(15),
+                    i == answer ? GREEN : RED, false, 7);
+        }
+
+        ImageButton next = findViewById(R.id.quizNextButton);
+        String actionLabel = getString(index + 1 == quiz.length ? R.string.quiz_results : R.string.quiz_next);
+        next.setContentDescription(actionLabel);
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) next.setTooltipText(actionLabel);
+        next.setOnClickListener(view -> advanceQuiz());
+        next.setVisibility(View.VISIBLE);
+
+        ScrollView quizScroll = findViewById(R.id.quizScroll);
+        FrameLayout.LayoutParams buttonLayout = (FrameLayout.LayoutParams) next.getLayoutParams();
+        quizScroll.setPadding(0, 0, 0, buttonLayout.height + buttonLayout.bottomMargin);
+    }
+
+    private void showQuizFontSettings() {
+        boolean timed = picked == -1 && secondsPerQuestion > 0;
+        if (timed) {
+            quizSettingsOpenedAt = SystemClock.elapsedRealtime();
+            stopTimer();
+        }
+        ScrollView currentScroll = findViewById(R.id.quizScroll);
+        showDisplaySettings(() -> {}).setOnDismissListener(dialog -> {
+            if (timed) {
+                deadline += SystemClock.elapsedRealtime() - quizSettingsOpenedAt;
+                quizSettingsOpenedAt = 0;
             }
-            action(body, getString(index + 1 == quiz.length ? R.string.quiz_results : R.string.quiz_next),
-                    WHITE, PURPLE, 12, () -> {
-                        index++;
-                        picked = -1;
-                        deadline = 0;
-                        if (index == quiz.length) {
-                            saveQuizHistory();
-                            showResult();
-                        }
-                        else showQuestion();
-                    });
+            int scrollY = currentScroll.getScrollY();
+            showQuestion();
+            ScrollView updatedScroll = findViewById(R.id.quizScroll);
+            updatedScroll.post(() -> updatedScroll.scrollTo(0, scrollY));
+        });
+    }
+
+    private void showAnswerExplanation(LinearLayout parent, int title, String choice, String explanation, int color) {
+        label(parent, getString(title) + " · " + choice, mainFontSize(15), TEXT, true, 8);
+        if (explanation != null) {
+            label(parent, explanation.isEmpty() ? getString(R.string.no_explanation) : explanation,
+                    explanationFontSize(15), color, false, 4);
         }
     }
 
@@ -1934,9 +1849,38 @@ public final class MainActivity extends Activity {
         String counter = right ? "correct" : "incorrect";
         put(question, counter, question.optInt(counter) + 1);
         saveBookChanges(bookAt(bookIndex));
-        int position = scroll.getScrollY();
-        showQuestion();
-        scroll.post(() -> scroll.scrollTo(0, position));
+        renderQuizChoices(question);
+        findViewById(R.id.quizTimerText).setVisibility(View.GONE);
+        showQuizFeedback(question);
+    }
+
+    private void setCountdownText(TextView countdown, long millis) {
+        countdown.setText(getString(R.string.time_seconds, (Math.max(0, millis) + 999) / 1000));
+    }
+
+    private void resumeQuizTiming() {
+        if (!started || quiz == null || index >= quiz.length || quizExitDialog != null
+                || quizSettingsOpenedAt != 0 || picked != -1 || secondsPerQuestion == 0 || timer != null) return;
+        TextView countdown = findViewById(R.id.quizTimerText);
+        long remaining = Math.max(1, deadline - SystemClock.elapsedRealtime());
+        timer = new CountDownTimer(remaining, 200) {
+            @Override public void onTick(long millis) { setCountdownText(countdown, millis); }
+            @Override public void onFinish() { grade(-2); }
+        };
+        timer.start();
+    }
+
+    private void advanceQuiz() {
+        if (!started || quizExitDialog != null || quiz == null || picked == -1 || index >= quiz.length) return;
+        index++;
+        picked = -1;
+        deadline = 0;
+        if (index == quiz.length) {
+            saveQuizHistory();
+            showResult();
+        } else {
+            showQuestion();
+        }
     }
 
     private void stopTimer() {
@@ -1948,12 +1892,12 @@ public final class MainActivity extends Activity {
 
     @Override protected void onStart() {
         super.onStart();
-        if (quiz != null && index < quiz.length && picked == -1 && secondsPerQuestion > 0 && timer == null) {
-            showQuestion();
-        }
+        started = true;
+        resumeQuizTiming();
     }
 
     @Override protected void onStop() {
+        started = false;
         stopTimer();
         super.onStop();
     }
@@ -1968,7 +1912,7 @@ public final class MainActivity extends Activity {
             quiz = new int[missed.size()];
             for (int i = 0; i < missed.size(); i++) quiz[i] = missed.get(i);
             startQuiz();
-        }, () -> showBookDetail(bookIndex));
+        }, () -> showQuizSetup(bookIndex));
     }
 
     private void renderQuizResult(int score, int total, JSONArray mistakes, Runnable retry, Runnable review, Runnable back) {
@@ -1987,25 +1931,32 @@ public final class MainActivity extends Activity {
                 row.setBackgroundResource(R.drawable.bg_card);
                 JSONObject mistake = getItem(position);
                 label(row, mistake.optString("prompt"), mainFontSize(16), TEXT, true, 0);
-                label(row, getString(R.string.right_label) + " · " + mistake.optString("answer"),
-                        mainFontSize(15), GREEN, false, 6);
+                showAnswerExplanation(row, R.string.right_label, mistake.optString("answer"),
+                        mistake.optString("explanation"), GREEN);
                 String selected = mistake.optString("picked");
-                if (!selected.isEmpty()) label(row, getString(R.string.picked_label) + " · " + selected,
-                        mainFontSize(15), RED, false, 4);
-                String explanation = mistake.optString("explanation");
-                if (!explanation.isEmpty()) label(row, explanation, explanationFontSize(15), MUTED, false, 6);
+                if (!selected.isEmpty()) {
+                    showAnswerExplanation(row, R.string.picked_label, selected,
+                            mistake.optString("pickedExplanation", null), RED);
+                }
                 return row;
             }
         });
         bindSettingsAction(R.id.reviewWrongButton, review != null, review);
         bindSettingsAction(R.id.retryQuizButton, retry != null, retry);
-        findViewById(R.id.backToBookButton).setOnClickListener(view -> back.run());
+        Button backButton = findViewById(R.id.backToBookButton);
+        backButton.setText(quiz == null ? R.string.book_settings : R.string.quiz_settings);
+        backButton.setOnClickListener(view -> back.run());
     }
 
     private void confirmExit() {
-        new AlertDialog.Builder(this).setMessage(R.string.quiz_exit)
+        quizExitDialog = new AlertDialog.Builder(this).setMessage(R.string.quiz_exit)
                 .setNegativeButton(R.string.quiz_continue, null)
-                .setPositiveButton(R.string.quiz_end, (dialog, which) -> showQuizSetup(bookIndex)).show();
+                .setPositiveButton(R.string.quiz_end, (dialog, which) -> showQuizSetup(bookIndex)).create();
+        quizExitDialog.setOnDismissListener(dialog -> {
+            quizExitDialog = null;
+            resumeQuizTiming();
+        });
+        quizExitDialog.show();
     }
 
     @Override public void onBackPressed() {
@@ -2018,10 +1969,10 @@ public final class MainActivity extends Activity {
             else showLibrary();
         }
         else if (quiz != null && index < quiz.length) confirmExit();
-        else if (quiz != null) showBookDetail(bookIndex);
+        else if (quiz != null) showQuizSetup(bookIndex);
         else if (bookIndex >= 0 && "editor".equals(bookScreen) && editorBack != null) editorBack.run();
         else if (bookIndex >= 0 && "history".equals(bookScreen)) showBookSettings(bookIndex);
-        else if (bookIndex >= 0 && !"detail".equals(bookScreen)) showBookDetail(bookIndex);
+        else if (bookIndex >= 0 && "settings".equals(bookScreen)) showQuizSetup(bookIndex);
         else if (bookIndex >= 0 || unit > 0) showLibrary();
         else if (homePage == 1 && grammarSelecting) cancelSelection(true);
         else if (homePage == 0 && selecting) cancelSelection(false);
@@ -2077,32 +2028,11 @@ public final class MainActivity extends Activity {
         return text;
     }
 
-    private Button action(LinearLayout parent, String value, int text, int fill, int top, Runnable callback) {
-        Button button = new Button(this);
+    private void action(LinearLayout parent, String value, int style, int top, Runnable callback) {
+        Button button = new Button(this, null, 0, style);
         button.setText(value);
-        button.setAllCaps(false);
-        button.setTextColor(text);
-        button.setTextSize(16);
-        button.setGravity(android.view.Gravity.START | android.view.Gravity.CENTER_VERTICAL);
-        button.setMinimumHeight(dp(52));
-        button.setPadding(dp(14), dp(10), dp(14), dp(10));
-        button.setStateListAnimator(null);
-        GradientDrawable background = shape(fill, 18, fill == WHITE ? BORDER : fill);
-        if (callback == null) {
-            button.setBackground(background);
-            button.setClickable(false);
-        } else {
-            if (fill == PURPLE) {
-                button.setBackgroundResource(R.drawable.bg_button_primary);
-                button.setGravity(Gravity.CENTER);
-                button.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
-            } else {
-                button.setBackground(new RippleDrawable(ColorStateList.valueOf(0x309d00ff), background, null));
-            }
-            button.setOnClickListener(view -> callback.run());
-        }
+        button.setOnClickListener(view -> callback.run());
         add(parent, button, top);
-        return button;
     }
 
     private GradientDrawable shape(int fill, int radius, int stroke) {

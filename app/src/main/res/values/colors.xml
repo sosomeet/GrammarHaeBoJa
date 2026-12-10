@@ -1,12 +1,16 @@
 <resources>
     <color name="primary">#9D00FF</color>
+    <color name="button_primary">#BD93FF</color>
     <color name="primary_soft">#F3E3FF</color>
     <color name="surface">#FFFFFF</color>
     <color name="surface_alt">#F2F4F6</color>
     <color name="border">#E5E8EB</color>
     <color name="text_primary">#111111</color>
     <color name="text_secondary">#6B7684</color>
+    <color name="text_tertiary">#757F8A</color>
     <color name="background">#F6F7F9</color>
     <color name="danger">#9F3030</color>
     <color name="danger_soft">#FCEAEA</color>
+    <color name="success">#11643E</color>
+    <color name="success_soft">#E4F7ED</color>
 </resources>

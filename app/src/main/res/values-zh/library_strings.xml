@@ -55,8 +55,7 @@
     <string name="quiz_timeout">时间到 · 正确选项 %1$s</string>
     <string name="quiz_score">答对 %1$d / %2$d</string>
     <string name="right_label">正确答案</string>
-    <string name="picked_label">我的答案</string>
-    <string name="explanations_label">选项解析</string>
+    <string name="picked_label">错误答案</string>
     <string name="quiz_exit">结束本次测试？</string>
     <string name="quiz_continue">继续答题</string>
     <string name="quiz_end">结束</string>
@@ -119,4 +118,6 @@
     <string name="quiz_order">出题顺序</string>
     <string name="quiz_order_in_order">按顺序</string>
     <string name="quiz_order_random">完全随机</string>
+    <string name="quiz_limit_available">最多可输入 %1$d 道题。</string>
+    <string name="no_explanation">未提供解析。</string>
 </resources>

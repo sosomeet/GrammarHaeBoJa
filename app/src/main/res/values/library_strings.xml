@@ -49,14 +49,13 @@
     <string name="update_book">Excel로 문제집 갱신</string>
     <string name="book_settings">문제집 설정</string>
     <string name="quiz_time">문제당 제한시간</string>
-    <string name="no_time_limit">시간 제한 없음</string>
+    <string name="no_time_limit">무제한</string>
     <string name="time_seconds">%1$d초</string>
     <string name="quiz_wrong">오답입니다 · 정답 %1$s</string>
     <string name="quiz_timeout">시간 초과 · 정답 %1$s</string>
     <string name="quiz_score">정답 %1$d / %2$d</string>
     <string name="right_label">정답</string>
-    <string name="picked_label">내 답</string>
-    <string name="explanations_label">선지별 해설</string>
+    <string name="picked_label">오답</string>
     <string name="quiz_exit">진행 중인 시험을 종료할까요?</string>
     <string name="quiz_continue">계속 풀기</string>
     <string name="quiz_end">종료</string>
@@ -119,4 +118,6 @@
     <string name="quiz_order">시험 문제 순서</string>
     <string name="quiz_order_in_order">순서대로</string>
     <string name="quiz_order_random">완전 무작위</string>
+    <string name="quiz_limit_available">최대 %1$d문제까지 입력할 수 있습니다.</string>
+    <string name="no_explanation">등록된 해설이 없습니다.</string>
 </resources>

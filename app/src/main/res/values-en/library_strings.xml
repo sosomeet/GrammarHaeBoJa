@@ -55,8 +55,7 @@
     <string name="quiz_timeout">Time expired · Correct answer %1$s</string>
     <string name="quiz_score">Correct %1$d / %2$d</string>
     <string name="right_label">Correct answer</string>
-    <string name="picked_label">Your answer</string>
-    <string name="explanations_label">Answer explanations</string>
+    <string name="picked_label">Incorrect answer</string>
     <string name="quiz_exit">End this quiz?</string>
     <string name="quiz_continue">Keep going</string>
     <string name="quiz_end">End</string>
@@ -119,4 +118,6 @@
     <string name="quiz_order">Question order</string>
     <string name="quiz_order_in_order">In order</string>
     <string name="quiz_order_random">Shuffle all</string>
+    <string name="quiz_limit_available">Enter at most %1$d questions.</string>
+    <string name="no_explanation">No explanation was provided.</string>
 </resources>

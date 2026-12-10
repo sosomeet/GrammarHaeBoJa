@@ -55,8 +55,7 @@
     <string name="quiz_timeout">Hết giờ · Đáp án đúng %1$s</string>
     <string name="quiz_score">Đúng %1$d / %2$d</string>
     <string name="right_label">Đáp án đúng</string>
-    <string name="picked_label">Câu trả lời của bạn</string>
-    <string name="explanations_label">Giải thích đáp án</string>
+    <string name="picked_label">Đáp án sai</string>
     <string name="quiz_exit">Kết thúc bài kiểm tra?</string>
     <string name="quiz_continue">Tiếp tục</string>
     <string name="quiz_end">Kết thúc</string>
@@ -119,4 +118,6 @@
     <string name="quiz_order">Thứ tự câu hỏi</string>
     <string name="quiz_order_in_order">Theo thứ tự</string>
     <string name="quiz_order_random">Xáo trộn tất cả</string>
+    <string name="quiz_limit_available">Nhập tối đa %1$d câu hỏi.</string>
+    <string name="no_explanation">Không có lời giải thích.</string>
 </resources>
