@@ -87,6 +87,7 @@ public final class MainActivity extends Activity {
     private int picked = -1;
     private int correct;
     private int[] answers;
+    private boolean[] reversedGrades;
     private int[] choiceOrder;
     private int[] quizChoiceOrders;
     private static final int MARKED_WRONG = -3;
@@ -185,6 +186,8 @@ public final class MainActivity extends Activity {
                 secondsPerQuestion = state.getInt("secondsPerQuestion");
                 deadline = state.getLong("deadline");
                 answers = state.getIntArray("answers");
+                reversedGrades = state.getBooleanArray("reversedGrades");
+                if (reversedGrades == null) reversedGrades = new boolean[quiz.length];
                 choiceOrder = state.getIntArray("choiceOrder");
                 if (choiceOrder == null) choiceOrder = new int[] {0, 1, 2, 3};
                 quizChoiceOrders = state.getIntArray("quizChoiceOrders");
@@ -235,6 +238,7 @@ public final class MainActivity extends Activity {
         state.putInt("picked", picked);
         state.putInt("correct", correct);
         state.putIntArray("answers", answers);
+        state.putBooleanArray("reversedGrades", reversedGrades);
         state.putIntArray("choiceOrder", choiceOrder);
         state.putIntArray("quizChoiceOrders", quizChoiceOrders);
         state.putInt("secondsPerQuestion", secondsPerQuestion);
@@ -1770,7 +1774,7 @@ public final class MainActivity extends Activity {
         for (int i = 0; i < quiz.length; i++) {
             JSONObject question = bookQuestions().optJSONObject(quiz[i]);
             int answer = question.optInt("answer");
-            if (answers[i] == answer) continue;
+            if (isGradedCorrect(i, answer)) continue;
             JSONObject mistake = new JSONObject();
             JSONArray choices = question.optJSONArray("choices");
             JSONArray explanations = question.optJSONArray("explanations");
@@ -1778,7 +1782,7 @@ public final class MainActivity extends Activity {
             put(mistake, "answer", choices.optString(answer));
             put(mistake, "explanation", explanations.optString(answer));
             int selected = answers[i];
-            if (selected >= 0) {
+            if (selected >= 0 && selected != answer) {
                 put(mistake, "picked", choices.optString(selected));
                 put(mistake, "pickedExplanation", explanations.optString(selected));
             }
@@ -1859,6 +1863,7 @@ public final class MainActivity extends Activity {
         correct = 0;
         deadline = 0;
         answers = new int[quiz.length];
+        reversedGrades = new boolean[quiz.length];
         java.util.Arrays.fill(answers, -1);
         prepareQuizChoiceOrders();
         showQuestion();
@@ -1944,20 +1949,19 @@ public final class MainActivity extends Activity {
             label(feedback, "ABCD".charAt(i) + "   " + explanation, explanationFontSize(15),
                     choice == answer ? GREEN : RED, false, 7);
         }
-        if (picked == answer) {
-            action(feedback, getString(R.string.quiz_mark_wrong), R.style.DangerButton, 10, () -> {
-                if (picked != answer) return;
-                picked = MARKED_WRONG;
-                answers[index] = MARKED_WRONG;
-                correct--;
-                put(question, "correct", Math.max(0, question.optInt("correct") - 1));
-                put(question, "incorrect", question.optInt("incorrect") + 1);
-                saveBookChanges(bookAt(bookIndex));
-                showQuizFeedback(question);
-            });
-        } else if (picked == MARKED_WRONG) {
-            label(feedback, getString(R.string.quiz_marked_wrong), 14, RED, true, 10);
+        boolean gradedCorrect = isGradedCorrect(index, answer);
+        if (reversedGrades[index] || picked == MARKED_WRONG) {
+            label(feedback, getString(gradedCorrect ? R.string.quiz_marked_correct : R.string.quiz_marked_wrong),
+                    14, gradedCorrect ? GREEN : RED, true, 10);
         }
+        Button markCorrect = action(feedback, getString(R.string.quiz_mark_correct), R.style.PrimaryButton, 10,
+                () -> changeQuizGrade(question, true));
+        markCorrect.setEnabled(!gradedCorrect);
+        markCorrect.setAlpha(gradedCorrect ? 0.55f : 1f);
+        Button markWrong = action(feedback, getString(R.string.quiz_mark_wrong), R.style.DangerButton, 8,
+                () -> changeQuizGrade(question, false));
+        markWrong.setEnabled(gradedCorrect);
+        markWrong.setAlpha(gradedCorrect ? 1f : 0.55f);
 
         ImageButton next = findViewById(R.id.quizNextButton);
         String actionLabel = getString(index + 1 == quiz.length ? R.string.quiz_results : R.string.quiz_next);
@@ -1972,6 +1976,22 @@ public final class MainActivity extends Activity {
         ScrollView quizScroll = findViewById(R.id.quizScroll);
         FrameLayout.LayoutParams buttonLayout = (FrameLayout.LayoutParams) button.getLayoutParams();
         quizScroll.setPadding(0, 0, 0, buttonLayout.height + buttonLayout.bottomMargin);
+    }
+
+    private boolean isGradedCorrect(int position, int answer) {
+        return (answers[position] == answer) != reversedGrades[position];
+    }
+
+    private void changeQuizGrade(JSONObject question, boolean markCorrect) {
+        if (isGradedCorrect(index, question.optInt("answer")) == markCorrect) return;
+        reversedGrades[index] = !reversedGrades[index];
+        correct += markCorrect ? 1 : -1;
+        String gained = markCorrect ? "correct" : "incorrect";
+        String lost = markCorrect ? "incorrect" : "correct";
+        put(question, gained, question.optInt(gained) + 1);
+        put(question, lost, Math.max(0, question.optInt(lost) - 1));
+        saveBookChanges(bookAt(bookIndex));
+        showQuizFeedback(question);
     }
 
     private void showQuizFontSettings() {
@@ -2068,7 +2088,7 @@ public final class MainActivity extends Activity {
         List<Integer> missed = new ArrayList<>();
         for (int i = 0; i < quiz.length; i++) {
             JSONObject question = bookQuestions().optJSONObject(quiz[i]);
-            if (answers[i] != question.optInt("answer")) missed.add(quiz[i]);
+            if (!isGradedCorrect(i, question.optInt("answer"))) missed.add(quiz[i]);
         }
         renderQuizResult(correct, quiz.length, quizMistakes(), this::startQuiz, missed.isEmpty() ? null : () -> {
             quiz = new int[missed.size()];
@@ -2193,11 +2213,12 @@ public final class MainActivity extends Activity {
         return text;
     }
 
-    private void action(LinearLayout parent, String value, int style, int top, Runnable callback) {
+    private Button action(LinearLayout parent, String value, int style, int top, Runnable callback) {
         Button button = new Button(this, null, 0, style);
         button.setText(value);
         button.setOnClickListener(view -> callback.run());
         add(parent, button, top);
+        return button;
     }
 
     private GradientDrawable shape(int fill, int radius, int stroke) {

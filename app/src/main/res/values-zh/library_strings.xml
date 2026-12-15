@@ -132,4 +132,6 @@
     <string name="quiz_mark_wrong">标为答错</string>
     <string name="quiz_marked_wrong">已标为答错</string>
     <string name="quiz_previous">上一题</string>
+    <string name="quiz_mark_correct">标为答对</string>
+    <string name="quiz_marked_correct">已标为答对</string>
 </resources>

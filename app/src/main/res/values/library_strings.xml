@@ -132,4 +132,6 @@
     <string name="quiz_mark_wrong">오답으로 처리</string>
     <string name="quiz_marked_wrong">오답으로 처리됨</string>
     <string name="quiz_previous">이전 문제</string>
+    <string name="quiz_mark_correct">정답으로 처리</string>
+    <string name="quiz_marked_correct">정답으로 처리됨</string>
 </resources>

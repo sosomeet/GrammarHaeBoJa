@@ -132,4 +132,6 @@
     <string name="quiz_mark_wrong">Mark as incorrect</string>
     <string name="quiz_marked_wrong">Marked as incorrect</string>
     <string name="quiz_previous">Previous question</string>
+    <string name="quiz_mark_correct">Mark as correct</string>
+    <string name="quiz_marked_correct">Marked as correct</string>
 </resources>

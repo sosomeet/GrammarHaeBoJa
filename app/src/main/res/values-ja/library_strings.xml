@@ -132,4 +132,6 @@
     <string name="quiz_mark_wrong">不正解にする</string>
     <string name="quiz_marked_wrong">不正解として記録済み</string>
     <string name="quiz_previous">前の問題</string>
+    <string name="quiz_mark_correct">正解にする</string>
+    <string name="quiz_marked_correct">正解として記録済み</string>
 </resources>

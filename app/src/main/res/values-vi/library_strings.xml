@@ -132,4 +132,6 @@
     <string name="quiz_mark_wrong">Đánh dấu trả lời sai</string>
     <string name="quiz_marked_wrong">Đã đánh dấu trả lời sai</string>
     <string name="quiz_previous">Câu trước</string>
+    <string name="quiz_mark_correct">Đánh dấu trả lời đúng</string>
+    <string name="quiz_marked_correct">Đã đánh dấu trả lời đúng</string>
 </resources>

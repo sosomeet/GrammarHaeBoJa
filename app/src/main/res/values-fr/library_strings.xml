@@ -132,4 +132,6 @@
     <string name="quiz_mark_wrong">Compter comme erreur</string>
     <string name="quiz_marked_wrong">Compté comme erreur</string>
     <string name="quiz_previous">Question précédente</string>
+    <string name="quiz_mark_correct">Compter comme bonne réponse</string>
+    <string name="quiz_marked_correct">Compté comme bonne réponse</string>
 </resources>
