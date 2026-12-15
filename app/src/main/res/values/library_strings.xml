@@ -128,4 +128,8 @@
     <string name="archive_no_workbooks">ZIP에 .xlsx 파일이 없습니다.</string>
     <string name="archive_too_large">ZIP 또는 포함된 문제집의 크기나 개수가 너무 큽니다.</string>
     <string name="archive_workbook_failed">%1$s 파일을 읽을 수 없습니다. %2$s</string>
+    <string name="quiz_exclude_correct">맞힌 문제 제외</string>
+    <string name="quiz_mark_wrong">오답으로 처리</string>
+    <string name="quiz_marked_wrong">오답으로 처리됨</string>
+    <string name="quiz_previous">이전 문제</string>
 </resources>

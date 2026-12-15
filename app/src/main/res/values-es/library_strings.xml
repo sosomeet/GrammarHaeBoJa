@@ -128,4 +128,8 @@
     <string name="archive_no_workbooks">El ZIP no contiene archivos .xlsx.</string>
     <string name="archive_too_large">El ZIP o sus cuadernos superan el límite de importación.</string>
     <string name="archive_workbook_failed">No se pudo importar %1$s. %2$s</string>
+    <string name="quiz_exclude_correct">Excluir preguntas ya acertadas</string>
+    <string name="quiz_mark_wrong">Marcar como incorrecta</string>
+    <string name="quiz_marked_wrong">Marcada como incorrecta</string>
+    <string name="quiz_previous">Pregunta anterior</string>
 </resources>

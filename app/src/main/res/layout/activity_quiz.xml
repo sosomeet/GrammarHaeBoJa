@@ -37,6 +37,20 @@
     </LinearLayout>
     </ScrollView>
     <ImageButton
+        android:id="@+id/quizPreviousButton"
+        android:layout_width="56dp"
+        android:layout_height="56dp"
+        android:layout_gravity="bottom|start"
+        android:layout_marginStart="20dp"
+        android:layout_marginBottom="16dp"
+        android:background="@drawable/bg_quiz_next"
+        android:contentDescription="@string/quiz_previous"
+        android:elevation="6dp"
+        android:padding="16dp"
+        android:scaleType="center"
+        android:src="@drawable/ic_arrow_back"
+        android:visibility="gone" />
+    <ImageButton
         android:id="@+id/quizNextButton"
         android:layout_width="56dp"
         android:layout_height="56dp"

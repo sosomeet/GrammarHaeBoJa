@@ -128,4 +128,8 @@
     <string name="archive_no_workbooks">ZIP 中没有 .xlsx 文件。</string>
     <string name="archive_too_large">ZIP 或其中的题集超出导入限制。</string>
     <string name="archive_workbook_failed">无法导入 %1$s。%2$s</string>
+    <string name="quiz_exclude_correct">排除已答对的题目</string>
+    <string name="quiz_mark_wrong">标为答错</string>
+    <string name="quiz_marked_wrong">已标为答错</string>
+    <string name="quiz_previous">上一题</string>
 </resources>

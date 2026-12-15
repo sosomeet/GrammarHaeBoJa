@@ -128,4 +128,8 @@
     <string name="archive_no_workbooks">The ZIP contains no .xlsx files.</string>
     <string name="archive_too_large">The ZIP or its workbooks exceed the import limits.</string>
     <string name="archive_workbook_failed">Could not import %1$s. %2$s</string>
+    <string name="quiz_exclude_correct">Exclude previously correct questions</string>
+    <string name="quiz_mark_wrong">Mark as incorrect</string>
+    <string name="quiz_marked_wrong">Marked as incorrect</string>
+    <string name="quiz_previous">Previous question</string>
 </resources>

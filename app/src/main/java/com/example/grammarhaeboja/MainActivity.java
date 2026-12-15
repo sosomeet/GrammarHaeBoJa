@@ -88,6 +88,8 @@ public final class MainActivity extends Activity {
     private int correct;
     private int[] answers;
     private int[] choiceOrder;
+    private int[] quizChoiceOrders;
+    private static final int MARKED_WRONG = -3;
     private int secondsPerQuestion;
     private long deadline;
     private CountDownTimer timer;
@@ -185,6 +187,11 @@ public final class MainActivity extends Activity {
                 answers = state.getIntArray("answers");
                 choiceOrder = state.getIntArray("choiceOrder");
                 if (choiceOrder == null) choiceOrder = new int[] {0, 1, 2, 3};
+                quizChoiceOrders = state.getIntArray("quizChoiceOrders");
+                if (quizChoiceOrders == null) {
+                    prepareQuizChoiceOrders();
+                    if (index < quiz.length) System.arraycopy(choiceOrder, 0, quizChoiceOrders, index * 4, 4);
+                }
                 if (answers == null) {
                     answers = new int[quiz.length];
                     java.util.Arrays.fill(answers, -1);
@@ -229,6 +236,7 @@ public final class MainActivity extends Activity {
         state.putInt("correct", correct);
         state.putIntArray("answers", answers);
         state.putIntArray("choiceOrder", choiceOrder);
+        state.putIntArray("quizChoiceOrders", quizChoiceOrders);
         state.putInt("secondsPerQuestion", secondsPerQuestion);
         state.putLong("deadline", quizSettingsOpenedAt == 0 ? deadline
                 : SystemClock.elapsedRealtime() + Math.max(0, deadline - quizSettingsOpenedAt));
@@ -360,7 +368,7 @@ public final class MainActivity extends Activity {
     }
 
     private boolean isSummitFolder(String folder) {
-        return folder.trim().matches("(?i)summit\\s*[12]");
+        return folder.trim().matches("(?i)summit(?:\\s*[12])?");
     }
 
     private void toggleUnitSelection(int number) {
@@ -689,7 +697,8 @@ public final class MainActivity extends Activity {
         for (int position : visible) {
             JSONObject book = bookAt(position);
             String stats = bookSummary(book.optJSONArray("questions"));
-            if (!book.optString("folder").isEmpty()) stats += " · " + book.optString("folder");
+            String folder = book.optString("folder");
+            if (!folder.isEmpty() && !isSummitFolder(folder)) stats += " · " + folder;
             boolean editable = !importing;
             View entry = getLayoutInflater().inflate(R.layout.row_book, workbookList, false);
             TextView title = entry.findViewById(R.id.bookName);
@@ -1593,11 +1602,13 @@ public final class MainActivity extends Activity {
         minimumInput.setText("0");
         TextView available = findViewById(R.id.quizAvailableCount);
         JSONArray questions = bookQuestions();
+        CheckBox excludeCorrect = findViewById(R.id.quizExcludeCorrect);
         Runnable updateAvailable = () -> {
             int minimum = minimumIncorrect(minimumInput);
             available.setText(minimum < 0 ? getString(R.string.nonnegative_required)
-                    : getString(R.string.available_questions, eligibleQuestions(questions, minimum).size()));
+                    : getString(R.string.available_questions, eligibleQuestions(questions, minimum, excludeCorrect.isChecked()).size()));
         };
+        excludeCorrect.setOnCheckedChangeListener((button, checked) -> updateAvailable.run());
         minimumInput.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {
@@ -1614,7 +1625,7 @@ public final class MainActivity extends Activity {
                 minimumInput.setError(getString(R.string.nonnegative_required));
                 return;
             }
-            List<Integer> eligible = eligibleQuestions(questions, minimum);
+            List<Integer> eligible = eligibleQuestions(questions, minimum, excludeCorrect.isChecked());
             if (eligible.isEmpty()) {
                 new AlertDialog.Builder(this).setMessage(R.string.no_eligible)
                         .setPositiveButton(android.R.string.ok, null).show();
@@ -1644,10 +1655,13 @@ public final class MainActivity extends Activity {
         });
     }
 
-    private List<Integer> eligibleQuestions(JSONArray questions, int minimum) {
+    private List<Integer> eligibleQuestions(JSONArray questions, int minimum, boolean excludeCorrect) {
         List<Integer> eligible = new ArrayList<>();
         for (int i = 0; i < questions.length(); i++) {
-            if (questions.optJSONObject(i).optInt("incorrect") >= minimum) eligible.add(i);
+            JSONObject question = questions.optJSONObject(i);
+            if (question.optInt("incorrect") >= minimum && (!excludeCorrect || question.optInt("correct") == 0)) {
+                eligible.add(i);
+            }
         }
         return eligible;
     }
@@ -1846,20 +1860,33 @@ public final class MainActivity extends Activity {
         deadline = 0;
         answers = new int[quiz.length];
         java.util.Arrays.fill(answers, -1);
-        shuffleQuizChoices();
+        prepareQuizChoiceOrders();
         showQuestion();
     }
 
-    private void shuffleQuizChoices() {
+    private void prepareQuizChoiceOrders() {
         List<Integer> order = java.util.Arrays.asList(0, 1, 2, 3);
-        Collections.shuffle(order);
-        choiceOrder = new int[order.size()];
-        for (int i = 0; i < order.size(); i++) choiceOrder[i] = order.get(i);
+        quizChoiceOrders = new int[quiz.length * order.size()];
+        for (int offset = 0; offset < quizChoiceOrders.length; offset += order.size()) {
+            Collections.shuffle(order);
+            for (int i = 0; i < order.size(); i++) quizChoiceOrders[offset + i] = order.get(i);
+        }
     }
 
     private void showQuestion() {
         stopTimer();
+        picked = answers[index];
+        choiceOrder = java.util.Arrays.copyOfRange(quizChoiceOrders, index * 4, index * 4 + 4);
         setContentView(R.layout.activity_quiz);
+        View previous = findViewById(R.id.quizPreviousButton);
+        if (index > 0) {
+            previous.setVisibility(View.VISIBLE);
+            previous.setOnClickListener(view -> {
+                index--;
+                showQuestion();
+            });
+            reserveQuizNavigationSpace(previous);
+        }
         findViewById(R.id.quizBackButton).setOnClickListener(view -> confirmExit());
         findViewById(R.id.quizFontSettingsButton).setOnClickListener(view -> showQuizFontSettings());
         ((TextView) findViewById(R.id.quizProgressText)).setText((index + 1) + " / " + quiz.length);
@@ -1905,7 +1932,9 @@ public final class MainActivity extends Activity {
 
     private void showQuizFeedback(JSONObject question) {
         int answer = question.optInt("answer");
-        LinearLayout feedback = card(findViewById(R.id.quizFeedback), 12);
+        LinearLayout container = findViewById(R.id.quizFeedback);
+        container.removeAllViews();
+        LinearLayout feedback = card(container, 12);
         JSONArray explanations = question.optJSONArray("explanations");
         for (int i = 0; i < choiceOrder.length; i++) {
             int choice = choiceOrder[i];
@@ -1915,6 +1944,20 @@ public final class MainActivity extends Activity {
             label(feedback, "ABCD".charAt(i) + "   " + explanation, explanationFontSize(15),
                     choice == answer ? GREEN : RED, false, 7);
         }
+        if (picked == answer) {
+            action(feedback, getString(R.string.quiz_mark_wrong), R.style.DangerButton, 10, () -> {
+                if (picked != answer) return;
+                picked = MARKED_WRONG;
+                answers[index] = MARKED_WRONG;
+                correct--;
+                put(question, "correct", Math.max(0, question.optInt("correct") - 1));
+                put(question, "incorrect", question.optInt("incorrect") + 1);
+                saveBookChanges(bookAt(bookIndex));
+                showQuizFeedback(question);
+            });
+        } else if (picked == MARKED_WRONG) {
+            label(feedback, getString(R.string.quiz_marked_wrong), 14, RED, true, 10);
+        }
 
         ImageButton next = findViewById(R.id.quizNextButton);
         String actionLabel = getString(index + 1 == quiz.length ? R.string.quiz_results : R.string.quiz_next);
@@ -1922,9 +1965,12 @@ public final class MainActivity extends Activity {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) next.setTooltipText(actionLabel);
         next.setOnClickListener(view -> advanceQuiz());
         next.setVisibility(View.VISIBLE);
+        reserveQuizNavigationSpace(next);
+    }
 
+    private void reserveQuizNavigationSpace(View button) {
         ScrollView quizScroll = findViewById(R.id.quizScroll);
-        FrameLayout.LayoutParams buttonLayout = (FrameLayout.LayoutParams) next.getLayoutParams();
+        FrameLayout.LayoutParams buttonLayout = (FrameLayout.LayoutParams) button.getLayoutParams();
         quizScroll.setPadding(0, 0, 0, buttonLayout.height + buttonLayout.bottomMargin);
     }
 
@@ -1959,6 +2005,7 @@ public final class MainActivity extends Activity {
         if (picked != -1 || quiz == null || index >= quiz.length) return;
         stopTimer();
         picked = choice;
+        deadline = 0;
         answers[index] = choice;
         JSONObject question = bookQuestions().optJSONObject(quiz[index]);
         boolean right = choice == question.optInt("answer");
@@ -1990,13 +2037,10 @@ public final class MainActivity extends Activity {
     private void advanceQuiz() {
         if (!started || quizExitDialog != null || quiz == null || picked == -1 || index >= quiz.length) return;
         index++;
-        picked = -1;
-        deadline = 0;
         if (index == quiz.length) {
             saveQuizHistory();
             showResult();
         } else {
-            shuffleQuizChoices();
             showQuestion();
         }
     }

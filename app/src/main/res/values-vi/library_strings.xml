@@ -128,4 +128,8 @@
     <string name="archive_no_workbooks">ZIP không có tệp .xlsx.</string>
     <string name="archive_too_large">ZIP hoặc các bộ đề vượt giới hạn nhập.</string>
     <string name="archive_workbook_failed">Không thể nhập %1$s. %2$s</string>
+    <string name="quiz_exclude_correct">Bỏ qua câu đã trả lời đúng</string>
+    <string name="quiz_mark_wrong">Đánh dấu trả lời sai</string>
+    <string name="quiz_marked_wrong">Đã đánh dấu trả lời sai</string>
+    <string name="quiz_previous">Câu trước</string>
 </resources>
