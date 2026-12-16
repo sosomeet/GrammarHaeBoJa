@@ -317,7 +317,7 @@ public final class MainActivity extends Activity {
         iconButton(header, R.drawable.ic_menu_hamburger, getString(R.string.manage_folders), this::showGrammarFolders);
         TextView title = new TextView(this);
         title.setText(grammarFavoritesOnly ? getString(R.string.favorites)
-                : activeGrammarFolder == null || isSummitFolder(activeGrammarFolder) ? getString(R.string.grammar_books)
+                : activeGrammarFolder == null ? getString(R.string.grammar_books)
                 : activeGrammarFolder.isEmpty() ? getString(R.string.default_folder) : activeGrammarFolder);
         title.setTextSize(18);
         title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
